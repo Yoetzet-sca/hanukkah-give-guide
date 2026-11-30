@@ -1,0 +1,119 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sephardic Community Alliance//Hanukkah Give Guide//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Hanukkah Give Guide
+BEGIN:VEVENT
+UID:night-1-2026@hanukkahgiveguide.com
+DTSTAMP:20261130T180000Z
+DTSTART:20261204T170000Z
+DTEND:20261204T171500Z
+SUMMARY:Night 1 of the Hanukkah Give Guide
+DESCRIPTION:Tonight's cause is open. Add your light: https://hanukkahgiveguide.com/#night-1
+URL:https://hanukkahgiveguide.com/#night-1
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Night 1 of the Hanukkah Give Guide
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:night-2-2026@hanukkahgiveguide.com
+DTSTAMP:20261130T180000Z
+DTSTART:20261205T233000Z
+DTEND:20261205T234500Z
+SUMMARY:Night 2 of the Hanukkah Give Guide
+DESCRIPTION:Tonight's cause is open. Add your light: https://hanukkahgiveguide.com/#night-2
+URL:https://hanukkahgiveguide.com/#night-2
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Night 2 of the Hanukkah Give Guide
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:night-3-2026@hanukkahgiveguide.com
+DTSTAMP:20261130T180000Z
+DTSTART:20261206T230000Z
+DTEND:20261206T231500Z
+SUMMARY:Night 3 of the Hanukkah Give Guide
+DESCRIPTION:Tonight's cause is open. Add your light: https://hanukkahgiveguide.com/#night-3
+URL:https://hanukkahgiveguide.com/#night-3
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Night 3 of the Hanukkah Give Guide
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:night-4-2026@hanukkahgiveguide.com
+DTSTAMP:20261130T180000Z
+DTSTART:20261207T230000Z
+DTEND:20261207T231500Z
+SUMMARY:Night 4 of the Hanukkah Give Guide
+DESCRIPTION:Tonight's cause is open. Add your light: https://hanukkahgiveguide.com/#night-4
+URL:https://hanukkahgiveguide.com/#night-4
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Night 4 of the Hanukkah Give Guide
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:night-5-2026@hanukkahgiveguide.com
+DTSTAMP:20261130T180000Z
+DTSTART:20261208T230000Z
+DTEND:20261208T231500Z
+SUMMARY:Night 5 of the Hanukkah Give Guide
+DESCRIPTION:Tonight's cause is open. Add your light: https://hanukkahgiveguide.com/#night-5
+URL:https://hanukkahgiveguide.com/#night-5
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Night 5 of the Hanukkah Give Guide
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:night-6-2026@hanukkahgiveguide.com
+DTSTAMP:20261130T180000Z
+DTSTART:20261209T230000Z
+DTEND:20261209T231500Z
+SUMMARY:Night 6 of the Hanukkah Give Guide
+DESCRIPTION:Tonight's cause is open. Add your light: https://hanukkahgiveguide.com/#night-6
+URL:https://hanukkahgiveguide.com/#night-6
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Night 6 of the Hanukkah Give Guide
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:night-7-2026@hanukkahgiveguide.com
+DTSTAMP:20261130T180000Z
+DTSTART:20261210T230000Z
+DTEND:20261210T231500Z
+SUMMARY:Night 7 of the Hanukkah Give Guide
+DESCRIPTION:Tonight's cause is open. Add your light: https://hanukkahgiveguide.com/#night-7
+URL:https://hanukkahgiveguide.com/#night-7
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Night 7 of the Hanukkah Give Guide
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:night-8-2026@hanukkahgiveguide.com
+DTSTAMP:20261130T180000Z
+DTSTART:20261211T170000Z
+DTEND:20261211T171500Z
+SUMMARY:Night 8 of the Hanukkah Give Guide
+DESCRIPTION:Tonight's cause is open. Add your light: https://hanukkahgiveguide.com/#night-8
+URL:https://hanukkahgiveguide.com/#night-8
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Night 8 of the Hanukkah Give Guide
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
