@@ -101,6 +101,7 @@ h1 em{font-style:normal;color:var(--flag)}
 .feature{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start;margin:0;padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:18px}
 .pic{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:5/3;background:var(--white);border:1px solid var(--line)}
 .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.pic.wide{aspect-ratio:1200/630}
 .pic .ph{display:flex;align-items:center;justify-content:center;height:100%;padding:16px;text-align:center;font-size:14px;color:var(--muted);border:2px dashed var(--line);border-radius:12px}
 .pic .badge{position:absolute;left:10px;top:10px;min-width:46px;height:46px;padding:0 12px;border-radius:99px;background:var(--navy);color:var(--white);font-family:var(--display);font-weight:700;font-size:26px;line-height:46px;text-align:center;font-variant-numeric:lining-nums}
 .when{font-size:12px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;color:var(--flag);font-weight:600;margin:0}
@@ -197,6 +198,7 @@ footer p{margin:0}
   .tally .big{font-size:26px}
   .tally .of{font-size:14px}
   .pic{aspect-ratio:auto;height:170px}
+  .pic.wide{aspect-ratio:1200/630;height:auto}
   .feature{margin-top:0}
   .lede{font-size:14px;margin-top:3px}
   .cup .num{font-size:28px}
@@ -425,6 +427,7 @@ function drawFeature(cur){
   const tonight = !all && n.night === cur && !finished();
   if (state.picNight !== n.night){
     state.picNight = n.night;
+    $("fp").classList.toggle("wide", all);   // the all-8 picture is a wide card: show it whole
     $("fp").innerHTML = (n.image ? `<img src="${esc(n.image)}" alt="" onerror="picFail(this)">` : `<div class="ph">Photo for night ${n.night} goes here.</div>`)
       + (all ? "" : `<span class="badge">${n.night}</span>`);
   }
