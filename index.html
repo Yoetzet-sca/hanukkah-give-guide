@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hanukkah Give Guide</title>
+<meta name="description" content="Eight nights, eight causes for Israel. Every gift adds light.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hanukkahgiveguide.com/">
+<meta property="og:title" content="The Hanukkah Give Guide">
+<meta property="og:description" content="Eight nights, eight causes for Israel. Every gift adds light.">
+<meta property="og:image" content="https://hanukkahgiveguide.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -41,7 +50,7 @@ img{max-width:100%}
 .preview.on{display:flex}
 .preview strong{color:var(--navy-deep);font-weight:600}
 .preview .steps{display:flex;gap:6px;flex-wrap:wrap}
-.preview button{font:inherit;font-weight:600;width:32px;height:32px;border-radius:50%;cursor:pointer;background:var(--white);color:var(--navy);border:1px solid var(--line)}
+.preview button{font:inherit;font-weight:600;min-width:32px;height:32px;padding:0 8px;border-radius:99px;cursor:pointer;background:var(--white);color:var(--navy);border:1px solid var(--line)}
 .preview button[aria-pressed="true"]{background:var(--navy);color:var(--white);border-color:var(--navy)}
 
 /* Masthead */
@@ -114,6 +123,22 @@ h1 em{font-style:normal;color:var(--flag)}
 .givebox .note{padding:8px 4px}
 .givebox .note a{color:var(--flag);font-weight:600}
 
+/* Share, full-light line, celebration, thank-you */
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;font-size:14px;color:var(--muted)}
+.chip{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--white);color:var(--navy);text-decoration:none;cursor:pointer}
+.chip:hover{border-color:var(--flag);color:var(--flag)}
+.fullline{margin:10px 0 0;font-weight:700;color:var(--oil-deep)}
+.toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-160%);z-index:10;max-width:calc(100% - 32px);background:var(--navy);color:var(--white);padding:12px 22px;border-radius:99px;font-weight:700;box-shadow:0 8px 24px rgba(17,51,90,.3);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.cup.burst .glass{animation:burst 1s ease-in-out 4}
+.cup.burst .flame{animation-duration:.35s !important}
+@keyframes burst{50%{stroke:var(--oil);stroke-width:5;filter:drop-shadow(0 0 14px var(--oil))}}
+@media (prefers-reduced-motion:reduce){.cup.burst .glass{animation:none}.toast{transition:none}}
+.thanks{display:none;margin:18px 0 0;padding:20px 22px;background:var(--navy);color:var(--white);border-radius:16px}
+.thanks.on{display:block}
+.thanks h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,4vw,40px);line-height:1.1;margin:0 0 6px}
+.thanks p{margin:0;opacity:.92;max-width:36em}
+
 /* Give bar that stays at the bottom of a phone screen until the form is in view */
 .sticky{display:none}
 @media (max-width:640px){
@@ -172,7 +197,7 @@ footer p{margin:0}
   .value{grid-template-columns:1fr;padding:20px}
   .value img{height:52px}
   .preview{padding:10px 16px}
-  .preview button{width:36px;height:36px}
+  .preview button{min-width:36px;height:36px}
 }
 </style>
 </head>
@@ -200,6 +225,7 @@ footer p{margin:0}
     <span class="of" id="totalOf"></span>
     <span class="stamp" id="stamp"></span>
   </div>
+  <div class="thanks" id="thanks"></div>
 </div>
 
 <div class="stripe" aria-hidden="true"></div>
@@ -221,6 +247,7 @@ footer p{margin:0}
   </footer>
 </div>
 
+<div class="toast" id="toast" role="status"></div>
 <div class="sticky" id="sticky"><button class="btn" id="stickyBtn" type="button"></button></div>
 
 <script>
@@ -236,6 +263,8 @@ footer p{margin:0}
    ============================================================ */
 const ORG = "Sephardic Community Alliance";
 const OPEN_HOUR = 8;            // each night's cause opens at 8am Eastern on its date
+const SITE_URL = "https://hanukkahgiveguide.com/";      // used in share links; each night is SITE_URL#night-3
+const CAMPAIGN_END = "2026-12-13T00:00:00-05:00";      // after this the page shows the thank-you recap
 /* TOTALS_SHEET: the "Publish to web" CSV link of the Google Sheet tab that holds the totals.
    That tab needs two columns: the night number (1 to 8) and the amount raised. Leave empty to show sample numbers. */
 const TOTALS_SHEET = "";
@@ -270,15 +299,17 @@ const money = n => "$" + Math.round(n).toLocaleString("en-US");
 const opensAt = n => new Date(`${n.date}T${String(OPEN_HOUR).padStart(2,"0")}:00:00-05:00`);
 const dayName = n => new Date(n.date + "T12:00:00-05:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"America/New_York"});
 
-let state = { preview:true, previewNight:3, raised:{}, updated:null, selected:null, formNight:null, storyOpen:false, picNight:null };
+let state = { preview:true, previewNight:3, raised:{}, updated:null, selected:null, formNight:null, storyOpen:false, picNight:null, fullSeen:null, burst:null };
 
 function currentNight(){
-  if (state.preview) return state.previewNight;
+  if (state.preview) return Math.min(8, state.previewNight);
   const now = Date.now();
   let cur = 0;
   NIGHTS.forEach(n => { if (opensAt(n).getTime() <= now) cur = n.night; });
   return cur;
 }
+function finished(){ return state.preview ? state.previewNight === 9 : Date.now() > new Date(CAMPAIGN_END).getTime(); }
+function nightLink(n){ return SITE_URL + "#night-" + n.night; }
 function raisedFor(n){
   if (state.preview){
     const p = state.previewNight, f = SAMPLE[n.night-1];
@@ -317,7 +348,7 @@ function drawMenorah(cur){
   s += cup(C, 92, cur > 0 ? 1 : 0, cur > 0 ? "lit" : "locked", 0, "");
   NIGHTS.forEach(n => {
     const pct = Math.min(1, raisedFor(n)/n.goal), open = n.night <= cur;
-    const cls = [open ? "lit" : "locked", pct >= 1 ? "full" : "", state.selected === n.night ? "sel" : ""].join(" ");
+    const cls = [open ? "lit" : "locked", pct >= 1 ? "full" : "", state.selected === n.night ? "sel" : "", state.burst === n.night ? "burst" : ""].join(" ");
     const label = `Night ${n.night}, ${open ? Math.round(raisedFor(n)/n.goal*100) + " percent full" : "opens " + dayName(n)}`;
     s += cup(xs(slot(n.night)), 132, pct, cls, n.night, label);
   });
@@ -338,7 +369,7 @@ function picFail(img){
 
 function drawFeature(cur){
   const n = NIGHTS[state.selected-1], r = raisedFor(n), pct = r/n.goal, open = n.night <= cur;
-  const tonight = n.night === cur;
+  const tonight = n.night === cur && !finished();
   if (state.picNight !== n.night){
     state.picNight = n.night;
     $("fp").innerHTML = (n.image ? `<img src="${esc(n.image)}" alt="" onerror="picFail(this)">` : `<div class="ph">Photo for night ${n.night} goes here.</div>`)
@@ -349,6 +380,7 @@ function drawFeature(cur){
   if (open){
     h += `<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,Math.round(pct*100))}"><i style="width:${Math.min(100,pct*100)}%"></i></div>`;
     h += `<div class="nums"><b>${money(r)} raised</b><span>${Math.round(pct*100)}% of ${money(n.goal)}</span></div>`;
+    if (pct >= 1) h += `<p class="fullline">Night ${n.night} is full. Gifts still count.</p>`;
   }
   h += `<p class="blurb">${esc(n.blurb)}</p>`;
   if (n.story && n.story.length){
@@ -362,7 +394,23 @@ function drawFeature(cur){
       ? `<a class="btn" href="${esc(n.url)}" target="_blank" rel="noopener">Add your light</a>`
       : `<span class="btn" aria-disabled="true">Give button goes here</span>`) + `</div>`;
   }
+  if (open){
+    const msg = `Night ${n.night} of the Hanukkah Give Guide: ${n.title}. Add your light: ${nightLink(n)}`;
+    h += `<div class="share"><span>Share night ${n.night}:</span>`
+      + (navigator.share ? `<button class="chip" id="shareNative" type="button">Share</button>` : "")
+      + `<a class="chip" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a>`
+      + `<a class="chip" href="sms:?&body=${encodeURIComponent(msg)}">Text</a>`
+      + `<button class="chip" id="shareCopy" type="button">Copy link</button></div>`;
+  }
   $("fb").innerHTML = h;
+  const sn = $("shareNative"), sc = $("shareCopy");
+  if (sn) sn.addEventListener("click", () => {
+    navigator.share({title:"Hanukkah Give Guide", text:`Night ${n.night}: ${n.title}. Add your light.`, url:nightLink(n)}).catch(() => {});
+  });
+  if (sc) sc.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(nightLink(n)); sc.textContent = "Link copied"; }
+    catch(e){ sc.textContent = nightLink(n); }   // copying was blocked: show the link so it can be copied by hand
+  });
   const st = $("story");
   if (st) st.addEventListener("toggle", () => { state.storyOpen = st.open; });
 }
@@ -370,7 +418,7 @@ function drawFeature(cur){
 function drawList(cur){
   $("list").innerHTML = NIGHTS.map(n => {
     const r = raisedFor(n), pct = r/n.goal, open = n.night <= cur;
-    const pill = !open ? "" : pct >= 1 ? `<span class="pill full">Full</span>` : n.night === cur ? `<span class="pill">Tonight</span>` : "";
+    const pill = !open ? "" : pct >= 1 ? `<span class="pill full">Full</span>` : n.night === cur && !finished() ? `<span class="pill">Tonight</span>` : "";
     const right = open
       ? `<div class="meter"><i style="width:${Math.min(100,pct*100)}%"></i></div>${money(r)} of ${money(n.goal)}`
       : `Opens ${dayName(n)}`;
@@ -389,6 +437,14 @@ function drawList(cur){
 function render(){
   const cur = currentNight();
   if (!state.selected) state.selected = Math.max(1, cur);
+  // celebrate when a night crosses its goal while someone is watching
+  const fullNow = {};
+  NIGHTS.forEach(n => { fullNow[n.night] = n.night <= cur && raisedFor(n) >= n.goal; });
+  if (state.fullSeen){
+    const hit = NIGHTS.find(n => fullNow[n.night] && !state.fullSeen[n.night]);
+    if (hit) celebrate(hit);
+  }
+  state.fullSeen = fullNow;
   drawMenorah(cur); drawFeature(cur); drawList(cur); ensureForm(cur); drawSticky(cur);
   const total = NIGHTS.reduce((a,n) => a + raisedFor(n), 0), goal = NIGHTS.reduce((a,n) => a + n.goal, 0);
   $("total").textContent = money(total);
@@ -397,13 +453,34 @@ function render(){
     : state.updated ? "Updated " + new Date(state.updated).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}) : "";
   $("org").textContent = ORG;
   $("preview").classList.toggle("on", state.preview);
-  $("steps").innerHTML = NIGHTS.map(n => `<button aria-pressed="${n.night === state.previewNight}" aria-label="Preview night ${n.night}">${n.night}</button>`).join("");
-  $("steps").querySelectorAll("button").forEach((b,i) => b.addEventListener("click", () => { state.previewNight = i+1; select(i+1); }));
+  $("thanks").classList.toggle("on", finished());
+  $("thanks").innerHTML = finished() ? `<h2>Thank you &middot; <span lang="he" dir="rtl">תודה רבה</span></h2><p>Together we raised ${money(total)} for Israel over eight nights. Every light is still open if you want to add more.</p>` : "";
+  $("steps").innerHTML = NIGHTS.map(n => `<button aria-pressed="${n.night === state.previewNight}" aria-label="Preview night ${n.night}">${n.night}</button>`).join("")
+    + `<button aria-pressed="${state.previewNight === 9}" aria-label="Preview the page after Hanukkah ends">After</button>`;
+  $("steps").querySelectorAll("button").forEach((b,i) => b.addEventListener("click", () => {
+    state.previewNight = i+1;
+    if (i < 8) select(i+1); else render();
+  }));
 }
 function select(night){
   if (night !== state.formNight) closeForm();
   if (night !== state.selected) state.storyOpen = false;
-  state.selected = night; render();
+  state.selected = night;
+  try { history.replaceState(null, "", "#night-" + night); } catch(e){ try { location.hash = "night-" + night; } catch(e2){} }
+  render();
+}
+
+/* Each night has its own link, such as hanukkahgiveguide.com/#night-3, for that day's post. */
+function nightFromHash(){ const m = location.hash.match(/^#night-([1-8])$/); return m ? +m[1] : null; }
+
+let toastTimer = null, burstTimer = null;
+function celebrate(n){
+  state.burst = n.night;
+  $("toast").textContent = `Night ${n.night} is full!`;
+  $("toast").classList.add("on");
+  clearTimeout(toastTimer); clearTimeout(burstTimer);
+  toastTimer = setTimeout(() => $("toast").classList.remove("on"), 6000);
+  burstTimer = setTimeout(() => { state.burst = null; render(); }, 4300);
 }
 
 /* The donation form loads by itself for whichever night is showing, with no button to press.
@@ -471,18 +548,27 @@ async function loadTotals(){
       if (!res.ok) throw new Error("no sheet");
       const raised = parseSheet(await res.text());
       if (!Object.keys(raised).length) throw new Error("empty sheet");
+      if (state.preview) state.fullSeen = null;
       state.preview = false; state.raised = raised; state.updated = new Date().toISOString();
     } else {
       const res = await fetch("totals.json?t=" + Date.now(), {cache:"no-store"});
       if (!res.ok) throw new Error("no totals");
       const data = await res.json();
       if (!data || typeof data.raised !== "object") throw new Error("bad totals");
+      if (state.preview) state.fullSeen = null;
       state.preview = false; state.raised = data.raised; state.updated = data.updated || null;
     }
     render();
   }catch(e){ /* keep what is showing */ }
 }
+const startNight = nightFromHash();
+if (startNight){ state.selected = startNight; if (state.previewNight < startNight) state.previewNight = startNight; }
 render();
+if (startNight) $("feature").scrollIntoView({block:"start"});
+window.addEventListener("hashchange", () => {
+  const h = nightFromHash();
+  if (h && h !== state.selected){ select(h); $("feature").scrollIntoView({behavior:"smooth", block:"start"}); }
+});
 window.matchMedia("(max-width:640px)").addEventListener("change", render);
 loadTotals();
 setInterval(loadTotals, 5*60*1000);

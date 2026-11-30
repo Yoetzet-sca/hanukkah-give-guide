@@ -6,6 +6,7 @@ Eight nights of giving for Sephardic Community Alliance. One cause each night, s
 
 - `index.html` is the whole site: layout, styles and script in one file.
 - `sca-logo.png` is the SCA logo.
+- `share.png` is the picture shown when the site link is pasted into WhatsApp, Instagram or a text.
 - `HOW-TO-GO-LIVE.txt` is the launch checklist.
 
 ## Editing the nights
@@ -30,3 +31,7 @@ Set `TOTALS_SHEET` to the "Publish to web" CSV link of a Google Sheet tab with t
 ## Hosting
 
 The site is static. On GitHub Pages: Settings, Pages, deploy from the `main` branch root, then add the custom domain.
+
+## Links for each night
+
+Each night has its own link, for example `https://hanukkahgiveguide.com/#night-3`. Use it in that day's post so people land on that cause.
