@@ -190,10 +190,10 @@ footer p{margin:0}
     <img class="logo" src="sca-logo.png" alt="Sephardic Community Alliance" width="720" height="292">
     <p class="kicker">Eight nights for Medinat Yisrael &middot; December 4&ndash;11, 2026</p>
     <h1>The Hanukkah <s>Gift</s> <em>Give</em> Guide</h1>
-    <p class="lede">One cause for Israel each night. <b>Every gift fills a lamp.</b></p>
+    <p class="lede">One cause for Israel each night. <b>Every gift adds light.</b></p>
   </header>
 
-  <div class="menorah" id="menorah" aria-label="Menorah showing how full each night's lamp is"></div>
+  <div class="menorah" id="menorah" aria-label="Menorah showing how full each night's light is"></div>
 
   <div class="tally">
     <span class="big" id="total">$0</span>
@@ -359,7 +359,7 @@ function drawFeature(cur){
   } else if (!n.widget){
     // no embed code yet for this night: fall back to a button that opens the campaign page
     h += `<div class="actions" id="giveSpot">` + (n.url
-      ? `<a class="btn" href="${esc(n.url)}" target="_blank" rel="noopener">${pct >= 1 ? "Top off this lamp" : "Fill this lamp"}</a>`
+      ? `<a class="btn" href="${esc(n.url)}" target="_blank" rel="noopener">Add your light</a>`
       : `<span class="btn" aria-disabled="true">Give button goes here</span>`) + `</div>`;
   }
   $("fb").innerHTML = h;

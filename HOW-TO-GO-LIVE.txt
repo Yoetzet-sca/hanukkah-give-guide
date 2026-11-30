@@ -24,5 +24,5 @@ What is in this folder
    Until that link is filled in, the site shows sample numbers and a Preview bar.
 
 4. Test before Friday
-   Open the site on a phone, tap night 1, tap "Fill this lamp", and make a small
+   Open the site on a phone, tap night 1, and in the donation form make a small
    real donation to confirm the form works and the total moves.

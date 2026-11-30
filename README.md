@@ -1,6 +1,6 @@
 # Hanukkah Give Guide
 
-Eight nights of giving for Sephardic Community Alliance. One cause each night, shown as a menorah whose lamps fill with oil as donations come in. Donations are processed by Give Lively.
+Eight nights of giving for Sephardic Community Alliance. One cause each night, shown as a menorah whose lights fill with oil as donations come in. Donations are processed by Give Lively.
 
 ## Files
 
