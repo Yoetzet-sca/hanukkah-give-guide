@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: the page is laid out like the flag of Israel. A white field between two blue
-   stripes, with the menorah standing where the star would be. The display face is Frank Ruhl, drawn from the classic Hebrew typeface, in heavy weights so numbers read easily. */
+   stripes, a blue Magen David beside the title, and a photo of the hanukkiah at the Kotel as the header. The display face is Frank Ruhl, drawn from the classic Hebrew typeface, in heavy weights so numbers read easily. */
 :root{
   color-scheme: light;
   --paper:#f6f8fc;
@@ -29,7 +29,6 @@
   --oil:#e0a22c;
   --oil-deep:#b47514;
   --flame:#f5a623;
-  --bronze:#8c5a2b;      /* the hanukkiah, after the bronze one lit at the Kotel */
   --muted:#5a7190;
   --line:rgba(27,74,122,.18);
   --display:"Frank Ruhl Libre", Georgia, "Times New Roman", serif;
@@ -57,6 +56,12 @@ img{max-width:100%}
 /* Masthead */
 header{padding:2px 0 0}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.magen{flex:none;width:44px;height:50px}
+.magen polygon{fill:none;stroke:var(--flag);stroke-width:4;stroke-linejoin:miter}
+.hero{margin:12px 0 0;border-radius:14px;overflow:hidden;aspect-ratio:16/6;background:var(--paper)}
+.hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero .ph{display:flex;align-items:center;justify-content:center;height:100%;padding:16px;text-align:center;font-size:14px;color:var(--muted);border:2px dashed var(--line);border-radius:14px}
 .logo{display:block;height:46px;width:auto;margin:0;flex:none}
 .kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--flag);font-weight:600;margin:0 0 14px}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,4.4vw,46px);line-height:1.05;letter-spacing:-.01em;margin:0;color:var(--navy);text-wrap:balance}
@@ -66,14 +71,14 @@ h1 em{font-style:normal;color:var(--flag)}
 .lede b{color:var(--navy-deep);font-weight:600}
 
 /* Menorah */
-.menorah{margin:6px auto 0;max-width:620px}
+.menorah{margin:10px auto 0;max-width:560px}
 .menorah svg{display:block;width:100%;height:auto;overflow:visible}
 .cup{cursor:pointer}
 .cup .glass{fill:#e6f0fa;stroke:#6f93b8;stroke-width:2}
 .cup .shine{stroke:var(--white);stroke-width:3;stroke-linecap:round;opacity:.8}
 .cup .oil{fill:var(--oil);transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.cup .num{fill:var(--navy-deep);font-family:var(--display);font-size:26px;font-weight:800;text-anchor:middle;paint-order:stroke;stroke:var(--white);stroke-width:5px;stroke-linejoin:round}
-.cup .lab{fill:var(--flag);font-family:var(--body);font-size:20px;font-weight:700;text-anchor:middle;text-decoration:underline}
+.cup .num{fill:var(--navy);font-family:var(--display);font-size:24px;font-weight:800;text-anchor:middle}
+.cup .lab{fill:var(--flag);font-family:var(--body);font-size:19px;font-weight:700;text-anchor:middle}
 .mstar{fill:var(--white);stroke:var(--bronze);stroke-width:3;stroke-linejoin:round}
 .cup .ring{fill:none;stroke:var(--flag);stroke-width:2.5;opacity:0}
 .cup.sel .ring{opacity:1}
@@ -85,8 +90,7 @@ h1 em{font-style:normal;color:var(--flag)}
 .lit .flame{opacity:1;animation:flicker 1.1s ease-in-out infinite alternate}
 .lit.full .flame{filter:drop-shadow(0 0 9px var(--oil))}
 .wick{stroke:var(--navy-deep);stroke-width:2;stroke-linecap:round}
-.metal{stroke:var(--bronze);stroke-linecap:round;fill:none}
-.metal-fill{fill:var(--bronze)}
+.metal-fill{fill:var(--navy)}
 @keyframes flicker{0%{transform:scale(1,1) skewX(0)}25%{transform:scale(.88,1.16) skewX(-6deg)}50%{transform:scale(1.07,.9) skewX(5deg)}75%{transform:scale(.92,1.12) skewX(-3deg)}100%{transform:scale(1.04,.95) skewX(3deg)}}
 @media (prefers-reduced-motion:reduce){.lit .flame{animation:none}.cup .oil{transition:none}}
 
@@ -200,6 +204,9 @@ footer p{margin:0}
   body{font-size:16px}
   .stripe{height:12px;margin:10px 0}
   .logo{height:38px}
+  .magen{width:32px;height:37px}
+  .brand{gap:9px}
+  .hero{aspect-ratio:auto;height:150px;margin-top:8px}
   h1{font-size:25px}
   .menorah{margin-top:4px}
   .tally .big{font-size:26px}
@@ -235,11 +242,16 @@ footer p{margin:0}
 <div class="wrap">
   <header>
     <div class="top">
-      <h1>The Hanukkah <s>Gift</s> <em>Give</em> Guide</h1>
+      <div class="brand">
+        <svg class="magen" viewBox="0 0 44 50" aria-hidden="true"><polygon points="22,3 40,35 4,35"/><polygon points="22,47 40,15 4,15"/></svg>
+        <h1>The Hanukkah <s>Gift</s> <em>Give</em> Guide</h1>
+      </div>
       <img class="logo" src="sca-logo.png" alt="Sephardic Community Alliance" width="720" height="292">
     </div>
     <p class="lede">Eight nights, eight causes for Israel. <b>Every gift adds light.</b></p>
   </header>
+
+  <figure class="hero" id="hero"><img src="kotel.jpg" alt="The hanukkiah lit at the Kotel, the Western Wall in Jerusalem"></figure>
 
   <div class="menorah" id="menorah" aria-label="Menorah showing how full each night's light is"></div>
 
@@ -376,32 +388,33 @@ function raisedFor(n){
   return Number(state.raised[n.night] || 0) + Number(state.raised.all || 0)/8;
 }
 
-/* The hanukkiah: curved bronze branches, glass oil cups and a small Magen David, after the one lit at the Kotel.
-   The eight numbered cups are the nights (night 1 on the right). The raised middle cup is the shamash: give to all 8. */
+/* The eight lights as a compact row under the Kotel photo, with the numbers underneath (night 1 on the right).
+   The raised middle light is the shamash: give to all 8 causes. */
 function drawMenorah(cur){
-  const S = 58, X0 = 38, W = 540, C = 270, TOP = 132, SH = 88, YB = TOP + 92;
+  const S = 58, X0 = 38, W = 540, C = 270, TOP = 62, SH = 44, H = 66, BAR = TOP + H + 6;
   const slot = night => night <= 4 ? 9 - night : 8 - night;
-  let s = `<svg viewBox="0 22 ${W} 344" role="group">`;
-  for (let i = 4; i >= 1; i--) s += `<path class="metal" stroke-width="7" d="M${C - i*S} ${YB}A${i*S} ${i*24} 0 0 0 ${C + i*S} ${YB}"/>`;
-  s += `<path class="metal" stroke-width="10" d="M${C} ${SH+92}V340"/>`;
-  s += `<rect class="metal-fill" x="${C-62}" y="336" width="124" height="12" rx="6"/><rect class="metal-fill" x="${C-96}" y="346" width="192" height="16" rx="8"/>`;
-  const sr = 15, sy = 208, sx = sr*.866;
-  s += `<polygon class="mstar" points="${C},${sy-sr} ${C+sx},${sy+sr/2} ${C-sx},${sy+sr/2}"/><polygon class="mstar" style="fill:none" points="${C},${sy+sr} ${C+sx},${sy-sr/2} ${C-sx},${sy-sr/2}"/>`;
+  let s = `<svg viewBox="0 2 ${W} 200" role="group">`;
+  s += `<rect class="metal-fill" x="${X0-28}" y="${BAR}" width="${W - 2*(X0-28)}" height="8" rx="4"/>`;
+  s += `<rect class="metal-fill" x="${C-11}" y="${SH+H}" width="22" height="${BAR - SH - H + 4}" rx="3"/>`;
   const cup = (cx, top, pct, cls, night, label) => {
     const id = "c" + cx;
     const tim = `style="animation-duration:${(.8 + (cx % 7)/10).toFixed(1)}s;animation-delay:-${((cx % 5)/5).toFixed(1)}s"`;   // each flame flickers on its own beat
     let g = `<g class="cup ${cls}" data-night="${night}" role="button" tabindex="0" aria-label="${label}">`;
-    g += `<rect class="metal-fill" x="${cx-15}" y="${top+83}" width="30" height="9" rx="3"/>`;
-    g += `<clipPath id="${id}"><rect x="${cx-18}" y="${top+4}" width="36" height="76" rx="5"/></clipPath>`;
-    g += `<rect class="glass" x="${cx-22}" y="${top}" width="44" height="84" rx="8"/>`;
-    g += `<g clip-path="url(#${id})"><rect class="oil" x="${cx-18}" y="${top+4}" width="36" height="76" style="transform:scaleY(${pct})"/></g>`;
-    g += `<path class="shine" d="M${cx-14} ${top+12}V${top+34}"/>`;
+    g += `<clipPath id="${id}"><rect x="${cx-18}" y="${top+4}" width="36" height="${H-8}" rx="5"/></clipPath>`;
+    g += `<rect class="glass" x="${cx-22}" y="${top}" width="44" height="${H}" rx="8"/>`;
+    g += `<g clip-path="url(#${id})"><rect class="oil" x="${cx-18}" y="${top+4}" width="36" height="${H-8}" style="transform:scaleY(${pct})"/></g>`;
+    g += `<path class="shine" d="M${cx-14} ${top+11}V${top+28}"/>`;
     g += `<path class="wick" d="M${cx} ${top+6}V${top-6}"/>`;
     g += `<path class="flame" ${tim} d="M${cx} ${top-40}C${cx+13} ${top-22} ${cx+10} ${top-6} ${cx} ${top-6}C${cx-10} ${top-6} ${cx-13} ${top-22} ${cx} ${top-40}Z"/>`;
     g += `<path class="flame core" ${tim} d="M${cx} ${top-26}C${cx+6} ${top-17} ${cx+5} ${top-8} ${cx} ${top-8}C${cx-5} ${top-8} ${cx-6} ${top-17} ${cx} ${top-26}Z"/>`;
-    g += `<rect class="ring" x="${cx-28}" y="${top-7}" width="56" height="98" rx="13"/>`;
-    g += night ? `<text class="num" x="${cx}" y="${top+56}">${night}</text>` : `<text class="lab" x="${cx}" y="${top-50}">Give to all 8 causes</text>`;
-    g += `<rect x="${cx-S/2}" y="${top - (night ? 46 : 66)}" width="${S}" height="${night ? 150 : 170}" fill="transparent"/>`;
+    g += `<rect class="ring" x="${cx-27}" y="${top-6}" width="54" height="${H+12}" rx="12"/>`;
+    if (night){
+      g += `<text class="num" x="${cx}" y="${BAR+34}">${night}</text>`;
+      g += `<rect x="${cx-S/2}" y="${top-44}" width="${S}" height="${BAR + 40 - top + 44}" fill="transparent"/>`;
+    } else {
+      g += `<text class="lab" x="${cx}" y="${BAR+58}">Give to all 8 causes</text>`;
+      g += `<rect x="${cx-S/2}" y="${top-42}" width="${S}" height="${BAR - top + 42}" fill="transparent"/><rect x="${cx-110}" y="${BAR+40}" width="220" height="26" fill="transparent"/>`;
+    }
     return g + `</g>`;
   };
   NIGHTS.forEach(n => {
@@ -417,6 +430,13 @@ function drawMenorah(cur){
     g.addEventListener("click", pick);
     g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); pick(); } });
   });
+}
+
+/* Header photo: kotel.jpg, a photo of the hanukkiah at the Kotel placed next to this page.
+   Until that file is there, the preview shows a labelled box and the finished site leaves the space out. */
+function heroFail(img){
+  if (state.preview) img.outerHTML = `<div class="ph">Photo of the hanukkiah at the Kotel goes here (kotel.jpg).</div>`;
+  else $("hero").remove();
 }
 
 /* Pictures: if one cannot load, the preview shows a labelled box and the live site simply leaves it out. */
@@ -648,6 +668,7 @@ async function loadTotals(){
 const startNight = nightFromHash();
 if (startNight != null){ state.selected = startNight; if (state.previewNight < startNight) state.previewNight = startNight; }
 render();
+{ const hi = document.querySelector("#hero img"); if (hi){ if (hi.complete && !hi.naturalWidth) heroFail(hi); else hi.addEventListener("error", () => heroFail(hi)); } }
 if (startNight != null) $("feature").scrollIntoView({block:"start"});
 window.addEventListener("hashchange", () => {
   const h = nightFromHash();
