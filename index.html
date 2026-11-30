@@ -42,7 +42,8 @@ a{color:inherit}
 img{max-width:100%}
 :focus-visible{outline:3px solid var(--flag);outline-offset:3px;border-radius:6px}
 
-.stripe{height:24px;background:var(--flag);margin:20px 0}
+.stripe{height:20px;background:var(--flag);margin:14px 0}
+.stripe.top{margin-top:0}
 .star{fill:none;stroke:var(--flag);stroke-width:13;opacity:.2}
 
 /* Preview bar */
@@ -54,17 +55,17 @@ img{max-width:100%}
 .preview button[aria-pressed="true"]{background:var(--navy);color:var(--white);border-color:var(--navy)}
 
 /* Masthead */
-header{padding:18px 0 4px}
-.logo{display:block;height:54px;width:auto;margin:0 0 34px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:2px 0 0}
+.logo{display:block;height:46px;width:auto;margin:0;flex:none}
 .kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--flag);font-weight:600;margin:0 0 14px}
-h1{font-family:var(--display);font-weight:800;font-size:clamp(42px,8.6vw,100px);line-height:.98;letter-spacing:-.01em;margin:0;color:var(--navy);text-wrap:balance}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,4.4vw,46px);line-height:1.05;letter-spacing:-.01em;margin:0;color:var(--navy);text-wrap:balance}
 h1 s{color:var(--muted);text-decoration-thickness:.05em;text-decoration-color:var(--oil);font-weight:500}
 h1 em{font-style:normal;color:var(--flag)}
-.lede{max-width:35em;margin:22px 0 0;color:var(--muted);font-size:19px}
+.lede{max-width:35em;margin:6px 0 0;color:var(--muted);font-size:16px}
 .lede b{color:var(--navy-deep);font-weight:600}
 
 /* Menorah */
-.menorah{margin:26px 0 0}
+.menorah{margin:10px auto 0;max-width:760px}
 .menorah svg{display:block;width:100%;height:auto;overflow:visible}
 .cup{cursor:pointer}
 .cup .glass{fill:var(--paper);stroke:var(--navy);stroke-width:2}
@@ -86,13 +87,13 @@ h1 em{font-style:normal;color:var(--flag)}
 @media (prefers-reduced-motion:reduce){.lit .flame{animation:none}.cup .oil{transition:none}}
 
 /* Tally */
-.tally{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:14px 0 0;padding:14px 0 0}
+.tally{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:6px 0 0}
 .tally .big{font-family:var(--display);font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1;font-variant-numeric:lining-nums tabular-nums;color:var(--navy)}
 .tally .of{color:var(--muted)}
 .tally .stamp{margin-left:auto;font-size:13px;color:var(--muted)}
 
 /* Featured night */
-.feature{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start;margin:30px 0 0;padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:18px}
+.feature{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start;margin:0;padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:18px}
 .pic{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:5/3;background:var(--white);border:1px solid var(--line)}
 .pic img{display:block;width:100%;height:100%;object-fit:cover}
 .pic .ph{display:flex;align-items:center;justify-content:center;height:100%;padding:16px;text-align:center;font-size:14px;color:var(--muted);border:2px dashed var(--line);border-radius:12px}
@@ -181,14 +182,15 @@ footer p{margin:0}
 
 @media (max-width:640px){
   body{font-size:16px}
-  .stripe{height:16px;margin:14px 0}
-  .logo{height:36px;margin-bottom:16px}
-  h1{font-size:38px}
-  .kicker{margin-bottom:8px;font-size:12px}
-  .lede{margin-top:10px}
-  .menorah{margin-top:12px}
-  .feature{margin-top:18px}
-  .lede{font-size:17px}
+  .stripe{height:12px;margin:10px 0}
+  .logo{height:34px}
+  h1{font-size:25px}
+  .menorah{margin-top:4px}
+  .tally .big{font-size:26px}
+  .tally .of{font-size:14px}
+  .pic{aspect-ratio:auto;height:170px}
+  .feature{margin-top:0}
+  .lede{font-size:14px;margin-top:3px}
   .cup .num{font-size:28px}
   .feature{grid-template-columns:1fr;gap:16px;padding:14px}
   .actions .btn{width:100%;text-align:center;padding:16px 20px}
@@ -212,14 +214,15 @@ footer p{margin:0}
   <span class="steps" id="steps"></span>
 </div>
 
-<div class="stripe" aria-hidden="true"></div>
+<div class="stripe top" aria-hidden="true"></div>
 
 <div class="wrap">
   <header>
+    <div>
+      <h1>The Hanukkah <s>Gift</s> <em>Give</em> Guide</h1>
+      <p class="lede">Eight nights, eight causes for Israel. <b>Every gift adds light.</b></p>
+    </div>
     <img class="logo" src="sca-logo.png" alt="Sephardic Community Alliance" width="720" height="292">
-    <p class="kicker">Eight nights for Medinat Yisrael &middot; December 4&ndash;11, 2026</p>
-    <h1>The Hanukkah <s>Gift</s> <em>Give</em> Guide</h1>
-    <p class="lede">One cause for Israel each night. <b>Every gift adds light.</b></p>
   </header>
 
   <div class="menorah" id="menorah" aria-label="Menorah showing how full each night's light is"></div>
@@ -334,8 +337,8 @@ function drawMenorah(cur){
   const S = compact ? 58 : 90, X0 = compact ? 38 : 90, W = X0*2 + S*8, C = X0 + S*4;
   const xs = i => X0 + i*S;
   const slot = night => night <= 4 ? 9 - night : 8 - night;   // night 1 sits at the far right
-  let s = `<svg viewBox="0 0 ${W} 340" role="group">`;
-  const R = 150, cy = 168, dx = R*.866;   // Magen David behind the menorah, as on the flag
+  let s = `<svg viewBox="0 44 ${W} 290" role="group">`;
+  const R = 132, cy = 182, dx = R*.866;   // Magen David behind the menorah, as on the flag
   s += `<polygon class="star" points="${C},${cy-R} ${C+dx},${cy+R/2} ${C-dx},${cy+R/2}"/><polygon class="star" points="${C},${cy+R} ${C+dx},${cy-R/2} ${C-dx},${cy-R/2}"/>`;
   s += `<path class="metal" stroke-width="10" d="M${X0} 262H${W-X0}"/><path class="metal" stroke-width="12" d="M${C} 180V316"/><rect class="metal-fill" x="${C-90}" y="312" width="180" height="16" rx="8"/>`;
   const cup = (cx, top, pct, cls, num, label) => {
