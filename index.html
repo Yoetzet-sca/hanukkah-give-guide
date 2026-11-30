@@ -336,7 +336,8 @@ const ALL = { night:0,
   image:"share.png",
   shareLabel:"Share the Give Guide",
   shareText:"Eight nights, eight causes for Israel. Add your light:",
-  url:"", widget:"" };
+  url:"https://secure.givelively.org/donate/sephardic-community-alliance/hanukkah-give-guide-all-8-causes",
+  widget:"https://secure.givelively.org/widgets/branded_donation/sephardic-community-alliance/hanukkah-give-guide-all-8-causes.js" };
 /* ============================================================ */
 
 const SAMPLE = [1.08, .94, .81, .9, .66, .72, .5, .35];
@@ -552,8 +553,11 @@ function closeForm(){
 function openForm(n){
   closeForm();
   state.formNight = n.night;
+  // Give Lively has two kinds of embed. The "branded" kind (its script address contains branded_donation)
+  // also needs the campaign page address on the box it fills.
+  const branded = /\/branded_donation\//.test(n.widget);
   $("giveBox").innerHTML = `<p class="note" id="giveLoading">Loading the donation form&hellip;</p>
-    <div id="give-lively-widget" class="gl-simple-donation-widget"></div>
+    <div id="give-lively-widget" class="${branded ? "gl-branded-donation-widget" : "gl-simple-donation-widget"}"${branded ? ` data-widget-src="${esc(n.url)}?ref=sd_widget"` : ""}></div>
     <p class="note" id="giveFallback" hidden>The donation form appears here on the live site. If it does not load, <a href="${esc(n.url)}" target="_blank" rel="noopener">give on the campaign page</a>.</p>`;
   const w = document.getElementById("give-lively-widget");
   const done = () => { const l = $("giveLoading"); if (l) l.remove(); };
