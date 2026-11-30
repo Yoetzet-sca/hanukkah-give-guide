@@ -143,10 +143,6 @@ h1 em{font-style:normal;color:var(--flag)}
 .thanks h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,4vw,40px);line-height:1.1;margin:0 0 6px}
 .thanks p{margin:0;opacity:.92;max-width:36em}
 
-.remind{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:18px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:14px;font-size:15px}
-.remind b{font-weight:600;margin-right:4px}
-.remind[hidden]{display:none}
-
 /* Give bar that stays at the bottom of a phone screen until the form is in view */
 .sticky{display:none}
 @media (max-width:640px){
@@ -254,8 +250,6 @@ footer p{margin:0}
     <div><div id="fb" aria-live="polite"></div><div class="givebox" id="giveBox"></div></div>
   </section>
 
-  <div class="remind" id="remind"></div>
-
   <section class="guide" id="nights">
     <h3>The guide</h3>
     <ol id="list"></ol>
@@ -290,11 +284,6 @@ const ORG = "Sephardic Community Alliance";
 const OPEN_HOUR = 8;            // each night's cause opens at 8am Eastern on its date
 const SITE_URL = "https://hanukkahgiveguide.com/";      // used in share links; each night is SITE_URL#night-3
 const CAMPAIGN_END = "2026-12-13T00:00:00-05:00";      // after this the page shows the thank-you recap
-/* Reminders. The calendar file always shows. The other two buttons appear once a link is filled in:
-   WHATSAPP_LINK  an invite link to a WhatsApp group, community or channel where each night is posted
-   EMAIL_LINK     the signup page of your email tool (Mailchimp, Constant Contact and so on) */
-const WHATSAPP_LINK = "";
-const EMAIL_LINK = "";
 /* TOTALS_SHEET: the "Publish to web" CSV link of the Google Sheet tab that holds the totals.
    That tab needs two columns: the night number (1 to 8) and the amount raised. Leave empty to show sample numbers. */
 const TOTALS_SHEET = "";
@@ -505,10 +494,6 @@ function render(){
     : state.updated ? "Updated " + new Date(state.updated).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}) : "";
   $("org").textContent = ORG;
   $("preview").classList.toggle("on", state.preview);
-  $("remind").hidden = finished();
-  $("remind").innerHTML = `<b>Remind me each night:</b><a class="chip" href="reminders.ics">Add to calendar</a>`
-    + (WHATSAPP_LINK ? `<a class="chip" href="${esc(WHATSAPP_LINK)}" target="_blank" rel="noopener">WhatsApp</a>` : "")
-    + (EMAIL_LINK ? `<a class="chip" href="${esc(EMAIL_LINK)}" target="_blank" rel="noopener">Email</a>` : "");
   $("thanks").classList.toggle("on", finished());
   $("thanks").innerHTML = finished() ? `<h2>Thank you &middot; <span lang="he" dir="rtl">תודה רבה</span></h2><p>Together we raised ${money(total)} for Israel over eight nights. Every light is still open if you want to add more.</p>` : "";
   $("steps").innerHTML = NIGHTS.map(n => `<button aria-pressed="${n.night === state.previewNight}" aria-label="Preview night ${n.night}">${n.night}</button>`).join("")
