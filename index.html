@@ -99,9 +99,10 @@ h1 em{font-style:normal;color:var(--flag)}
 .pic img{display:block;width:100%;height:100%;object-fit:cover}
 .pic .ph{display:flex;align-items:center;justify-content:center;height:100%;padding:16px;text-align:center;font-size:14px;color:var(--muted);border:2px dashed var(--line);border-radius:12px}
 .pic .badge{position:absolute;left:10px;top:10px;min-width:46px;height:46px;padding:0 8px;border-radius:99px;background:var(--navy);color:var(--white);font-family:var(--display);font-weight:700;font-size:26px;line-height:46px;text-align:center;font-variant-numeric:lining-nums}
-.when{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--flag);font-weight:600;margin:0}
+.when{font-size:12px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;color:var(--flag);font-weight:600;margin:0}
 .feature h2{font-family:var(--display);font-weight:700;font-size:clamp(25px,3.6vw,36px);line-height:1.12;margin:6px 0 8px;color:var(--navy);text-wrap:balance}
 .feature p.blurb{margin:0;max-width:38em}
+.feature .meter{margin-top:16px}
 .story{margin:12px 0 0}
 .story summary{cursor:pointer;font-weight:600;color:var(--flag);list-style:none;display:inline-flex;align-items:center;gap:6px;padding:4px 0}
 .story summary::-webkit-details-marker{display:none}
@@ -264,7 +265,10 @@ footer p{margin:0}
 /* ============================================================
    EDIT THIS PART. Everything the site says comes from here.
    For each night:
-     title, blurb   the cause name and a one-line summary
+     headline       what a gift does, in a few words (shown as the big line)
+     ask            two sentences: who this is for and what the gift pays for
+     cta            the words on the give button, such as "Help Netanel"
+     title, blurb   the campaign name and a one-line summary (used when headline or ask is empty)
      story          the full story, one entry per paragraph (shown under "Read the full story")
      image          the campaign picture (a file next to this page, or the picture address from Give Lively)
      goal           that night's goal in dollars
@@ -286,6 +290,9 @@ const TOTALS_SHEET = "";
 const PLACEHOLDER_STORY = ["The full story goes here. Paste the text from the Give Lively campaign and it will open when someone taps Read the full story."];
 const NIGHTS = [
   { night:1, date:"2026-12-04", goal:10000,
+    headline:"Help buy Netanel’s rehabilitation device",
+    ask:"Netanel is a father of two who was wounded while serving in Israel. Your gift will help buy a device that moves his feet and ankles during rehabilitation.",
+    cta:"Help Netanel",
     title:"Light, Hope & Movement: Help Netanel This Chanukah",
     blurb:"Help buy a rehabilitation device for Netanel Felzenstein, an IDF reservist and father of two who was severely wounded in December 2023.",
     story:[
@@ -390,14 +397,14 @@ function drawFeature(cur){
     $("fp").innerHTML = (n.image ? `<img src="${esc(n.image)}" alt="" onerror="picFail(this)">` : `<div class="ph">Photo for night ${n.night} goes here.</div>`)
       + `<span class="badge">${n.night}</span>`;
   }
-  let h = `<p class="when">${tonight ? "Tonight &middot; " : ""}Night ${n.night} &middot; ${dayName(n)}</p>`;
-  h += `<h2>${esc(n.title)}</h2>`;
+  const head = n.headline || n.title, ask = n.ask || n.blurb;
+  let h = `<p class="when">${esc(ORG)} &middot; Hanukkah Give Guide &middot; Night ${n.night} of 8${tonight ? " &middot; Tonight" : ""}</p>`;
+  h += `<h2>${esc(head)}</h2><p class="blurb">${esc(ask)}</p>`;
   if (open){
     h += `<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,Math.round(pct*100))}"><i style="width:${Math.min(100,pct*100)}%"></i></div>`;
     h += `<div class="nums"><b>${money(r)} raised</b><span>${Math.round(pct*100)}% of ${money(n.goal)}</span></div>`;
     if (pct >= 1) h += `<p class="fullline">Night ${n.night} is full. Gifts still count.</p>`;
   }
-  h += `<p class="blurb">${esc(n.blurb)}</p>`;
   if (n.story && n.story.length){
     h += `<details class="story" id="story" ${state.storyOpen ? "open" : ""}><summary>Read the full story</summary><div class="txt">${n.story.map(p => `<p>${esc(p)}</p>`).join("")}</div></details>`;
   }
@@ -406,11 +413,11 @@ function drawFeature(cur){
   } else if (!n.widget){
     // no embed code yet for this night: fall back to a button that opens the campaign page
     h += `<div class="actions" id="giveSpot">` + (n.url
-      ? `<a class="btn" href="${esc(n.url)}" target="_blank" rel="noopener">Add your light</a>`
+      ? `<a class="btn" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.cta || "Add your light")}</a>`
       : `<span class="btn" aria-disabled="true">Give button goes here</span>`) + `</div>`;
   }
   if (open){
-    const msg = `Night ${n.night} of the Hanukkah Give Guide: ${n.title}. Add your light: ${nightLink(n)}`;
+    const msg = `Night ${n.night} of the Hanukkah Give Guide: ${head}. Add your light: ${nightLink(n)}`;
     h += `<div class="share"><span>Share night ${n.night}:</span>`
       + (navigator.share ? `<button class="chip" id="shareNative" type="button">Share</button>` : "")
       + `<a class="chip" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a>`
@@ -420,7 +427,7 @@ function drawFeature(cur){
   $("fb").innerHTML = h;
   const sn = $("shareNative"), sc = $("shareCopy");
   if (sn) sn.addEventListener("click", () => {
-    navigator.share({title:"Hanukkah Give Guide", text:`Night ${n.night}: ${n.title}. Add your light.`, url:nightLink(n)}).catch(() => {});
+    navigator.share({title:"Hanukkah Give Guide", text:`Night ${n.night}: ${head}. Add your light.`, url:nightLink(n)}).catch(() => {});
   });
   if (sc) sc.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(nightLink(n)); sc.textContent = "Link copied"; }
@@ -440,7 +447,7 @@ function drawList(cur){
     return `<li><button class="row ${open ? "" : "locked"}" data-night="${n.night}" aria-current="${state.selected === n.night}">
       <span class="rn">${n.night}</span>
       <span class="th" ${n.image ? "" : 'style="visibility:hidden"'}>${n.image ? `<img src="${esc(n.image)}" alt="" loading="lazy" onerror="picFail(this)">` : ""}</span>
-      <span class="rt">${esc(n.title)}${pill}</span>
+      <span class="rt">${esc(n.headline || n.title)}${pill}</span>
       <span class="rm">${right}</span></button></li>`;
   }).join("");
   $("list").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
@@ -537,7 +544,7 @@ let stickyWatch = null, giveInView = false;
 function drawSticky(cur){
   const n = NIGHTS[state.selected-1], open = n.night <= cur;
   const target = state.formNight ? $("giveBox") : $("giveSpot");
-  $("stickyBtn").textContent = `Give to night ${n.night}`;
+  $("stickyBtn").textContent = n.cta || `Give to night ${n.night}`;
   $("stickyBtn").onclick = () => { if (target) target.scrollIntoView({behavior:"smooth", block:"start"}); };
   if (stickyWatch) stickyWatch.disconnect();
   const show = () => $("sticky").classList.toggle("on", open && !!target && !giveInView);
