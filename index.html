@@ -108,6 +108,11 @@ h1 em{font-style:normal;color:var(--flag)}
 .feature h2{font-family:var(--display);font-weight:700;font-size:clamp(25px,3.6vw,36px);line-height:1.12;margin:6px 0 8px;color:var(--navy);text-wrap:balance}
 .feature p.blurb{margin:0;max-width:38em}
 .feature .meter{margin-top:16px}
+.col{min-width:0}
+.g-head{margin-top:18px}
+.g-give > .meter:first-child{margin-top:4px}
+.g-give > .actions:first-child{margin-top:0}
+.givebox:not(:empty){margin-top:20px}
 .story{margin:12px 0 0}
 .story summary{cursor:pointer;font-weight:600;color:var(--flag);list-style:none;display:inline-flex;align-items:center;gap:6px;padding:4px 0}
 .story summary::-webkit-details-marker{display:none}
@@ -207,7 +212,15 @@ footer p{margin:0}
   .feature{margin-top:0}
   .lede{font-size:14px;margin-top:3px}
   .cup .num{font-size:28px}
-  .feature{grid-template-columns:minmax(0,1fr);gap:16px;padding:14px}
+  .feature{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:14px}
+  .col, #fbL, #fb{display:contents}
+  .pic{order:1}
+  .g-head{order:2;margin-top:14px}
+  .g-give{order:3}
+  .g-give > .meter:first-child{margin-top:16px}
+  .g-give > .actions:first-child{margin-top:18px}
+  .g-more{order:4}
+  .givebox{order:5}
   .actions .ggbtn{width:100%;text-align:center;padding:16px 20px}
   .givebox{padding:8px}
   .ggrow{grid-template-columns:36px 65px 1fr;gap:6px 12px}
@@ -257,8 +270,8 @@ footer p{margin:0}
 
 <div class="wrap">
   <section class="feature" id="feature">
-    <div class="pic" id="fp"></div>
-    <div><div id="fb" aria-live="polite"></div><div class="givebox" id="giveBox"></div></div>
+    <div class="col" id="colL"><div class="pic" id="fp"></div><div id="fbL"></div></div>
+    <div class="col" id="colR"><div id="fb" aria-live="polite"></div><div class="givebox" id="giveBox"></div></div>
   </section>
 
   <section class="guide" id="nights">
@@ -431,11 +444,14 @@ function drawFeature(cur){
       + (all ? "" : `<span class="badge">${n.night}</span>`);
   }
   const head = n.headline || n.title, ask = n.ask || n.blurb;
-  let h = `<p class="when">${esc(ORG)} &middot; Hanukkah Give Guide &middot; ${all ? "All 8 nights" : "Night " + n.night + " of 8"}${tonight ? " &middot; Tonight" : ""}</p>`;
+  let h = `<div class="g-head"><p class="when">${esc(ORG)} &middot; Hanukkah Give Guide &middot; ${all ? "All 8 nights" : "Night " + n.night + " of 8"}${tonight ? " &middot; Tonight" : ""}</p>`;
   h += `<h2>${esc(head)}</h2><p class="blurb">${esc(ask)}</p>`;
   if (all){
     h += `<ul class="split">` + n.amounts.map(a => `<li><b>${money(a)}</b> gives ${money(a/8)} to each cause</li>`).join("") + `</ul>`;
   }
+  h += `</div>`;
+  const hHead = h;
+  h = `<div class="g-give">`;
   if (open){
     h += `<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,Math.round(pct*100))}"><i style="width:${Math.min(100,pct*100)}%"></i></div>`;
     h += `<div class="nums"><b>${money(r)} raised</b><span>${Math.round(pct*100)}% of ${money(n.goal)}</span></div>`;
@@ -450,7 +466,9 @@ function drawFeature(cur){
   else h += `<span class="ggbtn" aria-disabled="true">${all ? "All 8 causes form goes here" : "Give button goes here"}</span>`;
   h += all ? `<button class="linkbtn" id="otherBtn" type="button">or give to one night\u2019s cause</button>`
            : `<button class="linkbtn" id="otherBtn" type="button">or give to all 8 causes</button>`;
-  h += `</div>`;
+  h += `</div></div>`;
+  const hGive = h;
+  h = `<div class="g-more">`;
   if (n.story && n.story.length){
     h += `<details class="story" id="story" ${state.storyOpen ? "open" : ""}><summary>Read the full story</summary><div class="txt">${n.story.map(p => `<p>${esc(p)}</p>`).join("")}</div></details>`;
   }
@@ -461,7 +479,10 @@ function drawFeature(cur){
       + `<a class="chip" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a>`
       + `<a class="chip" href="sms:?&body=${encodeURIComponent(msg)}">Text</a></div>`;
   }
-  $("fb").innerHTML = h;
+  // On a computer the cause sits under the photo on the left and giving is on the right.
+  // On a phone the same pieces stack: photo, need, progress and button, story, share, form.
+  $("fbL").innerHTML = hHead + h + `</div>`;
+  $("fb").innerHTML = hGive;
   const gb = $("giveBtn"), ob = $("otherBtn"), st = $("story");
   if (gb) gb.addEventListener("click", () => $("giveBox").scrollIntoView({behavior:"smooth", block:"start"}));
   if (ob) ob.addEventListener("click", () => { select(all ? Math.max(1, cur) : 0); $("feature").scrollIntoView({behavior:"smooth", block:"start"}); });
