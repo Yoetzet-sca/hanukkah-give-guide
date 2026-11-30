@@ -39,4 +39,4 @@ Each night has its own link, for example `https://hanukkahgiveguide.com/#night-3
 
 ## Give to all 8 causes
 
-The shamash opens one gift shared across all eight causes. It needs its own Give Lively campaign: put its page and embed script in `ALL` in `index.html`, and set that campaign's suggested amounts to 144, 288, 416, 808 and 1440. In the totals sheet, add a row whose first column says `all` with the amount given to that campaign; the page credits one eighth to each night.
+The shamash opens one gift shared across all eight causes. It needs its own Give Lively campaign: put its page and embed script in `ALL` in `index.html`, and keep the embed's four amount buttons at 144, 288, 416 and 808. In the totals sheet, add a row whose first column says `all` with the amount given to that campaign; the page credits one eighth to each night.

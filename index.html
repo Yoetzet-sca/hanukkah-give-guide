@@ -327,17 +327,17 @@ const NIGHTS = [
 ];
 /* The shamash: one gift shared equally across all eight causes.
    It needs its own Give Lively campaign. Put that campaign's page in url and its embed script in widget,
-   and set the campaign's suggested amounts to the same numbers as "amounts" below (each divides evenly by 8). */
+   and keep the amount buttons in the embed the same as "amounts" below (each divides evenly by 8). */
 const ALL = { night:0,
   headline:"Give to all 8 causes",
   ask:"One gift, shared equally. Each cause receives its share, and each light fills on its night.",
   cta:"Give to all 8 causes",
-  amounts:[144, 288, 416, 808, 1440],
+  amounts:[144, 288, 416, 808],   // the simple Give Lively form allows four amount buttons
   image:"share.png",
   shareLabel:"Share the Give Guide",
   shareText:"Eight nights, eight causes for Israel. Add your light:",
   url:"https://secure.givelively.org/donate/sephardic-community-alliance/hanukkah-give-guide-all-8-causes",
-  widget:"https://secure.givelively.org/widgets/branded_donation/sephardic-community-alliance/hanukkah-give-guide-all-8-causes.js" };
+  widget:"https://secure.givelively.org/widgets/simple_donation/sephardic-community-alliance/hanukkah-give-guide-all-8-causes.js?show_suggested_amount_buttons=true&show_in_honor_of=false&address_required=false&has_required_custom_question=false&suggested_donation_amounts[]=144&suggested_donation_amounts[]=288&suggested_donation_amounts[]=416&suggested_donation_amounts[]=808" };
 /* ============================================================ */
 
 const SAMPLE = [1.08, .94, .81, .9, .66, .72, .5, .35];
