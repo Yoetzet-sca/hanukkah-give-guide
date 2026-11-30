@@ -127,8 +127,19 @@ h1 em{font-style:normal;color:var(--flag)}
 .split li{padding:8px 12px;background:var(--white);border:1px solid var(--line);border-radius:10px}
 .split b{color:var(--navy)}
 
+.ggbtn{display:inline-block;font:inherit;font-weight:700;font-size:18px;text-decoration:none;cursor:pointer;padding:14px 26px;border-radius:99px;border:0;background:var(--navy);color:var(--white)}
+.ggbtn:hover{background:var(--flag)}
+.ggbtn[aria-disabled="true"]{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
+.note{font-size:14px;color:var(--muted);margin:0}
+.givebox{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px;min-height:120px;scroll-margin-top:12px;max-width:100%;overflow-x:auto}
+.givebox:empty{display:none}
+.givebox .note{padding:8px 4px}
+.givebox .note a{color:var(--flag);font-weight:600}
+
 /* Share, full-light line, celebration, thank-you */
-.share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;font-size:14px;color:var(--muted)}
+.share{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:14px 0 0;font-size:14px;line-height:1.3;color:var(--muted)}
+.share span{min-width:0;margin-right:2px}
+.share .chip{flex:none;font-size:13px;padding:7px 12px}
 .chip{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--white);color:var(--navy);text-decoration:none;cursor:pointer}
 .chip:hover{border-color:var(--flag);color:var(--flag)}
 .fullline{margin:10px 0 0;font-weight:700;color:var(--oil-deep)}
@@ -149,7 +160,7 @@ h1 em{font-style:normal;color:var(--flag)}
   body{padding-bottom:104px}
   .sticky{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(17,51,90,.12)}
   .sticky.on{display:block}
-  .sticky .btn{display:block;width:100%;text-align:center;padding:14px 20px}
+  .sticky .ggbtn{display:block;width:100%;text-align:center;padding:14px 20px}
   .sticky .linkbtn{display:block;width:100%;text-align:center;padding:6px 0 0;font-size:14px}
   .sticky .linkbtn[hidden]{display:none}
   .actions{align-items:stretch}
@@ -160,16 +171,16 @@ h1 em{font-style:normal;color:var(--flag)}
 .guide{margin:52px 0 0}
 .guide h3{font-family:var(--display);font-weight:800;font-size:30px;margin:0 0 6px;color:var(--navy)}
 .guide ol{list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:48px 80px 1fr 190px;gap:6px 18px;align-items:center;width:100%;padding:16px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.row .rn{font-family:var(--display);font-weight:700;font-size:40px;line-height:1;color:var(--navy);font-variant-numeric:lining-nums tabular-nums}
-.row .th{width:80px;height:48px;border-radius:8px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
-.row .th img{display:block;width:100%;height:100%;object-fit:cover}
-.row .rt{font-weight:600;font-size:18px}
-.row .rd{display:block;font-weight:400;font-size:14px;color:var(--muted)}
-.row .rm{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
-.row .rm .meter{height:8px;margin:0 0 6px}
-.row.locked .rn,.row.locked .rt,.row.locked .th{opacity:.5}
-.row[aria-current="true"] .rt{color:var(--flag)}
+.ggrow{display:grid;grid-template-columns:48px 80px 1fr 190px;gap:6px 18px;align-items:center;width:100%;padding:16px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ggrow .rn{font-family:var(--display);font-weight:700;font-size:40px;line-height:1;color:var(--navy);font-variant-numeric:lining-nums tabular-nums}
+.ggrow .th{width:80px;height:48px;border-radius:8px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.ggrow .th img{display:block;width:100%;height:100%;object-fit:cover}
+.ggrow .rt{font-weight:600;font-size:18px}
+.ggrow .rd{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.ggrow .rm{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.ggrow .rm .meter{height:8px;margin:0 0 6px}
+.ggrow.locked .rn,.ggrow.locked .rt,.ggrow.locked .th{opacity:.5}
+.ggrow[aria-current="true"] .rt{color:var(--flag)}
 .pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-left:8px;vertical-align:2px}
 .pill.full{border-color:var(--oil-deep);color:var(--oil-deep)}
 
@@ -197,12 +208,12 @@ footer p{margin:0}
   .lede{font-size:14px;margin-top:3px}
   .cup .num{font-size:28px}
   .feature{grid-template-columns:minmax(0,1fr);gap:16px;padding:14px}
-  .actions .btn{width:100%;text-align:center;padding:16px 20px}
+  .actions .ggbtn{width:100%;text-align:center;padding:16px 20px}
   .givebox{padding:8px}
-  .row{grid-template-columns:36px 65px 1fr;gap:6px 12px}
-  .row .rn{font-size:32px}
-  .row .th{width:65px;height:39px}
-  .row .rm{grid-column:1/-1;text-align:left}
+  .ggrow{grid-template-columns:36px 65px 1fr;gap:6px 12px}
+  .ggrow .rn{font-size:32px}
+  .ggrow .th{width:65px;height:39px}
+  .ggrow .rm{grid-column:1/-1;text-align:left}
   .tally .stamp{margin-left:0;width:100%}
   .value{grid-template-columns:1fr;padding:20px}
   .value img{height:52px}
@@ -262,7 +273,7 @@ footer p{margin:0}
 </div>
 
 <div class="toast" id="toast" role="status"></div>
-<div class="sticky" id="sticky"><button class="btn" id="stickyBtn" type="button"></button><button class="linkbtn" id="stickyAll" type="button">Give to all 8 causes</button></div>
+<div class="sticky" id="sticky"><button class="ggbtn" id="stickyBtn" type="button"></button><button class="linkbtn" id="stickyAll" type="button">Give to all 8 causes</button></div>
 
 <script>
 /* ============================================================
@@ -432,10 +443,10 @@ function drawFeature(cur){
   // main button, with the other choice directly beneath it
   const label = esc(n.cta || `Give to night ${n.night}`);
   h += `<div class="actions" id="giveSpot">`;
-  if (!open) h += `<span class="btn" aria-disabled="true">Opens ${dayName(n)}</span>`;
-  else if (n.widget) h += `<button class="btn" id="giveBtn" type="button">${label}</button>`;
-  else if (n.url) h += `<a class="btn" href="${esc(n.url)}" target="_blank" rel="noopener">${label}</a>`;
-  else h += `<span class="btn" aria-disabled="true">${all ? "All 8 causes form goes here" : "Give button goes here"}</span>`;
+  if (!open) h += `<span class="ggbtn" aria-disabled="true">Opens ${dayName(n)}</span>`;
+  else if (n.widget) h += `<button class="ggbtn" id="giveBtn" type="button">${label}</button>`;
+  else if (n.url) h += `<a class="ggbtn" href="${esc(n.url)}" target="_blank" rel="noopener">${label}</a>`;
+  else h += `<span class="ggbtn" aria-disabled="true">${all ? "All 8 causes form goes here" : "Give button goes here"}</span>`;
   h += all ? `<button class="linkbtn" id="otherBtn" type="button">or give to one night\u2019s cause</button>`
            : `<button class="linkbtn" id="otherBtn" type="button">or give to all 8 causes</button>`;
   h += `</div>`;
@@ -463,7 +474,7 @@ function drawList(cur){
     const right = open
       ? `<div class="meter"><i style="width:${Math.min(100,pct*100)}%"></i></div>${money(r)} of ${money(n.goal)}`
       : `Opens ${dayName(n)}`;
-    return `<li><button class="row ${open ? "" : "locked"}" data-night="${n.night}" aria-current="${state.selected === n.night}">
+    return `<li><button class="ggrow ${open ? "" : "locked"}" data-night="${n.night}" aria-current="${state.selected === n.night}">
       <span class="rn">${n.night}</span>
       <span class="th" ${n.image ? "" : 'style="visibility:hidden"'}>${n.image ? `<img src="${esc(n.image)}" alt="" loading="lazy" onerror="picFail(this)">` : ""}</span>
       <span class="rt">${esc(n.headline || n.title)}${pill}</span>
