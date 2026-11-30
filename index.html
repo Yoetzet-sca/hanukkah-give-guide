@@ -128,6 +128,8 @@ h1 em{font-style:normal;color:var(--flag)}
 .nums span{color:var(--muted)}
 .actions{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:18px 0 0;scroll-margin-top:12px}
 .linkbtn{font:inherit;font-size:15px;font-weight:600;background:none;border:0;padding:6px 2px;color:var(--flag);text-decoration:underline;cursor:pointer}
+.splitnote{margin:14px 0 0;font-size:14px;line-height:1.55;color:var(--muted);font-variant-numeric:tabular-nums}
+.splitnote b{color:var(--navy-deep);font-weight:600}
 .split{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-variant-numeric:tabular-nums;max-width:24em}
 .split li{padding:8px 12px;background:var(--white);border:1px solid var(--line);border-radius:10px}
 .split b{color:var(--navy)}
@@ -446,9 +448,6 @@ function drawFeature(cur){
   const head = n.headline || n.title, ask = n.ask || n.blurb;
   let h = `<div class="g-head"><p class="when">${esc(ORG)} &middot; Hanukkah Give Guide &middot; ${all ? "All 8 nights" : "Night " + n.night + " of 8"}${tonight ? " &middot; Tonight" : ""}</p>`;
   h += `<h2>${esc(head)}</h2><p class="blurb">${esc(ask)}</p>`;
-  if (all){
-    h += `<ul class="split">` + n.amounts.map(a => `<li><b>${money(a)}</b> gives ${money(a/8)} to each cause</li>`).join("") + `</ul>`;
-  }
   h += `</div>`;
   const hHead = h;
   h = `<div class="g-give">`;
@@ -466,7 +465,12 @@ function drawFeature(cur){
   else h += `<span class="ggbtn" aria-disabled="true">${all ? "All 8 causes form goes here" : "Give button goes here"}</span>`;
   h += all ? `<button class="linkbtn" id="otherBtn" type="button">or give to one night\u2019s cause</button>`
            : `<button class="linkbtn" id="otherBtn" type="button">or give to all 8 causes</button>`;
-  h += `</div></div>`;
+  h += `</div>`;
+  if (all){
+    // plain text, right above the form's amount buttons, so it reads as an explanation and not as more buttons
+    h += `<p class="splitnote"><b>How your gift is shared:</b> ` + n.amounts.map((a,i) => `${money(a)} gives ${money(a/8)}${i ? "" : " to each cause"}`).join(" &middot; ") + `</p>`;
+  }
+  h += `</div>`;
   const hGive = h;
   h = `<div class="g-more">`;
   if (n.story && n.story.length){
