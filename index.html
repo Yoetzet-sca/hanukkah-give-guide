@@ -29,6 +29,7 @@
   --oil:#e0a22c;
   --oil-deep:#b47514;
   --flame:#f5a623;
+  --bronze:#8c5a2b;      /* the hanukkiah, after the bronze one lit at the Kotel */
   --muted:#5a7190;
   --line:rgba(27,74,122,.18);
   --display:"Frank Ruhl Libre", Georgia, "Times New Roman", serif;
@@ -44,7 +45,6 @@ img{max-width:100%}
 
 .stripe{height:20px;background:var(--flag);margin:14px 0}
 .stripe.top{margin-top:0}
-.star{fill:none;stroke:var(--flag);stroke-width:13;opacity:.2}
 
 /* Preview bar */
 .preview{display:none;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 20px;background:var(--paper);border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
@@ -66,12 +66,15 @@ h1 em{font-style:normal;color:var(--flag)}
 .lede b{color:var(--navy-deep);font-weight:600}
 
 /* Menorah */
-.menorah{margin:10px auto 0;max-width:760px}
+.menorah{margin:6px auto 0;max-width:620px}
 .menorah svg{display:block;width:100%;height:auto;overflow:visible}
 .cup{cursor:pointer}
-.cup .glass{fill:var(--paper);stroke:var(--navy);stroke-width:2}
+.cup .glass{fill:#e6f0fa;stroke:#6f93b8;stroke-width:2}
+.cup .shine{stroke:var(--white);stroke-width:3;stroke-linecap:round;opacity:.8}
 .cup .oil{fill:var(--oil);transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.cup .num{fill:var(--muted);font-family:var(--display);font-size:22px;font-weight:700;text-anchor:middle}
+.cup .num{fill:var(--navy-deep);font-family:var(--display);font-size:26px;font-weight:800;text-anchor:middle;paint-order:stroke;stroke:var(--white);stroke-width:5px;stroke-linejoin:round}
+.cup .lab{fill:var(--flag);font-family:var(--body);font-size:20px;font-weight:700;text-anchor:middle;text-decoration:underline}
+.mstar{fill:var(--white);stroke:var(--bronze);stroke-width:3;stroke-linejoin:round}
 .cup .ring{fill:none;stroke:var(--flag);stroke-width:2.5;opacity:0}
 .cup.sel .ring{opacity:1}
 .cup.sel .num{fill:var(--flag)}
@@ -82,8 +85,8 @@ h1 em{font-style:normal;color:var(--flag)}
 .lit .flame{opacity:1;animation:flicker 1.1s ease-in-out infinite alternate}
 .lit.full .flame{filter:drop-shadow(0 0 9px var(--oil))}
 .wick{stroke:var(--navy-deep);stroke-width:2;stroke-linecap:round}
-.metal{stroke:var(--navy);stroke-linecap:round;fill:none}
-.metal-fill{fill:var(--navy)}
+.metal{stroke:var(--bronze);stroke-linecap:round;fill:none}
+.metal-fill{fill:var(--bronze)}
 @keyframes flicker{0%{transform:scale(1,1) skewX(0)}25%{transform:scale(.88,1.16) skewX(-6deg)}50%{transform:scale(1.07,.9) skewX(5deg)}75%{transform:scale(.92,1.12) skewX(-3deg)}100%{transform:scale(1.04,.95) skewX(3deg)}}
 @media (prefers-reduced-motion:reduce){.lit .flame{animation:none}.cup .oil{transition:none}}
 
@@ -98,7 +101,7 @@ h1 em{font-style:normal;color:var(--flag)}
 .pic{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:5/3;background:var(--white);border:1px solid var(--line)}
 .pic img{display:block;width:100%;height:100%;object-fit:cover}
 .pic .ph{display:flex;align-items:center;justify-content:center;height:100%;padding:16px;text-align:center;font-size:14px;color:var(--muted);border:2px dashed var(--line);border-radius:12px}
-.pic .badge{position:absolute;left:10px;top:10px;min-width:46px;height:46px;padding:0 8px;border-radius:99px;background:var(--navy);color:var(--white);font-family:var(--display);font-weight:700;font-size:26px;line-height:46px;text-align:center;font-variant-numeric:lining-nums}
+.pic .badge{position:absolute;left:10px;top:10px;min-width:46px;height:46px;padding:0 12px;border-radius:99px;background:var(--navy);color:var(--white);font-family:var(--display);font-weight:700;font-size:26px;line-height:46px;text-align:center;font-variant-numeric:lining-nums}
 .when{font-size:12px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;color:var(--flag);font-weight:600;margin:0}
 .feature h2{font-family:var(--display);font-weight:700;font-size:clamp(25px,3.6vw,36px);line-height:1.12;margin:6px 0 8px;color:var(--navy);text-wrap:balance}
 .feature p.blurb{margin:0;max-width:38em}
@@ -116,7 +119,14 @@ h1 em{font-style:normal;color:var(--flag)}
 .nums{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;font-variant-numeric:tabular-nums}
 .nums b{font-weight:600}
 .nums span{color:var(--muted)}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:20px 0 0}
+.actions{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:18px 0 0;scroll-margin-top:12px}
+.linkbtn{font:inherit;font-size:15px;font-weight:600;background:none;border:0;padding:6px 2px;color:var(--flag);text-decoration:underline;cursor:pointer}
+.split{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-variant-numeric:tabular-nums;max-width:24em}
+.split li{padding:8px 12px;background:var(--white);border:1px solid var(--line);border-radius:10px}
+.split b{color:var(--navy)}
+.ig{display:flex;gap:14px;align-items:flex-start;margin:10px 0 0;padding:12px;background:var(--white);border:1px solid var(--line);border-radius:12px}
+.ig img{width:112px;height:auto;border-radius:8px;border:1px solid var(--line)}
+.ig .col{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .btn{display:inline-block;font:inherit;font-weight:700;font-size:18px;text-decoration:none;cursor:pointer;padding:14px 26px;border-radius:99px;border:0;background:var(--navy);color:var(--white)}
 .btn:hover{background:var(--flag)}
 .btn[aria-disabled="true"]{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
@@ -149,10 +159,14 @@ h1 em{font-style:normal;color:var(--flag)}
 /* Give bar that stays at the bottom of a phone screen until the form is in view */
 .sticky{display:none}
 @media (max-width:640px){
-  body{padding-bottom:76px}
+  body{padding-bottom:104px}
   .sticky{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(17,51,90,.12)}
   .sticky.on{display:block}
   .sticky .btn{display:block;width:100%;text-align:center;padding:14px 20px}
+  .sticky .linkbtn{display:block;width:100%;text-align:center;padding:6px 0 0;font-size:14px}
+  .sticky .linkbtn[hidden]{display:none}
+  .actions{align-items:stretch}
+  .actions .linkbtn{text-align:center}
 }
 
 /* The guide list */
@@ -259,7 +273,7 @@ footer p{margin:0}
 </div>
 
 <div class="toast" id="toast" role="status"></div>
-<div class="sticky" id="sticky"><button class="btn" id="stickyBtn" type="button"></button></div>
+<div class="sticky" id="sticky"><button class="btn" id="stickyBtn" type="button"></button><button class="linkbtn" id="stickyAll" type="button">Give to all 8 causes</button></div>
 
 <script>
 /* ============================================================
@@ -268,6 +282,9 @@ footer p{margin:0}
      headline       what a gift does, in a few words (shown as the big line)
      ask            two sentences: who this is for and what the gift pays for
      cta            the words on the give button, such as "Help Netanel"
+     shareLabel     the heading over the share buttons, such as "Share Netanel’s story"
+     shareText      the short message WhatsApp and Text open with (the night link is added for you)
+     storyImage     the vertical picture offered for Instagram Stories
      title, blurb   the campaign name and a one-line summary (used when headline or ask is empty)
      story          the full story, one entry per paragraph (shown under "Read the full story")
      image          the campaign picture (a file next to this page, or the picture address from Give Lively)
@@ -293,6 +310,9 @@ const NIGHTS = [
     headline:"Help buy Netanel’s rehabilitation device",
     ask:"Netanel is a father of two who was wounded while serving in Israel. Your gift will help buy a device that moves his feet and ankles during rehabilitation.",
     cta:"Help Netanel",
+    shareLabel:"Share Netanel’s story",
+    shareText:"Netanel is a father of two who was wounded while serving in Israel. Help buy the device he needs for rehabilitation:",
+    storyImage:"story-night-1.png",
     title:"Light, Hope & Movement: Help Netanel This Chanukah",
     blurb:"Help buy a rehabilitation device for Netanel Felzenstein, an IDF reservist and father of two who was severely wounded in December 2023.",
     story:[
@@ -312,6 +332,18 @@ const NIGHTS = [
   { night:7, date:"2026-12-10", goal:1800, title:"Night seven cause", blurb:"One line on what tonight's gifts make possible.", story:PLACEHOLDER_STORY, image:"", url:"", widget:"" },
   { night:8, date:"2026-12-11", goal:1800, title:"Night eight cause", blurb:"One line on what tonight's gifts make possible.", story:PLACEHOLDER_STORY, image:"", url:"", widget:"" },
 ];
+/* The shamash: one gift shared equally across all eight causes.
+   It needs its own Give Lively campaign. Put that campaign's page in url and its embed script in widget,
+   and set the campaign's suggested amounts to the same numbers as "amounts" below (each divides evenly by 8). */
+const ALL = { night:0,
+  headline:"Give to all 8 causes",
+  ask:"One gift, shared equally. Each cause receives its share, and each light fills on its night.",
+  cta:"Give to all 8 causes",
+  amounts:[144, 288, 416, 808, 1440],
+  image:"share.png", storyImage:"story-all.png",
+  shareLabel:"Share the Give Guide",
+  shareText:"Eight nights, eight causes for Israel. Add your light:",
+  url:"", widget:"" };
 /* ============================================================ */
 
 const SAMPLE = [1.08, .94, .81, .9, .66, .72, .5, .35];
@@ -321,7 +353,7 @@ const money = n => "$" + Math.round(n).toLocaleString("en-US");
 const opensAt = n => new Date(`${n.date}T${String(OPEN_HOUR).padStart(2,"0")}:00:00-05:00`);
 const dayName = n => new Date(n.date + "T12:00:00-05:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"America/New_York"});
 
-let state = { preview:true, previewNight:3, raised:{}, updated:null, selected:null, formNight:null, storyOpen:false, picNight:null, fullSeen:null, burst:null };
+let state = { preview:true, previewNight:3, raised:{}, updated:null, selected:null, formNight:null, storyOpen:false, igOpen:false, picNight:null, fullSeen:null, burst:null };
 
 function currentNight(){
   if (state.preview) return Math.min(8, state.previewNight);
@@ -331,52 +363,57 @@ function currentNight(){
   return cur;
 }
 function finished(){ return state.preview ? state.previewNight === 9 : Date.now() > new Date(CAMPAIGN_END).getTime(); }
-function nightLink(n){ return SITE_URL + "#night-" + n.night; }
+function nightLink(n){ return SITE_URL + (n.night ? "#night-" + n.night : "#all"); }
+function sel(){ return state.selected === 0 ? ALL : NIGHTS[state.selected-1]; }
+ALL.goal = NIGHTS.reduce((a,n) => a + n.goal, 0);
+/* A night's total is its own campaign plus one eighth of everything given to "all 8 causes". */
 function raisedFor(n){
+  if (n.night === 0) return NIGHTS.reduce((a,x) => a + raisedFor(x), 0);
   if (state.preview){
     const p = state.previewNight, f = SAMPLE[n.night-1];
     return n.night < p ? n.goal*f : n.night === p ? n.goal*f*.45 : 0;
   }
-  return Number(state.raised[n.night] || 0);
+  return Number(state.raised[n.night] || 0) + Number(state.raised.all || 0)/8;
 }
 
+/* The hanukkiah: curved bronze branches, glass oil cups and a small Magen David, after the one lit at the Kotel.
+   The eight numbered cups are the nights (night 1 on the right). The raised middle cup is the shamash: give to all 8. */
 function drawMenorah(cur){
-  const compact = window.matchMedia("(max-width:640px)").matches;   // phones get a tighter, larger-drawn menorah
-  const S = compact ? 58 : 90, X0 = compact ? 38 : 90, W = X0*2 + S*8, C = X0 + S*4;
-  const xs = i => X0 + i*S;
-  const slot = night => night <= 4 ? 9 - night : 8 - night;   // night 1 sits at the far right
-  let s = `<svg viewBox="0 44 ${W} 290" role="group">`;
-  const R = 132, cy = 182, dx = R*.866;   // Magen David behind the menorah, as on the flag
-  s += `<polygon class="star" points="${C},${cy-R} ${C+dx},${cy+R/2} ${C-dx},${cy+R/2}"/><polygon class="star" points="${C},${cy+R} ${C+dx},${cy-R/2} ${C-dx},${cy-R/2}"/>`;
-  s += `<path class="metal" stroke-width="10" d="M${X0} 262H${W-X0}"/><path class="metal" stroke-width="12" d="M${C} 180V316"/><rect class="metal-fill" x="${C-90}" y="312" width="180" height="16" rx="8"/>`;
-  const cup = (cx, top, pct, cls, num, label) => {
+  const S = 58, X0 = 38, W = 540, C = 270, TOP = 132, SH = 88, YB = TOP + 92;
+  const slot = night => night <= 4 ? 9 - night : 8 - night;
+  let s = `<svg viewBox="0 22 ${W} 344" role="group">`;
+  for (let i = 4; i >= 1; i--) s += `<path class="metal" stroke-width="7" d="M${C - i*S} ${YB}A${i*S} ${i*24} 0 0 0 ${C + i*S} ${YB}"/>`;
+  s += `<path class="metal" stroke-width="10" d="M${C} ${SH+92}V340"/>`;
+  s += `<rect class="metal-fill" x="${C-62}" y="336" width="124" height="12" rx="6"/><rect class="metal-fill" x="${C-96}" y="346" width="192" height="16" rx="8"/>`;
+  const sr = 15, sy = 208, sx = sr*.866;
+  s += `<polygon class="mstar" points="${C},${sy-sr} ${C+sx},${sy+sr/2} ${C-sx},${sy+sr/2}"/><polygon class="mstar" style="fill:none" points="${C},${sy+sr} ${C+sx},${sy-sr/2} ${C-sx},${sy-sr/2}"/>`;
+  const cup = (cx, top, pct, cls, night, label) => {
     const id = "c" + cx;
-    let g = `<g class="cup ${cls}" ${num ? `data-night="${num}" role="button" tabindex="0" aria-label="${label}"` : `aria-hidden="true"`}>`;
-    g += `<path class="metal" stroke-width="6" d="M${cx} ${top+84}V262"/>`;
+    const tim = `style="animation-duration:${(.8 + (cx % 7)/10).toFixed(1)}s;animation-delay:-${((cx % 5)/5).toFixed(1)}s"`;   // each flame flickers on its own beat
+    let g = `<g class="cup ${cls}" data-night="${night}" role="button" tabindex="0" aria-label="${label}">`;
+    g += `<rect class="metal-fill" x="${cx-15}" y="${top+83}" width="30" height="9" rx="3"/>`;
     g += `<clipPath id="${id}"><rect x="${cx-18}" y="${top+4}" width="36" height="76" rx="5"/></clipPath>`;
     g += `<rect class="glass" x="${cx-22}" y="${top}" width="44" height="84" rx="8"/>`;
     g += `<g clip-path="url(#${id})"><rect class="oil" x="${cx-18}" y="${top+4}" width="36" height="76" style="transform:scaleY(${pct})"/></g>`;
+    g += `<path class="shine" d="M${cx-14} ${top+12}V${top+34}"/>`;
     g += `<path class="wick" d="M${cx} ${top+6}V${top-6}"/>`;
-    const tim = `style="animation-duration:${(.8 + (cx % 7)/10).toFixed(1)}s;animation-delay:-${((cx % 5)/5).toFixed(1)}s"`;   // each flame flickers on its own beat
     g += `<path class="flame" ${tim} d="M${cx} ${top-40}C${cx+13} ${top-22} ${cx+10} ${top-6} ${cx} ${top-6}C${cx-10} ${top-6} ${cx-13} ${top-22} ${cx} ${top-40}Z"/>`;
     g += `<path class="flame core" ${tim} d="M${cx} ${top-26}C${cx+6} ${top-17} ${cx+5} ${top-8} ${cx} ${top-8}C${cx-5} ${top-8} ${cx-6} ${top-17} ${cx} ${top-26}Z"/>`;
-    if (num){
-      g += `<rect class="ring" x="${cx-28}" y="${top-7}" width="56" height="98" rx="13"/>`;
-      g += `<text class="num" x="${cx}" y="300">${num}</text>`;
-      g += `<rect x="${cx-S/2}" y="${top-46}" width="${S}" height="230" fill="transparent"/>`;
-    }
+    g += `<rect class="ring" x="${cx-28}" y="${top-7}" width="56" height="98" rx="13"/>`;
+    g += night ? `<text class="num" x="${cx}" y="${top+56}">${night}</text>` : `<text class="lab" x="${cx}" y="${top-50}">Give to all 8 causes</text>`;
+    g += `<rect x="${cx-S/2}" y="${top - (night ? 46 : 66)}" width="${S}" height="${night ? 150 : 170}" fill="transparent"/>`;
     return g + `</g>`;
   };
-  s += cup(C, 92, cur > 0 ? 1 : 0, cur > 0 ? "lit" : "locked", 0, "");
   NIGHTS.forEach(n => {
     const pct = Math.min(1, raisedFor(n)/n.goal), open = n.night <= cur;
     const cls = [open ? "lit" : "locked", pct >= 1 ? "full" : "", state.selected === n.night ? "sel" : "", state.burst === n.night ? "burst" : ""].join(" ");
     const label = `Night ${n.night}, ${open ? Math.round(raisedFor(n)/n.goal*100) + " percent full" : "opens " + dayName(n)}`;
-    s += cup(xs(slot(n.night)), 132, pct, cls, n.night, label);
+    s += cup(X0 + slot(n.night)*S, TOP, open ? pct : 0, cls, n.night, label);
   });
+  s += cup(C, SH, 1, "lit" + (state.selected === 0 ? " sel" : ""), 0, "Give to all 8 causes");
   $("menorah").innerHTML = s + `</svg>`;
   $("menorah").querySelectorAll("[data-night]").forEach(g => {
-    const pick = () => select(+g.dataset.night);
+    const pick = () => { select(+g.dataset.night); if (+g.dataset.night === 0) $("feature").scrollIntoView({behavior:"smooth", block:"start"}); };
     g.addEventListener("click", pick);
     g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); pick(); } });
   });
@@ -390,50 +427,61 @@ function picFail(img){
 }
 
 function drawFeature(cur){
-  const n = NIGHTS[state.selected-1], r = raisedFor(n), pct = r/n.goal, open = n.night <= cur;
-  const tonight = n.night === cur && !finished();
+  const n = sel(), all = n.night === 0, r = raisedFor(n), pct = r/n.goal, open = n.night <= cur;
+  const tonight = !all && n.night === cur && !finished();
   if (state.picNight !== n.night){
     state.picNight = n.night;
     $("fp").innerHTML = (n.image ? `<img src="${esc(n.image)}" alt="" onerror="picFail(this)">` : `<div class="ph">Photo for night ${n.night} goes here.</div>`)
-      + `<span class="badge">${n.night}</span>`;
+      + (all ? "" : `<span class="badge">${n.night}</span>`);
   }
   const head = n.headline || n.title, ask = n.ask || n.blurb;
-  let h = `<p class="when">${esc(ORG)} &middot; Hanukkah Give Guide &middot; Night ${n.night} of 8${tonight ? " &middot; Tonight" : ""}</p>`;
+  let h = `<p class="when">${esc(ORG)} &middot; Hanukkah Give Guide &middot; ${all ? "All 8 nights" : "Night " + n.night + " of 8"}${tonight ? " &middot; Tonight" : ""}</p>`;
   h += `<h2>${esc(head)}</h2><p class="blurb">${esc(ask)}</p>`;
+  if (all){
+    h += `<ul class="split">` + n.amounts.map(a => `<li><b>${money(a)}</b> gives ${money(a/8)} to each cause</li>`).join("") + `</ul>`;
+  }
   if (open){
     h += `<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,Math.round(pct*100))}"><i style="width:${Math.min(100,pct*100)}%"></i></div>`;
     h += `<div class="nums"><b>${money(r)} raised</b><span>${Math.round(pct*100)}% of ${money(n.goal)}</span></div>`;
-    if (pct >= 1) h += `<p class="fullline">Night ${n.night} is full. Gifts still count.</p>`;
+    if (pct >= 1 && !all) h += `<p class="fullline">Night ${n.night} is full. Gifts still count.</p>`;
   }
+  // main button, with the other choice directly beneath it
+  const label = esc(n.cta || `Give to night ${n.night}`);
+  h += `<div class="actions" id="giveSpot">`;
+  if (!open) h += `<span class="btn" aria-disabled="true">Opens ${dayName(n)}</span>`;
+  else if (n.widget) h += `<button class="btn" id="giveBtn" type="button">${label}</button>`;
+  else if (n.url) h += `<a class="btn" href="${esc(n.url)}" target="_blank" rel="noopener">${label}</a>`;
+  else h += `<span class="btn" aria-disabled="true">${all ? "All 8 causes form goes here" : "Give button goes here"}</span>`;
+  h += all ? `<button class="linkbtn" id="otherBtn" type="button">or give to one night\u2019s cause</button>`
+           : `<button class="linkbtn" id="otherBtn" type="button">or give to all 8 causes</button>`;
+  h += `</div>`;
   if (n.story && n.story.length){
     h += `<details class="story" id="story" ${state.storyOpen ? "open" : ""}><summary>Read the full story</summary><div class="txt">${n.story.map(p => `<p>${esc(p)}</p>`).join("")}</div></details>`;
   }
-  if (!open){
-    h += `<div class="actions" id="giveSpot"><span class="btn" aria-disabled="true">Opens ${dayName(n)}</span></div>`;
-  } else if (!n.widget){
-    // no embed code yet for this night: fall back to a button that opens the campaign page
-    h += `<div class="actions" id="giveSpot">` + (n.url
-      ? `<a class="btn" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.cta || "Add your light")}</a>`
-      : `<span class="btn" aria-disabled="true">Give button goes here</span>`) + `</div>`;
-  }
   if (open){
-    const msg = `Night ${n.night} of the Hanukkah Give Guide: ${head}. Add your light: ${nightLink(n)}`;
-    h += `<div class="share"><span>Share night ${n.night}:</span>`
-      + (navigator.share ? `<button class="chip" id="shareNative" type="button">Share</button>` : "")
+    // sharing is personal to the night: a short message and a link straight to this cause
+    const msg = (n.shareText || `${head}. ${all ? "The" : "Night " + n.night + " of the"} Hanukkah Give Guide:`) + " " + nightLink(n);
+    h += `<div class="share"><span>${esc(n.shareLabel || "Share night " + n.night)}:</span>`
       + `<a class="chip" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a>`
       + `<a class="chip" href="sms:?&body=${encodeURIComponent(msg)}">Text</a>`
-      + `<button class="chip" id="shareCopy" type="button">Copy link</button></div>`;
+      + `<button class="chip" id="igBtn" type="button" aria-expanded="${state.igOpen}">Instagram Story</button></div>`;
+    if (state.igOpen){
+      const img = esc(n.storyImage || ALL.storyImage);
+      h += `<div class="ig"><img src="${img}" alt="Story picture for ${esc(head)}"><div class="col">`
+        + `<p class="note">Save the picture, post it to your story, then add a link sticker with the link.</p>`
+        + `<a class="chip" href="${img}" download>Save picture</a>`
+        + `<button class="chip" id="shareCopy" type="button">${all ? "Copy link" : "Copy night link"}</button></div></div>`;
+    }
   }
   $("fb").innerHTML = h;
-  const sn = $("shareNative"), sc = $("shareCopy");
-  if (sn) sn.addEventListener("click", () => {
-    navigator.share({title:"Hanukkah Give Guide", text:`Night ${n.night}: ${head}. Add your light.`, url:nightLink(n)}).catch(() => {});
-  });
+  const gb = $("giveBtn"), ob = $("otherBtn"), ig = $("igBtn"), sc = $("shareCopy"), st = $("story");
+  if (gb) gb.addEventListener("click", () => $("giveBox").scrollIntoView({behavior:"smooth", block:"start"}));
+  if (ob) ob.addEventListener("click", () => { select(all ? Math.max(1, cur) : 0); $("feature").scrollIntoView({behavior:"smooth", block:"start"}); });
+  if (ig) ig.addEventListener("click", () => { state.igOpen = !state.igOpen; render(); });
   if (sc) sc.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(nightLink(n)); sc.textContent = "Link copied"; }
     catch(e){ sc.textContent = nightLink(n); }   // copying was blocked: show the link so it can be copied by hand
   });
-  const st = $("story");
   if (st) st.addEventListener("toggle", () => { state.storyOpen = st.open; });
 }
 
@@ -458,7 +506,7 @@ function drawList(cur){
 
 function render(){
   const cur = currentNight();
-  if (!state.selected) state.selected = Math.max(1, cur);
+  if (state.selected == null) state.selected = Math.max(1, cur);
   // celebrate when a night crosses its goal while someone is watching
   const fullNow = {};
   NIGHTS.forEach(n => { fullNow[n.night] = n.night <= cur && raisedFor(n) >= n.goal; });
@@ -490,14 +538,19 @@ function render(){
 }
 function select(night){
   if (night !== state.formNight) closeForm();
-  if (night !== state.selected) state.storyOpen = false;
+  if (night !== state.selected){ state.storyOpen = false; state.igOpen = false; }
   state.selected = night;
-  try { history.replaceState(null, "", "#night-" + night); } catch(e){ try { location.hash = "night-" + night; } catch(e2){} }
+  const hash = night ? "night-" + night : "all";
+  try { history.replaceState(null, "", "#" + hash); } catch(e){ try { location.hash = hash; } catch(e2){} }
   render();
 }
 
-/* Each night has its own link, such as hanukkahgiveguide.com/#night-3, for that day's post. */
-function nightFromHash(){ const m = location.hash.match(/^#night-([1-8])$/); return m ? +m[1] : null; }
+/* Each night has its own link, such as hanukkahgiveguide.com/#night-3, for that day's post.
+   hanukkahgiveguide.com/#all opens "give to all 8 causes". */
+function nightFromHash(){
+  if (location.hash === "#all") return 0;
+  const m = location.hash.match(/^#night-([1-8])$/); return m ? +m[1] : null;
+}
 
 let toastTimer = null, burstTimer = null;
 function celebrate(n){
@@ -534,18 +587,21 @@ function openForm(n){
   setTimeout(fail, 6000);
 }
 function ensureForm(cur){
-  const n = NIGHTS[state.selected-1], want = n.night <= cur && n.widget;
+  const n = sel(), want = n.night <= cur && n.widget;
   if (want && state.formNight !== n.night) openForm(n);
-  if (!want && state.formNight) closeForm();
+  if (!want && state.formNight != null) closeForm();
 }
 
-/* Phone give bar: shows while the form (or give button) is off screen, and jumps to it. */
+/* Phone give bar: shows while the form (or give button) is off screen, and jumps to it.
+   The smaller line under it switches to "give to all 8 causes". */
 let stickyWatch = null, giveInView = false;
 function drawSticky(cur){
-  const n = NIGHTS[state.selected-1], open = n.night <= cur;
-  const target = state.formNight ? $("giveBox") : $("giveSpot");
+  const n = sel(), open = n.night <= cur;
+  const target = state.formNight != null ? $("giveBox") : $("giveSpot");
   $("stickyBtn").textContent = n.cta || `Give to night ${n.night}`;
   $("stickyBtn").onclick = () => { if (target) target.scrollIntoView({behavior:"smooth", block:"start"}); };
+  $("stickyAll").hidden = n.night === 0;
+  $("stickyAll").onclick = () => { select(0); $("feature").scrollIntoView({behavior:"smooth", block:"start"}); };
   if (stickyWatch) stickyWatch.disconnect();
   const show = () => $("sticky").classList.toggle("on", open && !!target && !giveInView);
   if (target && "IntersectionObserver" in window){
@@ -557,13 +613,15 @@ function drawSticky(cur){
 
 /* Live totals. The page re-reads them every five minutes.
    From the Google Sheet when TOTALS_SHEET is set, otherwise from a totals.json file beside this page:
-   { "updated": "2026-12-04T15:00:00Z", "raised": { "1": 420, "2": 0 } }
+   { "updated": "2026-12-04T15:00:00Z", "raised": { "1": 420, "2": 0, "all": 1440 } }
+   "all" is the total given to the all-8 campaign; the page credits one eighth of it to each night.
+   In the Google Sheet, that is a row whose first column says all.
    If neither is there, the page shows sample numbers. */
 function parseSheet(csv){
   const raised = {};
   csv.split(/\r?\n/).forEach(line => {
-    const m = line.match(/^\s*"?([1-8])"?\s*,\s*"?\$?([\d,]*\.?\d*)"?/);
-    if (m && m[2] !== "") raised[m[1]] = parseFloat(m[2].replace(/,/g, "")) || 0;
+    const m = line.match(/^\s*"?([1-8]|all)"?\s*,\s*"?\$?([\d,]*\.?\d*)"?/i);
+    if (m && m[2] !== "") raised[m[1].toLowerCase()] = parseFloat(m[2].replace(/,/g, "")) || 0;
   });
   return raised;
 }
@@ -588,14 +646,13 @@ async function loadTotals(){
   }catch(e){ /* keep what is showing */ }
 }
 const startNight = nightFromHash();
-if (startNight){ state.selected = startNight; if (state.previewNight < startNight) state.previewNight = startNight; }
+if (startNight != null){ state.selected = startNight; if (state.previewNight < startNight) state.previewNight = startNight; }
 render();
-if (startNight) $("feature").scrollIntoView({block:"start"});
+if (startNight != null) $("feature").scrollIntoView({block:"start"});
 window.addEventListener("hashchange", () => {
   const h = nightFromHash();
-  if (h && h !== state.selected){ select(h); $("feature").scrollIntoView({behavior:"smooth", block:"start"}); }
+  if (h != null && h !== state.selected){ select(h); $("feature").scrollIntoView({behavior:"smooth", block:"start"}); }
 });
-window.matchMedia("(max-width:640px)").addEventListener("change", render);
 loadTotals();
 setInterval(loadTotals, 5*60*1000);
 </script>
