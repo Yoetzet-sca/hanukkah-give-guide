@@ -8,7 +8,6 @@ Eight nights of giving for Sephardic Community Alliance. One cause each night, s
 - `sca-logo.png` is the SCA logo.
 - `reminders.ics` is the calendar file behind "Add to calendar": one reminder per night, linking to that night.
 - `story-night-1.png` and `story-all.png` are the vertical pictures offered under "Instagram Story".
-- `kotel.jpg` (to be added) is the header photo of the hanukkiah at the Kotel.
 - `promo/hanukkiah.png` and `promo/lights-night-1.png` are the row of lights on a transparent background, for Instagram promos.
 - `share.png` is the picture shown when the site link is pasted into WhatsApp, Instagram or a text.
 - `HOW-TO-GO-LIVE.txt` is the launch checklist.
