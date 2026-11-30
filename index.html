@@ -55,7 +55,8 @@ img{max-width:100%}
 .preview button[aria-pressed="true"]{background:var(--navy);color:var(--white);border-color:var(--navy)}
 
 /* Masthead */
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:2px 0 0}
+header{padding:2px 0 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo{display:block;height:46px;width:auto;margin:0;flex:none}
 .kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--flag);font-weight:600;margin:0 0 14px}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,4.4vw,46px);line-height:1.05;letter-spacing:-.01em;margin:0;color:var(--navy);text-wrap:balance}
@@ -119,7 +120,7 @@ h1 em{font-style:normal;color:var(--flag)}
 .btn:hover{background:var(--flag)}
 .btn[aria-disabled="true"]{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
 .note{font-size:14px;color:var(--muted);margin:0}
-.givebox{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px;min-height:120px;scroll-margin-top:12px}
+.givebox{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px;min-height:120px;scroll-margin-top:12px;max-width:100%;overflow-x:auto}
 .givebox:empty{display:none}
 .givebox .note{padding:8px 4px}
 .givebox .note a{color:var(--flag);font-weight:600}
@@ -183,7 +184,7 @@ footer p{margin:0}
 @media (max-width:640px){
   body{font-size:16px}
   .stripe{height:12px;margin:10px 0}
-  .logo{height:34px}
+  .logo{height:38px}
   h1{font-size:25px}
   .menorah{margin-top:4px}
   .tally .big{font-size:26px}
@@ -192,7 +193,7 @@ footer p{margin:0}
   .feature{margin-top:0}
   .lede{font-size:14px;margin-top:3px}
   .cup .num{font-size:28px}
-  .feature{grid-template-columns:1fr;gap:16px;padding:14px}
+  .feature{grid-template-columns:minmax(0,1fr);gap:16px;padding:14px}
   .actions .btn{width:100%;text-align:center;padding:16px 20px}
   .givebox{padding:8px}
   .row{grid-template-columns:36px 64px 1fr;gap:6px 12px}
@@ -218,11 +219,11 @@ footer p{margin:0}
 
 <div class="wrap">
   <header>
-    <div>
+    <div class="top">
       <h1>The Hanukkah <s>Gift</s> <em>Give</em> Guide</h1>
-      <p class="lede">Eight nights, eight causes for Israel. <b>Every gift adds light.</b></p>
+      <img class="logo" src="sca-logo.png" alt="Sephardic Community Alliance" width="720" height="292">
     </div>
-    <img class="logo" src="sca-logo.png" alt="Sephardic Community Alliance" width="720" height="292">
+    <p class="lede">Eight nights, eight causes for Israel. <b>Every gift adds light.</b></p>
   </header>
 
   <div class="menorah" id="menorah" aria-label="Menorah showing how full each night's light is"></div>
