@@ -359,7 +359,7 @@ const money = n => "$" + Math.round(n).toLocaleString("en-US");
 const opensAt = n => new Date(`${n.date}T${String(OPEN_HOUR).padStart(2,"0")}:00:00-05:00`);
 const dayName = n => new Date(n.date + "T12:00:00-05:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"America/New_York"});
 
-let state = { preview:true, previewNight:3, raised:{}, updated:null, selected:null, formNight:null, storyOpen:false, igOpen:false, picNight:null, fullSeen:null, burst:null };
+let state = { preview:true, previewNight:3, raised:{}, updated:null, selected:null, formNight:null, storyOpen:false, igOpen:false, igHint:false, picNight:null, fullSeen:null, burst:null };
 
 function currentNight(){
   if (state.preview) return Math.min(8, state.previewNight);
@@ -472,6 +472,8 @@ function drawFeature(cur){
       + `<a class="chip" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a>`
       + `<a class="chip" href="sms:?&body=${encodeURIComponent(msg)}">Text</a>`
       + `<button class="chip" id="igBtn" type="button" aria-expanded="${state.igOpen}">Instagram Story</button></div>`;
+    if (state.igHint) h += `<p class="note" style="margin-top:8px"><b>Link copied.</b> In the share menu pick Instagram, then Story. Add a link sticker and paste.</p>`;
+    preloadStory(n.storyImage || ALL.storyImage);
     if (state.igOpen){
       const img = esc(n.storyImage || ALL.storyImage);
       h += `<div class="ig"><img src="${img}" alt="Story picture for ${esc(head)}"><div class="col">`
@@ -484,12 +486,36 @@ function drawFeature(cur){
   const gb = $("giveBtn"), ob = $("otherBtn"), ig = $("igBtn"), sc = $("shareCopy"), st = $("story");
   if (gb) gb.addEventListener("click", () => $("giveBox").scrollIntoView({behavior:"smooth", block:"start"}));
   if (ob) ob.addEventListener("click", () => { select(all ? Math.max(1, cur) : 0); $("feature").scrollIntoView({behavior:"smooth", block:"start"}); });
-  if (ig) ig.addEventListener("click", () => { state.igOpen = !state.igOpen; render(); });
+  if (ig) ig.addEventListener("click", () => {
+    // On a phone: one tap copies the night link and opens the phone's share menu with the story picture.
+    // Where the browser cannot share a picture (most computers), open the panel with the picture and the link instead.
+    const file = storyFiles[n.storyImage || ALL.storyImage];
+    let shared = false;
+    try {
+      if (file && navigator.canShare && navigator.canShare({files:[file]})){
+        if (navigator.clipboard) navigator.clipboard.writeText(nightLink(n)).catch(() => {});
+        navigator.share({files:[file]}).catch(() => {});
+        shared = true;
+      }
+    } catch(e){}
+    if (shared){ state.igHint = true; state.igOpen = false; } else { state.igOpen = !state.igOpen; }
+    render();
+  });
   if (sc) sc.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(nightLink(n)); sc.textContent = "Link copied"; }
     catch(e){ sc.textContent = nightLink(n); }   // copying was blocked: show the link so it can be copied by hand
   });
   if (st) st.addEventListener("toggle", () => { state.storyOpen = st.open; });
+}
+
+/* Story pictures are fetched ahead of time, so the share menu can open the instant the button is tapped. */
+const storyFiles = {};
+function preloadStory(url){
+  if (!url || url in storyFiles) return;
+  storyFiles[url] = null;
+  fetch(url).then(r => r.ok ? r.blob() : null).then(b => {
+    if (b) storyFiles[url] = new File([b], url.split("/").pop(), {type: b.type || "image/png"});
+  }).catch(() => {});
 }
 
 function drawList(cur){
@@ -545,7 +571,7 @@ function render(){
 }
 function select(night){
   if (night !== state.formNight) closeForm();
-  if (night !== state.selected){ state.storyOpen = false; state.igOpen = false; }
+  if (night !== state.selected){ state.storyOpen = false; state.igOpen = false; state.igHint = false; }
   state.selected = night;
   const hash = night ? "night-" + night : "all";
   try { history.replaceState(null, "", "#" + hash); } catch(e){ try { location.hash = hash; } catch(e2){} }
