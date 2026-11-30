@@ -125,17 +125,6 @@ h1 em{font-style:normal;color:var(--flag)}
 .split{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-variant-numeric:tabular-nums;max-width:24em}
 .split li{padding:8px 12px;background:var(--white);border:1px solid var(--line);border-radius:10px}
 .split b{color:var(--navy)}
-.ig{display:flex;gap:14px;align-items:flex-start;margin:10px 0 0;padding:12px;background:var(--white);border:1px solid var(--line);border-radius:12px}
-.ig img{width:112px;height:auto;border-radius:8px;border:1px solid var(--line)}
-.ig .col{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.btn{display:inline-block;font:inherit;font-weight:700;font-size:18px;text-decoration:none;cursor:pointer;padding:14px 26px;border-radius:99px;border:0;background:var(--navy);color:var(--white)}
-.btn:hover{background:var(--flag)}
-.btn[aria-disabled="true"]{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
-.note{font-size:14px;color:var(--muted);margin:0}
-.givebox{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px;min-height:120px;scroll-margin-top:12px;max-width:100%;overflow-x:auto}
-.givebox:empty{display:none}
-.givebox .note{padding:8px 4px}
-.givebox .note a{color:var(--flag);font-weight:600}
 
 /* Share, full-light line, celebration, thank-you */
 .share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;font-size:14px;color:var(--muted)}
@@ -290,7 +279,6 @@ footer p{margin:0}
      cta            the words on the give button, such as "Help Netanel"
      shareLabel     the heading over the share buttons, such as "Share Netanel’s story"
      shareText      the short message WhatsApp and Text open with (the night link is added for you)
-     storyImage     the vertical picture offered for Instagram Stories
      title, blurb   the campaign name and a one-line summary (used when headline or ask is empty)
      story          the full story, one entry per paragraph (shown under "Read the full story")
      image          the campaign picture (a file next to this page, or the picture address from Give Lively)
@@ -318,7 +306,6 @@ const NIGHTS = [
     cta:"Help Netanel",
     shareLabel:"Share Netanel’s story",
     shareText:"Netanel is a father of two who was wounded while serving in Israel. Help buy the device he needs for rehabilitation:",
-    storyImage:"story-night-1.png",
     title:"Light, Hope & Movement: Help Netanel This Chanukah",
     blurb:"Help buy a rehabilitation device for Netanel Felzenstein, an IDF reservist and father of two who was severely wounded in December 2023.",
     story:[
@@ -346,7 +333,7 @@ const ALL = { night:0,
   ask:"One gift, shared equally. Each cause receives its share, and each light fills on its night.",
   cta:"Give to all 8 causes",
   amounts:[144, 288, 416, 808, 1440],
-  image:"share.png", storyImage:"story-all.png",
+  image:"share.png",
   shareLabel:"Share the Give Guide",
   shareText:"Eight nights, eight causes for Israel. Add your light:",
   url:"", widget:"" };
@@ -359,7 +346,7 @@ const money = n => "$" + Math.round(n).toLocaleString("en-US");
 const opensAt = n => new Date(`${n.date}T${String(OPEN_HOUR).padStart(2,"0")}:00:00-05:00`);
 const dayName = n => new Date(n.date + "T12:00:00-05:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"America/New_York"});
 
-let state = { preview:true, previewNight:3, raised:{}, updated:null, selected:null, formNight:null, storyOpen:false, igOpen:false, igHint:false, picNight:null, fullSeen:null, burst:null };
+let state = { preview:true, previewNight:3, raised:{}, updated:null, selected:null, formNight:null, storyOpen:false, picNight:null, fullSeen:null, burst:null };
 
 function currentNight(){
   if (state.preview) return Math.min(8, state.previewNight);
@@ -470,52 +457,13 @@ function drawFeature(cur){
     const msg = (n.shareText || `${head}. ${all ? "The" : "Night " + n.night + " of the"} Hanukkah Give Guide:`) + " " + nightLink(n);
     h += `<div class="share"><span>${esc(n.shareLabel || "Share night " + n.night)}:</span>`
       + `<a class="chip" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a>`
-      + `<a class="chip" href="sms:?&body=${encodeURIComponent(msg)}">Text</a>`
-      + `<button class="chip" id="igBtn" type="button" aria-expanded="${state.igOpen}">Instagram Story</button></div>`;
-    if (state.igHint) h += `<p class="note" style="margin-top:8px"><b>Link copied.</b> In the share menu pick Instagram, then Story. Add a link sticker and paste.</p>`;
-    preloadStory(n.storyImage || ALL.storyImage);
-    if (state.igOpen){
-      const img = esc(n.storyImage || ALL.storyImage);
-      h += `<div class="ig"><img src="${img}" alt="Story picture for ${esc(head)}"><div class="col">`
-        + `<p class="note">Save the picture, post it to your story, then add a link sticker with the link.</p>`
-        + `<a class="chip" href="${img}" download>Save picture</a>`
-        + `<button class="chip" id="shareCopy" type="button">${all ? "Copy link" : "Copy night link"}</button></div></div>`;
-    }
+      + `<a class="chip" href="sms:?&body=${encodeURIComponent(msg)}">Text</a></div>`;
   }
   $("fb").innerHTML = h;
-  const gb = $("giveBtn"), ob = $("otherBtn"), ig = $("igBtn"), sc = $("shareCopy"), st = $("story");
+  const gb = $("giveBtn"), ob = $("otherBtn"), st = $("story");
   if (gb) gb.addEventListener("click", () => $("giveBox").scrollIntoView({behavior:"smooth", block:"start"}));
   if (ob) ob.addEventListener("click", () => { select(all ? Math.max(1, cur) : 0); $("feature").scrollIntoView({behavior:"smooth", block:"start"}); });
-  if (ig) ig.addEventListener("click", () => {
-    // On a phone: one tap copies the night link and opens the phone's share menu with the story picture.
-    // Where the browser cannot share a picture (most computers), open the panel with the picture and the link instead.
-    const file = storyFiles[n.storyImage || ALL.storyImage];
-    let shared = false;
-    try {
-      if (file && navigator.canShare && navigator.canShare({files:[file]})){
-        if (navigator.clipboard) navigator.clipboard.writeText(nightLink(n)).catch(() => {});
-        navigator.share({files:[file]}).catch(() => {});
-        shared = true;
-      }
-    } catch(e){}
-    if (shared){ state.igHint = true; state.igOpen = false; } else { state.igOpen = !state.igOpen; }
-    render();
-  });
-  if (sc) sc.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(nightLink(n)); sc.textContent = "Link copied"; }
-    catch(e){ sc.textContent = nightLink(n); }   // copying was blocked: show the link so it can be copied by hand
-  });
   if (st) st.addEventListener("toggle", () => { state.storyOpen = st.open; });
-}
-
-/* Story pictures are fetched ahead of time, so the share menu can open the instant the button is tapped. */
-const storyFiles = {};
-function preloadStory(url){
-  if (!url || url in storyFiles) return;
-  storyFiles[url] = null;
-  fetch(url).then(r => r.ok ? r.blob() : null).then(b => {
-    if (b) storyFiles[url] = new File([b], url.split("/").pop(), {type: b.type || "image/png"});
-  }).catch(() => {});
 }
 
 function drawList(cur){
@@ -571,7 +519,7 @@ function render(){
 }
 function select(night){
   if (night !== state.formNight) closeForm();
-  if (night !== state.selected){ state.storyOpen = false; state.igOpen = false; state.igHint = false; }
+  if (night !== state.selected) state.storyOpen = false;
   state.selected = night;
   const hash = night ? "night-" + night : "all";
   try { history.replaceState(null, "", "#" + hash); } catch(e){ try { location.hash = hash; } catch(e2){} }
