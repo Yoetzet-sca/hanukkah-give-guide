@@ -1,0 +1,28 @@
+HANUKKAH GIVE GUIDE - HOW TO GO LIVE
+
+What is in this folder
+  index.html     the whole website (one file)
+  sca-logo.png   the SCA logo
+
+1. Put it online
+   Upload both files to any web host that serves plain files, then point
+   hanukkahgiveguide.com at it. Keep the two files in the same folder.
+
+2. Fill in the eight nights
+   Open index.html in a text editor and find "EDIT THIS PART" near the bottom.
+   Each night has: title, blurb, story, image, goal, url, widget.
+   - url     the Give Lively campaign page
+   - widget  the script address inside that campaign's Give Lively embed code
+             (the part that starts https://secure.givelively.org/widgets/...)
+   - image   a picture file placed in this folder (for example night2.jpg)
+
+3. Turn on live totals
+   a. In Zapier, connect Give Lively to Google Sheets so each new donation adds a row.
+   b. In that Google Sheet, add a tab with two columns: night number (1 to 8) and total raised.
+   c. File > Share > Publish to web > choose that tab > CSV. Copy the link.
+   d. Paste the link into TOTALS_SHEET in index.html.
+   Until that link is filled in, the site shows sample numbers and a Preview bar.
+
+4. Test before Friday
+   Open the site on a phone, tap night 1, tap "Fill this lamp", and make a small
+   real donation to confirm the form works and the total moves.

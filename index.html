@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanukkah Give Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the page is laid out like the flag of Israel. A white field between two blue
+   stripes, with the menorah standing where the star would be. The display face is Frank Ruhl, drawn from the classic Hebrew typeface, in heavy weights so numbers read easily. */
+:root{
+  color-scheme: light;
+  --paper:#f6f8fc;
+  --white:#ffffff;
+  --navy:#1b4a7a;        /* SCA blue, from the logo */
+  --navy-deep:#11335a;
+  --flag:#0038b8;        /* flag blue, used only for the stripes and emphasis */
+  --oil:#e0a22c;
+  --oil-deep:#b47514;
+  --flame:#f5a623;
+  --muted:#5a7190;
+  --line:rgba(27,74,122,.18);
+  --display:"Frank Ruhl Libre", Georgia, "Times New Roman", serif;
+  --body:"Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--white);color:var(--navy-deep);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--flag);outline-offset:3px;border-radius:6px}
+
+.stripe{height:24px;background:var(--flag);margin:20px 0}
+.star{fill:none;stroke:var(--flag);stroke-width:13;opacity:.2}
+
+/* Preview bar */
+.preview{display:none;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 20px;background:var(--paper);border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.preview.on{display:flex}
+.preview strong{color:var(--navy-deep);font-weight:600}
+.preview .steps{display:flex;gap:6px;flex-wrap:wrap}
+.preview button{font:inherit;font-weight:600;width:32px;height:32px;border-radius:50%;cursor:pointer;background:var(--white);color:var(--navy);border:1px solid var(--line)}
+.preview button[aria-pressed="true"]{background:var(--navy);color:var(--white);border-color:var(--navy)}
+
+/* Masthead */
+header{padding:18px 0 4px}
+.logo{display:block;height:54px;width:auto;margin:0 0 34px}
+.kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--flag);font-weight:600;margin:0 0 14px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(42px,8.6vw,100px);line-height:.98;letter-spacing:-.01em;margin:0;color:var(--navy);text-wrap:balance}
+h1 s{color:var(--muted);text-decoration-thickness:.05em;text-decoration-color:var(--oil);font-weight:500}
+h1 em{font-style:normal;color:var(--flag)}
+.lede{max-width:35em;margin:22px 0 0;color:var(--muted);font-size:19px}
+.lede b{color:var(--navy-deep);font-weight:600}
+
+/* Menorah */
+.menorah{margin:26px 0 0}
+.menorah svg{display:block;width:100%;height:auto;overflow:visible}
+.cup{cursor:pointer}
+.cup .glass{fill:var(--paper);stroke:var(--navy);stroke-width:2}
+.cup .oil{fill:var(--oil);transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.cup .num{fill:var(--muted);font-family:var(--display);font-size:22px;font-weight:700;text-anchor:middle}
+.cup .ring{fill:none;stroke:var(--flag);stroke-width:2.5;opacity:0}
+.cup.sel .ring{opacity:1}
+.cup.sel .num{fill:var(--flag)}
+.cup.locked .glass{stroke-opacity:.35}
+.cup.locked .num{opacity:.55}
+.flame{fill:var(--flame);opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.lit .flame{opacity:1;animation:flicker 2.6s ease-in-out infinite}
+.lit.full .flame{filter:drop-shadow(0 0 9px var(--oil))}
+.wick{stroke:var(--navy-deep);stroke-width:2;stroke-linecap:round}
+.metal{stroke:var(--navy);stroke-linecap:round;fill:none}
+.metal-fill{fill:var(--navy)}
+@keyframes flicker{0%,100%{transform:scale(1,1) rotate(-1.5deg)}40%{transform:scale(.94,1.07) rotate(1.5deg)}70%{transform:scale(1.04,.95) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.lit .flame{animation:none}.cup .oil{transition:none}}
+
+/* Tally */
+.tally{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:14px 0 0;padding:14px 0 0}
+.tally .big{font-family:var(--display);font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1;font-variant-numeric:lining-nums tabular-nums;color:var(--navy)}
+.tally .of{color:var(--muted)}
+.tally .stamp{margin-left:auto;font-size:13px;color:var(--muted)}
+
+/* Featured night */
+.feature{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start;margin:30px 0 0;padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:18px}
+.pic{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1200/630;background:var(--white);border:1px solid var(--line)}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.pic .ph{display:flex;align-items:center;justify-content:center;height:100%;padding:16px;text-align:center;font-size:14px;color:var(--muted);border:2px dashed var(--line);border-radius:12px}
+.pic .badge{position:absolute;left:10px;top:10px;min-width:46px;height:46px;padding:0 8px;border-radius:99px;background:var(--navy);color:var(--white);font-family:var(--display);font-weight:700;font-size:26px;line-height:46px;text-align:center;font-variant-numeric:lining-nums}
+.when{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--flag);font-weight:600;margin:0}
+.feature h2{font-family:var(--display);font-weight:700;font-size:clamp(25px,3.6vw,36px);line-height:1.12;margin:6px 0 8px;color:var(--navy);text-wrap:balance}
+.feature p.blurb{margin:0;max-width:38em}
+.story{margin:12px 0 0}
+.story summary{cursor:pointer;font-weight:600;color:var(--flag);list-style:none;display:inline-flex;align-items:center;gap:6px;padding:4px 0}
+.story summary::-webkit-details-marker{display:none}
+.story summary::after{content:"+";font-size:20px;line-height:1}
+.story[open] summary::after{content:"\2212"}
+.story .txt{margin:6px 0 0;padding:14px 16px;background:var(--white);border-left:3px solid var(--flag);border-radius:0 10px 10px 0;max-width:40em}
+.story .txt p{margin:0 0 .8em}
+.story .txt p:last-child{margin:0}
+.meter{height:14px;border-radius:99px;background:rgba(27,74,122,.12);overflow:hidden;margin:18px 0 8px}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--oil-deep),var(--oil));transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.nums{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;font-variant-numeric:tabular-nums}
+.nums b{font-weight:600}
+.nums span{color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:20px 0 0}
+.btn{display:inline-block;font:inherit;font-weight:700;font-size:18px;text-decoration:none;cursor:pointer;padding:14px 26px;border-radius:99px;border:0;background:var(--navy);color:var(--white)}
+.btn:hover{background:var(--flag)}
+.btn[aria-disabled="true"]{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
+.note{font-size:14px;color:var(--muted);margin:0}
+.givebox{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px;min-height:120px}
+.givebox:empty{display:none}
+.givebox .note{padding:8px 4px}
+.givebox .note a{color:var(--flag);font-weight:600}
+
+/* The guide list */
+.guide{margin:52px 0 0}
+.guide h3{font-family:var(--display);font-weight:800;font-size:30px;margin:0 0 6px;color:var(--navy)}
+.guide ol{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:48px 76px 1fr 190px;gap:6px 18px;align-items:center;width:100%;padding:16px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.row .rn{font-family:var(--display);font-weight:700;font-size:40px;line-height:1;color:var(--navy);font-variant-numeric:lining-nums tabular-nums}
+.row .th{width:76px;height:56px;border-radius:8px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.row .th img{display:block;width:100%;height:100%;object-fit:cover}
+.row .rt{font-weight:600;font-size:18px}
+.row .rd{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.row .rm{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.row .rm .meter{height:8px;margin:0 0 6px}
+.row.locked .rn,.row.locked .rt,.row.locked .th{opacity:.5}
+.row[aria-current="true"] .rt{color:var(--flag)}
+.pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-left:8px;vertical-align:2px}
+.pill.full{border-color:var(--oil-deep);color:var(--oil-deep)}
+
+/* Value */
+.value{display:grid;grid-template-columns:auto 1fr;gap:16px 32px;align-items:center;margin:52px 0 0;padding:28px;background:var(--paper);border-radius:18px}
+.value img{height:64px;width:auto}
+.value .kicker{margin-bottom:8px}
+.value blockquote{margin:0;font-family:var(--display);font-style:italic;font-size:clamp(19px,2.4vw,24px);line-height:1.35;color:var(--navy);max-width:34em}
+
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin:44px 0 0;padding:20px 0 12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer img{height:40px;width:auto}
+footer p{margin:0}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .stripe{height:16px;margin:14px 0}
+  .logo{height:42px;margin-bottom:24px}
+  .lede{font-size:17px}
+  .cup .num{font-size:28px}
+  .feature{grid-template-columns:1fr;gap:16px;padding:14px}
+  .actions .btn{width:100%;text-align:center;padding:16px 20px}
+  .givebox{padding:8px}
+  .row{grid-template-columns:36px 64px 1fr;gap:6px 12px}
+  .row .rn{font-size:32px}
+  .row .th{width:64px;height:48px}
+  .row .rm{grid-column:1/-1;text-align:left}
+  .tally .stamp{margin-left:0;width:100%}
+  .value{grid-template-columns:1fr;padding:20px}
+  .value img{height:52px}
+  .preview{padding:10px 16px}
+  .preview button{width:36px;height:36px}
+}
+</style>
+</head>
+<body>
+
+<div class="preview" id="preview">
+  <span><strong>Preview.</strong> Pick a night:</span>
+  <span class="steps" id="steps"></span>
+</div>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header>
+    <img class="logo" src="sca-logo.png" alt="Sephardic Community Alliance" width="720" height="292">
+    <p class="kicker">Eight nights for Medinat Yisrael &middot; December 4&ndash;11, 2026</p>
+    <h1>The Hanukkah <s>Gift</s> <em>Give</em> Guide</h1>
+    <p class="lede">One cause for Israel each night. <b>Every gift fills a lamp.</b></p>
+  </header>
+
+  <div class="menorah" id="menorah" aria-label="Menorah showing how full each night's lamp is"></div>
+
+  <div class="tally">
+    <span class="big" id="total">$0</span>
+    <span class="of" id="totalOf"></span>
+    <span class="stamp" id="stamp"></span>
+  </div>
+</div>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<div class="wrap">
+  <section class="feature" id="feature">
+    <div class="pic" id="fp"></div>
+    <div><div id="fb" aria-live="polite"></div><div class="givebox" id="giveBox"></div></div>
+  </section>
+
+  <section class="guide" id="nights">
+    <h3>The guide</h3>
+    <ol id="list"></ol>
+  </section>
+
+  <footer>
+    <img src="sca-logo.png" alt="" width="720" height="292">
+    <p><span id="org"></span> &middot; 501(c)(3) &middot; EIN 27-0728655</p>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   EDIT THIS PART. Everything the site says comes from here.
+   For each night:
+     title, blurb   the cause name and a one-line summary
+     story          the full story, one entry per paragraph (shown under "Read the full story")
+     image          the campaign picture (a file next to this page, or the picture address from Give Lively)
+     goal           that night's goal in dollars
+     url            the Give Lively campaign page
+     widget         the script address from that campaign's Give Lively embed code
+   ============================================================ */
+const ORG = "Sephardic Community Alliance";
+const OPEN_HOUR = 8;            // each night's cause opens at 8am Eastern on its date
+/* TOTALS_SHEET: the "Publish to web" CSV link of the Google Sheet tab that holds the totals.
+   That tab needs two columns: the night number (1 to 8) and the amount raised. Leave empty to show sample numbers. */
+const TOTALS_SHEET = "";
+const PLACEHOLDER_STORY = ["The full story goes here. Paste the text from the Give Lively campaign and it will open when someone taps Read the full story."];
+const NIGHTS = [
+  { night:1, date:"2026-12-04", goal:10000,
+    title:"Light, Hope & Movement: Help Netanel This Chanukah",
+    blurb:"Help buy a rehabilitation device for Netanel Felzenstein, an IDF reservist and father of two who was severely wounded in December 2023.",
+    story:[
+      "Netanel Felzenstein is an IDF reserve soldier serving in the Alexandroni Brigade, a husband, and a father of two young daughters.",
+      "In December 2023, Netanel was severely wounded when a drone exploded in Margaliot, northern Israel. Shrapnel penetrated his head, leaving him paralyzed and unable to speak or move. Despite this, he remains fully aware of everything happening around him.",
+      "We are raising funds to purchase a specialized electric rehabilitation device designed to move his feet and ankles. The device will help maintain flexibility, prevent muscles and tendons from stiffening, and support his long rehabilitation journey.",
+      "Something as simple as moving our feet is something most of us take for granted. For Netanel, this device can make a meaningful difference in maintaining his physical health and quality of life."
+    ],
+    image:"https://images.givelively.org/nonprofits/7f94010b-958f-4ac2-96a0-77581fd0f97c/social_images/sephardic-community-alliance_original_cb09a5231f7daba942f24c1a0f963fa6d0da78af12c5b13acad7aa237d188990_social.jpg",
+    url:"https://secure.givelively.org/donate/sephardic-community-alliance/light-hope-movement-help-netanel-this-chanukah",
+    widget:"https://secure.givelively.org/widgets/simple_donation/sephardic-community-alliance/light-hope-movement-help-netanel-this-chanukah.js?show_suggested_amount_buttons=true&show_in_honor_of=true&address_required=false&has_required_custom_question=false&suggested_donation_amounts[]=36&suggested_donation_amounts[]=101&suggested_donation_amounts[]=180&suggested_donation_amounts[]=501" },
+  { night:2, date:"2026-12-05", goal:1800, title:"Night two cause",   blurb:"One line on what tonight's gifts make possible.", story:PLACEHOLDER_STORY, image:"", url:"", widget:"" },
+  { night:3, date:"2026-12-06", goal:1800, title:"Night three cause", blurb:"One line on what tonight's gifts make possible.", story:PLACEHOLDER_STORY, image:"", url:"", widget:"" },
+  { night:4, date:"2026-12-07", goal:1800, title:"Night four cause",  blurb:"One line on what tonight's gifts make possible.", story:PLACEHOLDER_STORY, image:"", url:"", widget:"" },
+  { night:5, date:"2026-12-08", goal:1800, title:"Night five cause",  blurb:"One line on what tonight's gifts make possible.", story:PLACEHOLDER_STORY, image:"", url:"", widget:"" },
+  { night:6, date:"2026-12-09", goal:1800, title:"Night six cause",   blurb:"One line on what tonight's gifts make possible.", story:PLACEHOLDER_STORY, image:"", url:"", widget:"" },
+  { night:7, date:"2026-12-10", goal:1800, title:"Night seven cause", blurb:"One line on what tonight's gifts make possible.", story:PLACEHOLDER_STORY, image:"", url:"", widget:"" },
+  { night:8, date:"2026-12-11", goal:1800, title:"Night eight cause", blurb:"One line on what tonight's gifts make possible.", story:PLACEHOLDER_STORY, image:"", url:"", widget:"" },
+];
+/* ============================================================ */
+
+const SAMPLE = [1.08, .94, .81, .9, .66, .72, .5, .35];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money = n => "$" + Math.round(n).toLocaleString("en-US");
+const opensAt = n => new Date(`${n.date}T${String(OPEN_HOUR).padStart(2,"0")}:00:00-05:00`);
+const dayName = n => new Date(n.date + "T12:00:00-05:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"America/New_York"});
+
+let state = { preview:true, previewNight:3, raised:{}, updated:null, selected:null, formNight:null, storyOpen:false, picNight:null };
+
+function currentNight(){
+  if (state.preview) return state.previewNight;
+  const now = Date.now();
+  let cur = 0;
+  NIGHTS.forEach(n => { if (opensAt(n).getTime() <= now) cur = n.night; });
+  return cur;
+}
+function raisedFor(n){
+  if (state.preview){
+    const p = state.previewNight, f = SAMPLE[n.night-1];
+    return n.night < p ? n.goal*f : n.night === p ? n.goal*f*.45 : 0;
+  }
+  return Number(state.raised[n.night] || 0);
+}
+
+function drawMenorah(cur){
+  const compact = window.matchMedia("(max-width:640px)").matches;   // phones get a tighter, larger-drawn menorah
+  const S = compact ? 58 : 90, X0 = compact ? 38 : 90, W = X0*2 + S*8, C = X0 + S*4;
+  const xs = i => X0 + i*S;
+  const slot = night => night <= 4 ? 9 - night : 8 - night;   // night 1 sits at the far right
+  let s = `<svg viewBox="0 0 ${W} 340" role="group">`;
+  const R = 150, cy = 168, dx = R*.866;   // Magen David behind the menorah, as on the flag
+  s += `<polygon class="star" points="${C},${cy-R} ${C+dx},${cy+R/2} ${C-dx},${cy+R/2}"/><polygon class="star" points="${C},${cy+R} ${C+dx},${cy-R/2} ${C-dx},${cy-R/2}"/>`;
+  s += `<path class="metal" stroke-width="10" d="M${X0} 262H${W-X0}"/><path class="metal" stroke-width="12" d="M${C} 180V316"/><rect class="metal-fill" x="${C-90}" y="312" width="180" height="16" rx="8"/>`;
+  const cup = (cx, top, pct, cls, num, label) => {
+    const id = "c" + cx;
+    let g = `<g class="cup ${cls}" ${num ? `data-night="${num}" role="button" tabindex="0" aria-label="${label}"` : `aria-hidden="true"`}>`;
+    g += `<path class="metal" stroke-width="6" d="M${cx} ${top+84}V262"/>`;
+    g += `<clipPath id="${id}"><rect x="${cx-18}" y="${top+4}" width="36" height="76" rx="5"/></clipPath>`;
+    g += `<rect class="glass" x="${cx-22}" y="${top}" width="44" height="84" rx="8"/>`;
+    g += `<g clip-path="url(#${id})"><rect class="oil" x="${cx-18}" y="${top+4}" width="36" height="76" style="transform:scaleY(${pct})"/></g>`;
+    g += `<path class="wick" d="M${cx} ${top+6}V${top-6}"/>`;
+    g += `<path class="flame" d="M${cx} ${top-40}C${cx+13} ${top-22} ${cx+10} ${top-6} ${cx} ${top-6}C${cx-10} ${top-6} ${cx-13} ${top-22} ${cx} ${top-40}Z"/>`;
+    if (num){
+      g += `<rect class="ring" x="${cx-28}" y="${top-7}" width="56" height="98" rx="13"/>`;
+      g += `<text class="num" x="${cx}" y="300">${num}</text>`;
+      g += `<rect x="${cx-S/2}" y="${top-46}" width="${S}" height="230" fill="transparent"/>`;
+    }
+    return g + `</g>`;
+  };
+  s += cup(C, 92, cur > 0 ? 1 : 0, cur > 0 ? "lit" : "locked", 0, "");
+  NIGHTS.forEach(n => {
+    const pct = Math.min(1, raisedFor(n)/n.goal), open = n.night <= cur;
+    const cls = [open ? "lit" : "locked", pct >= 1 ? "full" : "", state.selected === n.night ? "sel" : ""].join(" ");
+    const label = `Night ${n.night}, ${open ? Math.round(raisedFor(n)/n.goal*100) + " percent full" : "opens " + dayName(n)}`;
+    s += cup(xs(slot(n.night)), 132, pct, cls, n.night, label);
+  });
+  $("menorah").innerHTML = s + `</svg>`;
+  $("menorah").querySelectorAll("[data-night]").forEach(g => {
+    const pick = () => select(+g.dataset.night);
+    g.addEventListener("click", pick);
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); pick(); } });
+  });
+}
+
+/* Pictures: if one cannot load, the preview shows a labelled box and the live site simply leaves it out. */
+function picFail(img){
+  const box = img.parentElement;
+  if (box.classList.contains("th")) { box.style.visibility = "hidden"; return; }
+  img.outerHTML = `<div class="ph">The campaign photo shows here on the live site.</div>`;
+}
+
+function drawFeature(cur){
+  const n = NIGHTS[state.selected-1], r = raisedFor(n), pct = r/n.goal, open = n.night <= cur;
+  const tonight = n.night === cur;
+  if (state.picNight !== n.night){
+    state.picNight = n.night;
+    $("fp").innerHTML = (n.image ? `<img src="${esc(n.image)}" alt="" onerror="picFail(this)">` : `<div class="ph">Photo for night ${n.night} goes here.</div>`)
+      + `<span class="badge">${n.night}</span>`;
+  }
+  let h = `<p class="when">${tonight ? "Tonight &middot; " : ""}Night ${n.night} &middot; ${dayName(n)}</p>`;
+  h += `<h2>${esc(n.title)}</h2><p class="blurb">${esc(n.blurb)}</p>`;
+  if (n.story && n.story.length){
+    h += `<details class="story" id="story" ${state.storyOpen ? "open" : ""}><summary>Read the full story</summary><div class="txt">${n.story.map(p => `<p>${esc(p)}</p>`).join("")}</div></details>`;
+  }
+  if (open){
+    h += `<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,Math.round(pct*100))}"><i style="width:${Math.min(100,pct*100)}%"></i></div>`;
+    h += `<div class="nums"><b>${money(r)} raised</b><span>${Math.round(pct*100)}% of ${money(n.goal)}</span></div>`;
+    h += `<div class="actions">`;
+    h += n.widget ? (state.formNight === n.night ? "" : `<button class="btn" id="giveBtn" type="button">${pct >= 1 ? "Top off this lamp" : "Fill this lamp"}</button>`)
+       : n.url ? `<a class="btn" href="${esc(n.url)}" target="_blank" rel="noopener">${pct >= 1 ? "Top off this lamp" : "Fill this lamp"}</a>`
+               : `<span class="btn" aria-disabled="true">Give button goes here</span>`;
+    h += (pct >= 1 ? `<p class="note">Goal reached. Gifts still count.</p>` : "") + `</div>`;
+  } else {
+    h += `<div class="actions"><span class="btn" aria-disabled="true">Opens ${dayName(n)}</span></div>`;
+  }
+  $("fb").innerHTML = h;
+  const gb = $("giveBtn");
+  if (gb) gb.addEventListener("click", () => openForm(n));
+  const st = $("story");
+  if (st) st.addEventListener("toggle", () => { state.storyOpen = st.open; });
+}
+
+function drawList(cur){
+  $("list").innerHTML = NIGHTS.map(n => {
+    const r = raisedFor(n), pct = r/n.goal, open = n.night <= cur;
+    const pill = !open ? "" : pct >= 1 ? `<span class="pill full">Full</span>` : n.night === cur ? `<span class="pill">Tonight</span>` : "";
+    const right = open
+      ? `<div class="meter"><i style="width:${Math.min(100,pct*100)}%"></i></div>${money(r)} of ${money(n.goal)}`
+      : `Opens ${dayName(n)}`;
+    return `<li><button class="row ${open ? "" : "locked"}" data-night="${n.night}" aria-current="${state.selected === n.night}">
+      <span class="rn">${n.night}</span>
+      <span class="th">${n.image ? `<img src="${esc(n.image)}" alt="" loading="lazy" onerror="picFail(this)">` : ""}</span>
+      <span class="rt">${esc(n.title)}${pill}</span>
+      <span class="rm">${right}</span></button></li>`;
+  }).join("");
+  $("list").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    select(+b.dataset.night);
+    $("feature").scrollIntoView({behavior:"smooth", block:"start"});
+  }));
+}
+
+function render(){
+  const cur = currentNight();
+  if (!state.selected) state.selected = Math.max(1, cur);
+  drawMenorah(cur); drawFeature(cur); drawList(cur);
+  const total = NIGHTS.reduce((a,n) => a + raisedFor(n), 0), goal = NIGHTS.reduce((a,n) => a + n.goal, 0);
+  $("total").textContent = money(total);
+  $("totalOf").textContent = `raised of ${money(goal)}`;
+  $("stamp").textContent = state.preview ? "Sample numbers"
+    : state.updated ? "Updated " + new Date(state.updated).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}) : "";
+  $("org").textContent = ORG;
+  $("preview").classList.toggle("on", state.preview);
+  $("steps").innerHTML = NIGHTS.map(n => `<button aria-pressed="${n.night === state.previewNight}" aria-label="Preview night ${n.night}">${n.night}</button>`).join("");
+  $("steps").querySelectorAll("button").forEach((b,i) => b.addEventListener("click", () => { state.previewNight = i+1; select(i+1); }));
+}
+function select(night){
+  if (night !== state.formNight) closeForm();
+  if (night !== state.selected) state.storyOpen = false;
+  state.selected = night; render();
+}
+
+/* The donation form opens inside the page. It lives outside the part of the panel that
+   refreshes, so a totals update never wipes a form someone is filling in. */
+function closeForm(){
+  state.formNight = null;
+  $("giveBox").innerHTML = "";
+  const old = document.getElementById("glScript");
+  if (old) old.remove();
+}
+function openForm(n){
+  closeForm();
+  state.formNight = n.night;
+  $("giveBox").innerHTML = `<div id="give-lively-widget" class="gl-simple-donation-widget"></div>
+    <p class="note" id="giveFallback" hidden>The donation form appears here on the live site. If it does not load, <a href="${esc(n.url)}" target="_blank" rel="noopener">give on the campaign page</a>.</p>`;
+  const s = document.createElement("script");
+  s.id = "glScript"; s.src = n.widget;
+  s.onerror = () => { const f = $("giveFallback"); if (f) f.hidden = false; };
+  document.head.appendChild(s);
+  setTimeout(() => {
+    const w = document.getElementById("give-lively-widget"), f = $("giveFallback");
+    if (w && f && !w.children.length) f.hidden = false;
+  }, 5000);
+  render();
+  $("giveBox").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+/* Live totals. The page re-reads them every five minutes.
+   From the Google Sheet when TOTALS_SHEET is set, otherwise from a totals.json file beside this page:
+   { "updated": "2026-12-04T15:00:00Z", "raised": { "1": 420, "2": 0 } }
+   If neither is there, the page shows sample numbers. */
+function parseSheet(csv){
+  const raised = {};
+  csv.split(/\r?\n/).forEach(line => {
+    const m = line.match(/^\s*"?([1-8])"?\s*,\s*"?\$?([\d,]*\.?\d*)"?/);
+    if (m && m[2] !== "") raised[m[1]] = parseFloat(m[2].replace(/,/g, "")) || 0;
+  });
+  return raised;
+}
+async function loadTotals(){
+  try{
+    if (TOTALS_SHEET){
+      const res = await fetch(TOTALS_SHEET + (TOTALS_SHEET.includes("?") ? "&" : "?") + "t=" + Date.now(), {cache:"no-store"});
+      if (!res.ok) throw new Error("no sheet");
+      const raised = parseSheet(await res.text());
+      if (!Object.keys(raised).length) throw new Error("empty sheet");
+      state.preview = false; state.raised = raised; state.updated = new Date().toISOString();
+    } else {
+      const res = await fetch("totals.json?t=" + Date.now(), {cache:"no-store"});
+      if (!res.ok) throw new Error("no totals");
+      const data = await res.json();
+      if (!data || typeof data.raised !== "object") throw new Error("bad totals");
+      state.preview = false; state.raised = data.raised; state.updated = data.updated || null;
+    }
+    render();
+  }catch(e){ /* keep what is showing */ }
+}
+render();
+window.matchMedia("(max-width:640px)").addEventListener("change", render);
+loadTotals();
+setInterval(loadTotals, 5*60*1000);
+</script>
+</body>
+</html>

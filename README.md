@@ -1,0 +1,32 @@
+# Hanukkah Give Guide
+
+Eight nights of giving for Sephardic Community Alliance. One cause each night, shown as a menorah whose lamps fill with oil as donations come in. Donations are processed by Give Lively.
+
+## Files
+
+- `index.html` is the whole site: layout, styles and script in one file.
+- `sca-logo.png` is the SCA logo.
+- `HOW-TO-GO-LIVE.txt` is the launch checklist.
+
+## Editing the nights
+
+Open `index.html` and find `EDIT THIS PART`. Each night has:
+
+| Field | What it is |
+| --- | --- |
+| `title`, `blurb` | Cause name and a one-line summary |
+| `story` | Full story, one entry per paragraph |
+| `image` | Campaign picture (a file in this folder, or a picture address) |
+| `goal` | That night's goal in dollars |
+| `url` | Give Lively campaign page |
+| `widget` | Script address from that campaign's Give Lively embed code |
+
+Each night opens at 8am Eastern on its date (`OPEN_HOUR`). Earlier nights stay open.
+
+## Live totals
+
+Set `TOTALS_SHEET` to the "Publish to web" CSV link of a Google Sheet tab with two columns: night number (1 to 8) and amount raised. The page re-reads it every five minutes. With no link set, the page shows sample numbers and a preview bar.
+
+## Hosting
+
+The site is static. On GitHub Pages: Settings, Pages, deploy from the `main` branch root, then add the custom domain.
