@@ -601,7 +601,7 @@ function ensureForm(cur){
 
 /* Phone give bar: shows while the form (or give button) is off screen, and jumps to it.
    The smaller line under it switches to "give to all 8 causes". */
-let stickyWatch = null, giveInView = false;
+let stickyWatch = null;
 function drawSticky(cur){
   const n = sel(), open = n.night <= cur;
   const target = state.formNight != null ? $("giveBox") : $("giveSpot");
@@ -610,11 +610,13 @@ function drawSticky(cur){
   $("stickyAll").hidden = n.night === 0;
   $("stickyAll").onclick = () => { select(0); $("feature").scrollIntoView({behavior:"smooth", block:"start"}); };
   if (stickyWatch) stickyWatch.disconnect();
-  const show = () => $("sticky").classList.toggle("on", open && !!target && !giveInView);
-  if (target && "IntersectionObserver" in window){
-    stickyWatch = new IntersectionObserver(es => { giveInView = es[0].isIntersecting; show(); });
-    stickyWatch.observe(target);
-  } else { giveInView = false; }
+  // The bar hides whenever the panel's own give button or the form is on screen, so the same button never shows twice.
+  const seen = new Set();
+  const show = () => $("sticky").classList.toggle("on", open && !!target && seen.size === 0);
+  if ("IntersectionObserver" in window){
+    stickyWatch = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); show(); });
+    [$("giveSpot"), $("giveBox")].forEach(el => { if (el) stickyWatch.observe(el); });
+  }
   show();
 }
 
@@ -655,7 +657,6 @@ async function loadTotals(){
 const startNight = nightFromHash();
 if (startNight != null){ state.selected = startNight; if (state.previewNight < startNight) state.previewNight = startNight; }
 render();
-if (startNight != null) $("feature").scrollIntoView({block:"start"});
 window.addEventListener("hashchange", () => {
   const h = nightFromHash();
   if (h != null && h !== state.selected){ select(h); $("feature").scrollIntoView({behavior:"smooth", block:"start"}); }
