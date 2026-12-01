@@ -313,7 +313,7 @@ const CAMPAIGN_END = "2026-12-13T00:00:00-05:00";      // after this the page sh
 /* TOTALS_SHEET: the "Publish to web" CSV link of the Google Sheet tab that holds the totals.
    That tab needs two columns: the night number (1 to 8) and the amount raised. Leave empty to show sample numbers. */
 const TOTALS_SHEET = "";
-const PLACEHOLDER_STORY = ["The full story goes here. Paste the text from the Give Lively campaign and it will open when someone taps Read the full story."];
+const PLACEHOLDER_STORY = [];
 const NIGHTS = [
   { night:1, date:"2026-12-04", goal:10000,
     headline:"Help buy Netanel’s rehabilitation device",
@@ -392,8 +392,8 @@ const NIGHTS = [
     image:"photos/golan.jpg",
     url:"https://secure.givelively.org/donate/sephardic-community-alliance/light-hope-moving-forward-help-golan-this-hanukkah",
     widget:"https://secure.givelively.org/widgets/simple_donation/sephardic-community-alliance/light-hope-moving-forward-help-golan-this-hanukkah.js?show_suggested_amount_buttons=true&show_in_honor_of=true&address_required=false&has_required_custom_question=false&suggested_donation_amounts[]=36&suggested_donation_amounts[]=101&suggested_donation_amounts[]=180&suggested_donation_amounts[]=501" },
-  { night:7, date:"2026-12-10", goal:1800, title:"Night seven cause", blurb:"One line on what tonight's gifts make possible.", story:PLACEHOLDER_STORY, image:"", url:"", widget:"" },
-  { night:8, date:"2026-12-11", goal:1800, title:"Night eight cause", blurb:"One line on what tonight's gifts make possible.", story:PLACEHOLDER_STORY, image:"", url:"", widget:"" },
+  { night:7, date:"2026-12-10", goal:1800, title:"Coming soon", blurb:"This cause will be announced soon.", story:PLACEHOLDER_STORY, image:"", url:"", widget:"" },
+  { night:8, date:"2026-12-11", goal:1800, title:"Coming soon", blurb:"This cause will be announced soon.", story:PLACEHOLDER_STORY, image:"", url:"", widget:"" },
 ];
 /* The shamash: one gift shared equally across all eight causes.
    It needs its own Give Lively campaign. Put that campaign's page in url and its embed script in widget,
@@ -417,7 +417,7 @@ const money = n => "$" + Math.round(n).toLocaleString("en-US");
 const opensAt = n => new Date(`${n.date}T${String(OPEN_HOUR).padStart(2,"0")}:00:00-05:00`);
 const dayName = n => new Date(n.date + "T12:00:00-05:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"America/New_York"});
 
-let state = { preview:true, previewNight:3, raised:{}, updated:null, selected:null, formNight:null, storyOpen:false, picNight:null, fullSeen:null, burst:null };
+let state = { preview: location.hash === "#preview", previewNight:3, raised:{}, updated:null, selected:null, formNight:null, storyOpen:false, picNight:null, fullSeen:null, burst:null };
 
 function currentNight(){
   if (state.preview) return Math.min(8, state.previewNight);
@@ -488,6 +488,7 @@ function drawMenorah(cur){
 function picFail(img){
   const box = img.parentElement;
   if (box.classList.contains("th")) { box.style.visibility = "hidden"; return; }
+  if (!state.preview){ box.style.display = "none"; return; }   // live site: leave a missing photo out
   img.outerHTML = `<div class="ph">The campaign photo shows here on the live site.</div>`;
 }
 
@@ -497,7 +498,7 @@ function drawFeature(cur){
   if (state.picNight !== n.night){
     state.picNight = n.night;
     $("fp").classList.toggle("wide", all);   // the all-8 picture is a wide card: show it whole
-    $("fp").innerHTML = (n.image ? `<img src="${esc(n.image)}" alt="" onerror="picFail(this)">` : `<div class="ph">Photo for night ${n.night} goes here.</div>`)
+    $("fp").innerHTML = (n.image ? `<img src="${esc(n.image)}" alt="" onerror="picFail(this)">` : `<div class="ph">Coming soon</div>`)
       + (all ? "" : `<span class="badge">${n.night}</span>`);
   }
   const head = n.headline || n.title, ask = n.ask || n.blurb;
@@ -517,7 +518,7 @@ function drawFeature(cur){
   if (!open) h += `<span class="ggbtn" aria-disabled="true">Opens ${dayName(n)}</span>`;
   else if (n.widget) h += `<button class="ggbtn" id="giveBtn" type="button">${label}</button>`;
   else if (n.url) h += `<a class="ggbtn" href="${esc(n.url)}" target="_blank" rel="noopener">${label}</a>`;
-  else h += `<span class="ggbtn" aria-disabled="true">${all ? "All 8 causes form goes here" : "Give button goes here"}</span>`;
+  else h += `<span class="ggbtn" aria-disabled="true">Coming soon</span>`;
   h += all ? `<button class="linkbtn" id="otherBtn" type="button">or give to one night\u2019s cause</button>`
            : `<button class="linkbtn" id="otherBtn" type="button">or give to all 8 causes</button>`;
   h += `</div>`;
@@ -680,7 +681,7 @@ function drawSticky(cur){
    { "updated": "2026-12-04T15:00:00Z", "raised": { "1": 420, "2": 0, "all": 1440 } }
    "all" is the total given to the all-8 campaign; the page credits one eighth of it to each night.
    In the Google Sheet, that is a row whose first column says all.
-   If neither is there, the page shows sample numbers. */
+   If neither can be read, the totals show as $0. Sample numbers only ever appear at #preview, for testing. */
 function parseSheet(csv){
   const raised = {};
   csv.split(/\r?\n/).forEach(line => {
@@ -696,17 +697,15 @@ async function loadTotals(){
       if (!res.ok) throw new Error("no sheet");
       const raised = parseSheet(await res.text());
       if (!Object.keys(raised).length) throw new Error("empty sheet");
-      if (state.preview) state.fullSeen = null;
-      state.preview = false; state.raised = raised; state.updated = new Date().toISOString();
+      state.raised = raised; state.updated = new Date().toISOString();
     } else {
       const res = await fetch("totals.json?t=" + Date.now(), {cache:"no-store"});
       if (!res.ok) throw new Error("no totals");
       const data = await res.json();
       if (!data || typeof data.raised !== "object") throw new Error("bad totals");
-      if (state.preview) state.fullSeen = null;
-      state.preview = false; state.raised = data.raised; state.updated = data.updated || null;
+      state.raised = data.raised; state.updated = data.updated || null;
     }
-    render();
+    if (!state.preview) render();
   }catch(e){ /* keep what is showing */ }
 }
 const startNight = nightFromHash();
