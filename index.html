@@ -302,6 +302,7 @@ footer p{margin:0}
      title, blurb   the campaign name and a one-line summary (used when headline or ask is empty)
      story          the full story, one entry per paragraph (shown under "Read the full story")
      image          the campaign picture, 2000 x 1200 (5:3), shown whole (a file next to this page, or the picture address from Give Lively)
+     opens          optional: the exact moment the night opens, when it is not 8am on its date
      goal           that night's goal in dollars
      url            the Give Lively campaign page
      widget         the script address from that campaign's Give Lively embed code
@@ -315,7 +316,7 @@ const CAMPAIGN_END = "2026-12-13T00:00:00-05:00";      // after this the page sh
 const TOTALS_SHEET = "";
 const PLACEHOLDER_STORY = [];
 const NIGHTS = [
-  { night:1, date:"2026-12-04", goal:10000,
+  { night:1, date:"2026-12-04", opens:"2026-12-03T08:00:00-05:00", goal:10000,   // opens Thursday morning and runs through Friday
     headline:"Help buy Netanel’s rehabilitation device",
     ask:"Netanel is a father of two who was wounded while serving in Israel. Your gift will help buy a device that moves his feet and ankles during rehabilitation.",
     cta:"Help Netanel",
@@ -332,7 +333,7 @@ const NIGHTS = [
     image:"https://images.givelively.org/nonprofits/7f94010b-958f-4ac2-96a0-77581fd0f97c/campaigns/light-hope-movement-help-netanel-this-chanukah/background_images/light-hope-movement-help-netanel-this-chanukah_processed_a3f2f263aebf1000965a28eeb7f4e433db496fc07c92d3d12b5381cb7d8a1068_background_image.png",
     url:"https://secure.givelively.org/donate/sephardic-community-alliance/light-hope-movement-help-netanel-this-chanukah",
     widget:"https://secure.givelively.org/widgets/simple_donation/sephardic-community-alliance/light-hope-movement-help-netanel-this-chanukah.js?show_suggested_amount_buttons=true&show_in_honor_of=true&address_required=false&has_required_custom_question=false&suggested_donation_amounts[]=36&suggested_donation_amounts[]=101&suggested_donation_amounts[]=180&suggested_donation_amounts[]=501" },
-  { night:2, date:"2026-12-05", goal:1800,
+  { night:2, date:"2026-12-05", opens:"2026-12-05T18:00:00-05:00", goal:1800,   // opens Saturday night, after Shabbat ends in New York
     headline:"Get Lior outside again",
     ask:"Lior, 21, collapsed during her military service and now has to lie down all day. Your gift will help buy a reclining power wheelchair so she can get outside.",
     cta:"Help Lior",
@@ -414,8 +415,13 @@ const SAMPLE = [1.08, .94, .81, .9, .66, .72, .5, .35];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const money = n => "$" + Math.round(n).toLocaleString("en-US");
-const opensAt = n => new Date(`${n.date}T${String(OPEN_HOUR).padStart(2,"0")}:00:00-05:00`);
-const dayName = n => new Date(n.date + "T12:00:00-05:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"America/New_York"});
+// A night opens at OPEN_HOUR on its date unless it has its own "opens" time (Eastern, written with -05:00).
+const opensAt = n => n.opens ? new Date(n.opens) : new Date(`${n.date}T${String(OPEN_HOUR).padStart(2,"0")}:00:00-05:00`);
+const dayName = n => {   // "Thursday, December 3", or "Saturday night, December 5" for an evening opening
+  const d = opensAt(n), f = o => d.toLocaleString("en-US", Object.assign({timeZone:"America/New_York"}, o));
+  const evening = parseInt(f({hour:"numeric", hour12:false}), 10) >= 17;
+  return f({weekday:"long"}) + (evening ? " night" : "") + ", " + f({month:"long", day:"numeric"});
+};
 
 let state = { preview: location.hash === "#preview", previewNight:3, raised:{}, updated:null, selected:null, formNight:null, storyOpen:false, picNight:null, fullSeen:null, burst:null };
 
