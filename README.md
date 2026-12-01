@@ -37,6 +37,6 @@ The site is static. On GitHub Pages: Settings, Pages, deploy from the `main` bra
 
 Each night has its own link, for example `https://hanukkahgiveguide.com/#night-3`. Use it in that day's post so people land on that cause.
 
-## Give to all 8 causes
+## Give to all 6 causes
 
-The shamash opens one gift shared across all eight causes. It needs its own Give Lively campaign: put its page and embed script in `ALL` in `index.html`, and keep the embed's four amount buttons at 144, 288, 416 and 808. In the totals sheet, add a row whose first column says `all` with the amount given to that campaign; the page credits one eighth to each night.
+The shamash opens one gift shared across all six causes. It needs its own Give Lively campaign: put its page and embed script in `ALL` in `index.html`, and keep the embed's four amount buttons at 108, 216, 312 and 606. In the totals sheet, add a row whose first column says `all` with the amount given to that campaign; the page credits one sixth to each cause.
