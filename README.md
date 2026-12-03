@@ -2,41 +2,19 @@
 
 Eight nights of giving for Sephardic Community Alliance. One cause each night, shown as a menorah whose lights fill with oil as donations come in. Donations are processed by Give Lively.
 
-## Files
+## How it works
 
-- `index.html` is the whole site: layout, styles and script in one file.
-- `sca-logo.png` is the SCA logo.
-- `promo/hanukkiah.png` and `promo/lights-night-1.png` are the row of lights on a transparent background, for Instagram promos.
-- `share.png` is the picture shown when the site link is pasted into WhatsApp, Instagram or a text.
-- `HOW-TO-GO-LIVE.txt` is the launch checklist.
+One shared fund. Every gift goes to one Give Lively campaign, and the hanukkiah's lights fill as the total grows (each light is one eighth of the goal). The five stories below the form are a gift guide; there is nothing to pick.
 
-## Editing the nights
+## Editing
 
-Open `index.html` and find `EDIT THIS PART`. Each night has:
+Open `index.html` and find `EDIT THIS PART`:
 
-| Field | What it is |
-| --- | --- |
-| `title`, `blurb` | Cause name and a one-line summary |
-| `story` | Full story, one entry per paragraph |
-| `image` | Campaign picture (a file in this folder, or a picture address) |
-| `goal` | That night's goal in dollars |
-| `url` | Give Lively campaign page |
-| `widget` | Script address from that campaign's Give Lively embed code |
+- `GOAL` is the shared goal.
+- `ADDED` is money raised elsewhere to add to the total (for example Netanel's earlier campaign).
+- `CAMPAIGN_URL` and `WIDGET` are the Give Lively campaign and its embed script.
+- `PEOPLE` holds the five stories. Each has its own link, such as `hanukkahgiveguide.com/#lior`. Photos go in `photos/people/`.
 
-Each night opens at 8am Eastern on its date (`OPEN_HOUR`). Earlier nights stay open.
+## Total
 
-## Live totals
-
-Set `TOTALS_SHEET` to the "Publish to web" CSV link of a Google Sheet tab with two columns: night number (1 to 8) and amount raised. The page re-reads it every five minutes. With no link set, the page shows sample numbers and a preview bar.
-
-## Hosting
-
-The site is static. On GitHub Pages: Settings, Pages, deploy from the `main` branch root, then add the custom domain.
-
-## Links for each night
-
-Each night has its own link, for example `https://hanukkahgiveguide.com/#night-3`. Use it in that day's post so people land on that cause.
-
-## Give to all 6 causes
-
-The shamash opens one gift shared across all six causes. It needs its own Give Lively campaign: put its page and embed script in `ALL` in `index.html`, and keep the embed's four amount buttons at 108, 216, 312 and 606. In the totals sheet, add a row whose first column says `all` with the amount given to that campaign; the page credits one sixth to each cause.
+`totals.json` holds `{"raised": <campaign total>}`, or set `TOTALS_SHEET` to a published Google Sheet cell with the total.

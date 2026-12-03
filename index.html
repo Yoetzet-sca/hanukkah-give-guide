@@ -4,28 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hanukkah Give Guide</title>
-<meta name="description" content="Eight nights, six causes for Israel. Every gift adds light.">
+<meta name="description" content="Five soldiers. One Hanukkah gift that helps them all.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanukkahgiveguide.com/">
 <meta property="og:title" content="The Hanukkah Give Guide">
-<meta property="og:description" content="Eight nights, six causes for Israel. Every gift adds light.">
+<meta property="og:description" content="Five soldiers. One Hanukkah gift that helps them all.">
 <meta property="og:image" content="https://hanukkahgiveguide.com/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: the page is laid out like the flag of Israel. A white field between two blue
-   stripes, a blue Magen David beside the title, and the row of eight lights standing in the white field. The display face is Frank Ruhl, drawn from the classic Hebrew typeface, in heavy weights so numbers read easily. */
+/* Layout idea: the flag of Israel. A white field between two blue stripes, a blue Magen David beside
+   the title, and one hanukkiah whose lights fill as the single shared total grows. One place to give,
+   then the five stories as a gift guide. */
 :root{
   color-scheme: light;
   --paper:#f6f8fc;
   --white:#ffffff;
   --navy:#1b4a7a;        /* SCA blue, from the logo */
   --navy-deep:#11335a;
-  --flag:#0038b8;        /* flag blue, used only for the stripes and emphasis */
+  --flag:#0038b8;
   --oil:#e0a22c;
   --oil-deep:#b47514;
   --flame:#f5a623;
@@ -37,212 +38,110 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--white);color:var(--navy-deep);font-family:var(--body);font-size:17px;line-height:1.55}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 a{color:inherit}
 img{max-width:100%}
 :focus-visible{outline:3px solid var(--flag);outline-offset:3px;border-radius:6px}
-
 .stripe{height:20px;background:var(--flag);margin:14px 0}
 .stripe.top{margin-top:0}
 
-/* Preview bar */
-.preview{display:none;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 20px;background:var(--paper);border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
-.preview.on{display:flex}
-.preview strong{color:var(--navy-deep);font-weight:600}
-.preview .steps{display:flex;gap:6px;flex-wrap:wrap}
-.preview button{font:inherit;font-weight:600;min-width:32px;height:32px;padding:0 8px;border-radius:99px;cursor:pointer;background:var(--white);color:var(--navy);border:1px solid var(--line)}
-.preview button[aria-pressed="true"]{background:var(--navy);color:var(--white);border-color:var(--navy)}
-
-/* Masthead */
-header{padding:2px 0 0}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+/* Header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:2px}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .magen{flex:none;width:44px;height:50px}
-.magen polygon{fill:none;stroke:var(--flag);stroke-width:4;stroke-linejoin:miter}
-.logo{display:block;height:46px;width:auto;margin:0;flex:none}
-.kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--flag);font-weight:600;margin:0 0 14px}
-h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,4.4vw,46px);line-height:1.05;letter-spacing:-.01em;margin:0;color:var(--navy);text-wrap:balance}
+.magen polygon{fill:none;stroke:var(--flag);stroke-width:4}
+.logo{display:block;height:46px;width:auto;flex:none}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,4.4vw,46px);line-height:1.05;margin:0;color:var(--navy);text-wrap:balance}
 h1 s{color:var(--muted);text-decoration-thickness:.05em;text-decoration-color:var(--oil);font-weight:500}
 h1 em{font-style:normal;color:var(--flag)}
-.lede{max-width:35em;margin:6px 0 0;color:var(--muted);font-size:16px}
+.lede{margin:6px 0 0;color:var(--muted);font-size:17px}
 .lede b{color:var(--navy-deep);font-weight:600}
 
-/* Menorah */
-.menorah{margin:14px auto 0;max-width:600px}
+/* Hero: the total on one side, the one donation form on the other */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px;align-items:start;margin:18px 0 0}
 .menorah svg{display:block;width:100%;height:auto;overflow:visible}
-.cup{cursor:pointer}
 .cup .glass{fill:#e6f0fa;stroke:#6f93b8;stroke-width:2}
 .cup .shine{stroke:var(--white);stroke-width:3;stroke-linecap:round;opacity:.8}
 .cup .oil{fill:var(--oil);transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .cup .num{fill:var(--navy);font-family:var(--display);font-size:24px;font-weight:800;text-anchor:middle}
-.cup .lab{fill:var(--flag);font-family:var(--body);font-size:19px;font-weight:700;text-anchor:middle}
-.mstar{fill:var(--white);stroke:var(--bronze);stroke-width:3;stroke-linejoin:round}
-.cup .ring{fill:none;stroke:var(--flag);stroke-width:2.5;opacity:0}
-.cup.sel .ring{opacity:1}
-.cup.sel .num{fill:var(--flag)}
-.cup.locked .glass{stroke-opacity:.35}
-.cup.locked .num{opacity:.55}
+.cup.locked .glass{stroke-opacity:.4}
+.cup.locked .num{opacity:.5}
+.wick{stroke:var(--navy-deep);stroke-width:2;stroke-linecap:round}
 .flame{fill:var(--flame);opacity:0;transform-box:fill-box;transform-origin:50% 100%}
 .flame.core{fill:#fff0b8}
 .lit .flame{opacity:1;animation:flicker 1.1s ease-in-out infinite alternate}
-.lit.full .flame{filter:drop-shadow(0 0 9px var(--oil))}
-.wick{stroke:var(--navy-deep);stroke-width:2;stroke-linecap:round}
 .metal-fill{fill:var(--navy)}
 @keyframes flicker{0%{transform:scale(1,1) skewX(0)}25%{transform:scale(.88,1.16) skewX(-6deg)}50%{transform:scale(1.07,.9) skewX(5deg)}75%{transform:scale(.92,1.12) skewX(-3deg)}100%{transform:scale(1.04,.95) skewX(3deg)}}
 @media (prefers-reduced-motion:reduce){.lit .flame{animation:none}.cup .oil{transition:none}}
-
-/* Tally */
-.tally{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:6px 0 0}
-.tally .big{font-family:var(--display);font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1;font-variant-numeric:lining-nums tabular-nums;color:var(--navy)}
+.tally{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:10px 0 0}
+.tally .big{font-family:var(--display);font-weight:800;font-size:clamp(34px,5vw,50px);line-height:1;font-variant-numeric:lining-nums tabular-nums;color:var(--navy)}
 .tally .of{color:var(--muted)}
-.tally .stamp{margin-left:auto;font-size:13px;color:var(--muted)}
-
-/* Featured night */
-.feature{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start;margin:0;padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:18px}
-.pic{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:5/3;background:var(--white);border:1px solid var(--line)}
-.pic img{display:block;width:100%;height:100%;object-fit:cover}
-.pic.wide{aspect-ratio:1200/630}
-.pic .ph{display:flex;align-items:center;justify-content:center;height:100%;padding:16px;text-align:center;font-size:14px;color:var(--muted);border:2px dashed var(--line);border-radius:12px}
-.pic .badge{position:absolute;left:10px;top:10px;min-width:46px;height:46px;padding:0 14px;white-space:nowrap;border-radius:99px;background:var(--navy);color:var(--white);font-family:var(--display);font-weight:700;font-size:26px;line-height:46px;text-align:center;font-variant-numeric:lining-nums}
-.when{font-size:12px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;color:var(--flag);font-weight:600;margin:0}
-.feature h2{font-family:var(--display);font-weight:700;font-size:clamp(25px,3.6vw,36px);line-height:1.12;margin:6px 0 8px;color:var(--navy);text-wrap:balance}
-.feature p.blurb{margin:0;max-width:38em}
-.feature .meter{margin-top:16px}
-.col{min-width:0}
-.g-head{margin-top:18px}
-.g-give > .meter:first-child{margin-top:4px}
-.g-give > .actions:first-child{margin-top:0}
-.givebox:not(:empty){margin-top:20px}
-.story{margin:12px 0 0}
-.story summary{cursor:pointer;font-weight:600;color:var(--flag);list-style:none;display:inline-flex;align-items:center;gap:6px;padding:4px 0}
-.story summary::-webkit-details-marker{display:none}
-.story summary::after{content:"+";font-size:20px;line-height:1}
-.story[open] summary::after{content:"\2212"}
-.story .txt{margin:6px 0 0;padding:14px 16px;background:var(--white);border-left:3px solid var(--flag);border-radius:0 10px 10px 0;max-width:40em}
-.story .txt p{margin:0 0 .8em}
-.story .txt p:last-child{margin:0}
-.meter{height:14px;border-radius:99px;background:rgba(27,74,122,.12);overflow:hidden;margin:18px 0 8px}
+.meter{height:14px;border-radius:99px;background:rgba(27,74,122,.12);overflow:hidden;margin:12px 0 6px}
 .meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--oil-deep),var(--oil));transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
-.nums{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;font-variant-numeric:tabular-nums}
-.nums b{font-weight:600}
-.nums span{color:var(--muted)}
-.actions{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:18px 0 0;scroll-margin-top:12px}
-.linkbtn{font:inherit;font-size:15px;font-weight:600;background:none;border:0;padding:6px 2px;color:var(--flag);text-decoration:underline;cursor:pointer}
-.splitnote{margin:14px 0 0;font-size:14px;line-height:1.55;color:var(--muted);font-variant-numeric:tabular-nums}
-.splitnote b{color:var(--navy-deep);font-weight:600}
-.split{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-variant-numeric:tabular-nums;max-width:24em}
-.split li{padding:8px 12px;background:var(--white);border:1px solid var(--line);border-radius:10px}
-.split b{color:var(--navy)}
-
-.ggbtn{display:inline-block;font:inherit;font-weight:700;font-size:18px;text-decoration:none;cursor:pointer;padding:14px 26px;border-radius:99px;border:0;background:var(--navy);color:var(--white)}
-.ggbtn:hover{background:var(--flag)}
-.ggbtn[aria-disabled="true"]{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
 .note{font-size:14px;color:var(--muted);margin:0}
-.givebox{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px;min-height:120px;scroll-margin-top:12px;max-width:100%;overflow-x:auto}
-.givebox:empty{display:none}
-.givebox .note{padding:8px 4px}
-.givebox .note a{color:var(--flag);font-weight:600}
+.intro{margin:16px 0 0;font-size:17px;max-width:34em}
 
-/* Share, full-light line, celebration, thank-you */
+.give{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;scroll-margin-top:12px}
+.give h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:0 0 6px;color:var(--navy)}
+.give p{margin:0 0 14px}
+.givebox{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:140px;max-width:100%;overflow-x:auto}
+.givebox .note a{color:var(--flag);font-weight:600}
 .share{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:14px 0 0;font-size:14px;line-height:1.3;color:var(--muted)}
 .share span{min-width:0;margin-right:2px}
-.share .chip{flex:none;font-size:13px;padding:7px 12px}
-.chip{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--white);color:var(--navy);text-decoration:none;cursor:pointer}
+.chip{flex:none;font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--white);color:var(--navy);text-decoration:none;cursor:pointer}
 .chip:hover{border-color:var(--flag);color:var(--flag)}
-.fullline{margin:10px 0 0;font-weight:700;color:var(--oil-deep)}
-.toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-160%);z-index:10;max-width:calc(100% - 32px);background:var(--navy);color:var(--white);padding:12px 22px;border-radius:99px;font-weight:700;box-shadow:0 8px 24px rgba(17,51,90,.3);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
-.toast.on{transform:translate(-50%,0);opacity:1}
-.cup.burst .glass{animation:burst 1s ease-in-out 4}
-.cup.burst .flame{animation-duration:.35s !important}
-@keyframes burst{50%{stroke:var(--oil);stroke-width:5;filter:drop-shadow(0 0 14px var(--oil))}}
-@media (prefers-reduced-motion:reduce){.cup.burst .glass{animation:none}.toast{transition:none}}
-.thanks{display:none;margin:18px 0 0;padding:20px 22px;background:var(--navy);color:var(--white);border-radius:16px}
+.thanks{display:none;margin:0 0 16px;padding:16px 18px;background:var(--navy);color:var(--white);border-radius:14px}
 .thanks.on{display:block}
-.thanks h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,4vw,40px);line-height:1.1;margin:0 0 6px}
-.thanks p{margin:0;opacity:.92;max-width:36em}
+.thanks b{font-family:var(--display);font-size:24px;display:block}
 
-/* Give bar that stays at the bottom of a phone screen until the form is in view */
-.sticky{display:none}
-@media (max-width:640px){
-  body{padding-bottom:104px}
-  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(17,51,90,.12)}
-  .sticky.on{display:block}
-  .sticky .ggbtn{display:block;width:100%;text-align:center;padding:14px 20px}
-  .sticky .linkbtn{display:block;width:100%;text-align:center;padding:6px 0 0;font-size:14px}
-  .sticky .linkbtn[hidden]{display:none}
-  .actions{align-items:stretch}
-  .actions .linkbtn{text-align:center}
-}
+/* The guide */
+.guide{margin:8px 0 0}
+.guide h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,40px);margin:0;color:var(--navy)}
+.guide .sub{margin:4px 0 0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:22px 0 0}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:12px}
+.card .pic{position:relative;overflow:hidden;aspect-ratio:5/3;flex:none;background:var(--paper);border-bottom:4px solid var(--flag)}
+.card .pic img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.card .pic.none{display:flex;align-items:center;justify-content:center;background:var(--navy)}
+.card .pic.none svg{width:64px;height:72px}
+.card .pic.none polygon{fill:none;stroke:var(--white);stroke-width:3}
+.card .body{padding:18px 20px 20px}
+.card .tag{font-family:var(--display);font-style:italic;font-weight:500;font-size:18px;color:var(--flag);margin:0}
+.card h3{font-family:var(--display);font-weight:800;font-size:28px;line-height:1.1;margin:2px 0 8px;color:var(--navy)}
+.card p.story{margin:0;font-size:16px}
+.card .need{margin:12px 0 0;font-size:14px;font-weight:600;color:var(--navy-deep)}
+.card .need span{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--oil-deep);margin-right:6px}
+.cta{display:flex;flex-direction:column;align-items:center;gap:8px;margin:30px 0 0;text-align:center}
+.ggbtn{display:inline-block;font:inherit;font-weight:700;font-size:18px;line-height:1.3;text-decoration:none;cursor:pointer;padding:14px 28px;border-radius:99px;border:0;background:var(--navy);color:var(--white)}
+.ggbtn:hover{background:var(--flag)}
 
-/* The guide list */
-.guide{margin:52px 0 0}
-.guide h3{font-family:var(--display);font-weight:800;font-size:30px;margin:0 0 6px;color:var(--navy)}
-.guide ol{list-style:none;margin:0;padding:0}
-.ggrow{display:grid;grid-template-columns:76px 80px 1fr 190px;gap:6px 18px;align-items:center;width:100%;padding:16px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.ggrow .rn{font-family:var(--display);font-weight:700;font-size:36px;line-height:1;white-space:nowrap;color:var(--navy);font-variant-numeric:lining-nums tabular-nums}
-.ggrow .th{width:80px;height:48px;border-radius:8px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
-.ggrow .th img{display:block;width:100%;height:100%;object-fit:cover}
-.ggrow .rt{font-weight:600;font-size:18px}
-.ggrow .rd{display:block;font-weight:400;font-size:14px;color:var(--muted)}
-.ggrow .rm{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
-.ggrow .rm .meter{height:8px;margin:0 0 6px}
-.ggrow.locked .rn,.ggrow.locked .rt,.ggrow.locked .th{opacity:.5}
-.ggrow[aria-current="true"] .rt{color:var(--flag)}
-.pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-left:8px;vertical-align:2px}
-.pill.full{border-color:var(--oil-deep);color:var(--oil-deep)}
-
-/* Value */
-.value{display:grid;grid-template-columns:auto 1fr;gap:16px 32px;align-items:center;margin:52px 0 0;padding:28px;background:var(--paper);border-radius:18px}
-.value img{height:64px;width:auto}
-.value .kicker{margin-bottom:8px}
-.value blockquote{margin:0;font-family:var(--display);font-style:italic;font-size:clamp(19px,2.4vw,24px);line-height:1.35;color:var(--navy);max-width:34em}
-
-footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin:44px 0 0;padding:20px 0 12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin:40px 0 0;padding:20px 0 12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 footer img{height:40px;width:auto}
 footer p{margin:0}
 
-@media (max-width:640px){
+/* Phone donate bar: hides whenever the form is on screen */
+.sticky{display:none}
+@media (max-width:760px){
   body{font-size:16px}
   .stripe{height:12px;margin:10px 0}
   .logo{height:38px}
   .magen{width:32px;height:37px}
   .brand{gap:9px}
   h1{font-size:25px}
-  .menorah{margin-top:4px}
-  .tally .big{font-size:26px}
-  .tally .of{font-size:14px}
-  .feature{margin-top:0}
   .lede{font-size:14px;margin-top:3px}
-  .cup .num{font-size:28px}
-  .feature{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:14px}
-  .col, #fbL, #fb{display:contents}
-  .pic{order:1}
-  .g-head{order:2;margin-top:14px}
-  .g-give{order:3}
-  .g-give > .meter:first-child{margin-top:16px}
-  .g-give > .actions:first-child{margin-top:18px}
-  .g-more{order:4}
-  .givebox{order:5}
-  .actions .ggbtn{width:100%;text-align:center;padding:16px 20px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:8px}
+  .intro{font-size:16px}
+  .give{padding:16px}
   .givebox{padding:8px}
-  .ggrow{grid-template-columns:56px 65px 1fr;gap:6px 12px}
-  .ggrow .rn{font-size:26px}
-  .ggrow .th{width:65px;height:39px}
-  .ggrow .rm{grid-column:1/-1;text-align:left}
-  .tally .stamp{margin-left:0;width:100%}
-  .value{grid-template-columns:1fr;padding:20px}
-  .value img{height:52px}
-  .preview{padding:10px 16px}
-  .preview button{min-width:36px;height:36px}
+  .cards{grid-template-columns:minmax(0,1fr);gap:16px}
+  body{padding-bottom:84px}
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(17,51,90,.12)}
+  .sticky.on{display:block}
+  .sticky .ggbtn{display:block;width:100%;text-align:center;padding:14px 20px}
 }
 </style>
 </head>
 <body>
-
-<div class="preview" id="preview">
-  <span><strong>Preview.</strong> Pick a night:</span>
-  <span class="steps" id="steps"></span>
-</div>
 
 <div class="stripe top" aria-hidden="true"></div>
 
@@ -255,478 +154,186 @@ footer p{margin:0}
       </div>
       <img class="logo" src="sca-logo.png" alt="Sephardic Community Alliance" width="720" height="292">
     </div>
-    <p class="lede">Eight nights, six causes for Israel. <b>Every gift adds light.</b></p>
+    <p class="lede">Five soldiers. <b>One Hanukkah gift that helps them all.</b></p>
   </header>
 
-  <div class="menorah" id="menorah" aria-label="Menorah showing how full each night's light is"></div>
+  <section class="hero">
+    <div>
+      <div class="menorah" id="menorah" role="img" aria-label="Hanukkiah whose lights fill as the total grows"></div>
+      <div class="tally"><span class="big" id="total">$0</span><span class="of" id="totalOf"></span></div>
+      <div class="meter"><i id="bar" style="width:0%"></i></div>
+      <p class="note" id="lightNote"></p>
+      <p class="intro">Skip the stuff this year. Every gift goes into one fund for five wounded soldiers and reservists in Israel, and each gets the equipment or care described below.</p>
+    </div>
 
-  <div class="tally">
-    <span class="big" id="total">$0</span>
-    <span class="of" id="totalOf"></span>
-    <span class="stamp" id="stamp"></span>
-  </div>
-  <div class="thanks" id="thanks"></div>
+    <div class="give" id="give">
+      <div class="thanks" id="thanks"></div>
+      <h2>Give once. Help all five.</h2>
+      <p>Choose an amount and give in a minute, right here.</p>
+      <div class="givebox" id="giveBox"></div>
+      <div class="share"><span>Share the guide:</span><a class="chip" id="shareWa" target="_blank" rel="noopener">WhatsApp</a><a class="chip" id="shareSms">Text</a></div>
+    </div>
+  </section>
 </div>
 
 <div class="stripe" aria-hidden="true"></div>
 
 <div class="wrap">
-  <section class="feature" id="feature">
-    <div class="col" id="colL"><div class="pic" id="fp"></div><div id="fbL"></div></div>
-    <div class="col" id="colR"><div id="fb" aria-live="polite"></div><div class="givebox" id="giveBox"></div></div>
-  </section>
-
-  <section class="guide" id="nights">
-    <h3>The guide</h3>
-    <ol id="list"></ol>
+  <section class="guide" id="guide">
+    <h2>The guide</h2>
+    <p class="sub">Five stories. One fund. Your gift helps every one of them.</p>
+    <div class="cards" id="cards"></div>
+    <div class="cta">
+      <a class="ggbtn" href="#give" id="ctaBtn">Give to all five</a>
+    </div>
   </section>
 
   <footer>
     <img src="sca-logo.png" alt="" width="720" height="292">
-    <p><span id="org"></span> &middot; 501(c)(3) &middot; EIN 27-0728655</p>
+    <p>Sephardic Community Alliance &middot; 501(c)(3) &middot; EIN 27-0728655</p>
   </footer>
 </div>
 
-<div class="toast" id="toast" role="status"></div>
-<div class="sticky" id="sticky"><button class="ggbtn" id="stickyBtn" type="button"></button><button class="linkbtn" id="stickyAll" type="button">Give to all 6 causes</button></div>
+<div class="sticky" id="sticky"><a class="ggbtn" href="#give">Give to all five</a></div>
 
 <script>
 /* ============================================================
    EDIT THIS PART. Everything the site says comes from here.
-   There are six causes across the eight nights. "night" is the cause's order (1 to 6) and "lights" are the
-   Hanukkah nights it holds on the row of lights (a two-day cause holds two).
-   For each cause:
-     headline       what a gift does, in a few words (shown as the big line)
-     ask            two sentences: who this is for and what the gift pays for
-     cta            the words on the give button, such as "Help Netanel"
-     shareLabel     the heading over the share buttons, such as "Share Netanel’s story"
-     shareText      the short message WhatsApp and Text open with (the night link is added for you)
-     title, blurb   the campaign name and a one-line summary (used when headline or ask is empty)
-     story          the full story, one entry per paragraph (shown under "Read the full story")
-     image          the campaign picture, 2000 x 1200 (5:3), shown whole (a file next to this page, or the picture address from Give Lively)
-     opens          optional: the exact moment the night opens, when it is not 8am on its date
-     goal           that night's goal in dollars
-     url            the Give Lively campaign page
-     widget         the script address from that campaign's Give Lively embed code
    ============================================================ */
-const ORG = "Sephardic Community Alliance";
-const OPEN_HOUR = 8;            // each night's cause opens at 8am Eastern on its date
-const SITE_URL = "https://hanukkahgiveguide.com/";      // used in share links; each night is SITE_URL#night-3
-const CAMPAIGN_END = "2026-12-13T00:00:00-05:00";      // after this the page shows the thank-you recap
-/* TOTALS_SHEET: the "Publish to web" CSV link of the Google Sheet tab that holds the totals.
-   That tab needs two columns: the night number (1 to 8) and the amount raised. Leave empty to show sample numbers. */
+const SITE_URL = "https://hanukkahgiveguide.com/";
+const GOAL = 18000;                 // the one shared goal, in dollars
+const ADDED = 0;                    // money raised elsewhere to add to the total (Netanel's earlier $5k goes here when you want it shown)
+const CAMPAIGN_END = "2026-12-13T00:00:00-05:00";   // after this the page thanks everyone; giving stays open
+
+/* The one Give Lively campaign everything goes into */
+const CAMPAIGN_URL = "https://secure.givelively.org/donate/sephardic-community-alliance/hanukkah-give-guide-all-6-causes";
+const WIDGET = "https://secure.givelively.org/widgets/simple_donation/sephardic-community-alliance/hanukkah-give-guide-all-6-causes.js?show_suggested_amount_buttons=true&show_in_honor_of=true&address_required=false&has_required_custom_question=false&suggested_donation_amounts[]=36&suggested_donation_amounts[]=101&suggested_donation_amounts[]=180&suggested_donation_amounts[]=360";
+
+/* TOTALS_SHEET: the "Publish to web" CSV link of a Google Sheet cell holding the campaign total. Leave empty to use totals.json. */
 const TOTALS_SHEET = "";
-const PLACEHOLDER_STORY = [];
-const NIGHTS = [
-  { night:1, lights:[1], date:"2026-12-04", opens:"2026-12-03T08:00:00-05:00", goal:10000,   // Thursday and Friday
-    headline:"Help buy Netanel’s rehabilitation device",
-    ask:"Netanel is a father of two who was wounded while serving in Israel. Your gift will help buy a device that moves his feet and ankles during rehabilitation.",
-    cta:"Help Netanel",
-    shareLabel:"Share Netanel’s story",
-    shareText:"Netanel is a father of two who was wounded while serving in Israel. Help buy the device he needs for rehabilitation:",
-    title:"Light, Hope & Movement: Help Netanel This Chanukah",
-    blurb:"Help buy a rehabilitation device for Netanel Felzenstein, an IDF reservist and father of two who was severely wounded in December 2023.",
-    story:[
-      "Netanel Felzenstein is an IDF reserve soldier serving in the Alexandroni Brigade, a husband, and a father of two young daughters.",
-      "In December 2023, Netanel was severely wounded when a drone exploded in Margaliot, northern Israel. Shrapnel penetrated his head, leaving him paralyzed and unable to speak or move. Despite this, he remains fully aware of everything happening around him.",
-      "We are raising funds to purchase a specialized electric rehabilitation device designed to move his feet and ankles. The device will help maintain flexibility, prevent muscles and tendons from stiffening, and support his long rehabilitation journey.",
-      "Something as simple as moving our feet is something most of us take for granted. For Netanel, this device can make a meaningful difference in maintaining his physical health and quality of life."
-    ],
-    image:"https://images.givelively.org/nonprofits/7f94010b-958f-4ac2-96a0-77581fd0f97c/campaigns/light-hope-movement-help-netanel-this-chanukah/background_images/light-hope-movement-help-netanel-this-chanukah_processed_a3f2f263aebf1000965a28eeb7f4e433db496fc07c92d3d12b5381cb7d8a1068_background_image.png",
-    url:"https://secure.givelively.org/donate/sephardic-community-alliance/light-hope-movement-help-netanel-this-chanukah",
-    widget:"https://secure.givelively.org/widgets/simple_donation/sephardic-community-alliance/light-hope-movement-help-netanel-this-chanukah.js?show_suggested_amount_buttons=true&show_in_honor_of=true&address_required=false&has_required_custom_question=false&suggested_donation_amounts[]=36&suggested_donation_amounts[]=101&suggested_donation_amounts[]=180&suggested_donation_amounts[]=501" },
-  { night:2, lights:[2,3], date:"2026-12-05", opens:"2026-12-05T18:00:00-05:00", goal:1800,   // Saturday night (after Shabbat ends in New York) and Sunday
-    headline:"Get Lior outside again",
-    ask:"Lior, 21, collapsed during her military service and now has to lie down all day. Your gift will help buy a reclining power wheelchair so she can get outside.",
-    cta:"Help Lior",
-    shareLabel:"Share Lior’s story",
-    shareText:"Lior, 21, has had to lie down all day since collapsing during her army service. Help buy the wheelchair that gets her outside:",
-    title:"Light, Hope & Getting Outside: Help Lior This Hanukkah",
-    blurb:"Lior, 21, collapsed during her military service and now has to lie down all day. Your gift will help buy a reclining power wheelchair so she can get outside.",
-    story:["Lior, 21, collapsed while serving in the Intelligence Corps during the war with Iran. A severe medical condition causes intense pain when she sits or stands, leaving her lying down all day.", "A special reclining power wheelchair could let her get outside and spend time with family and friends.", "Donate today and help Lior get out of bed and back into the world."],
-    image:"photos/lior.jpg",
-    url:"https://secure.givelively.org/donate/sephardic-community-alliance/light-hope-getting-outside-help-lior-this-hanukkah",
-    widget:"https://secure.givelively.org/widgets/simple_donation/sephardic-community-alliance/light-hope-getting-outside-help-lior-this-hanukkah.js?show_suggested_amount_buttons=true&show_in_honor_of=true&address_required=false&has_required_custom_question=false&suggested_donation_amounts[]=36&suggested_donation_amounts[]=101&suggested_donation_amounts[]=180&suggested_donation_amounts[]=501" },
-  { night:3, lights:[4], date:"2026-12-07", goal:1800,   // Monday
-    headline:"Bring Menachem light",
-    ask:"Menachem, 34, was critically wounded in Gaza on Hanukkah 2023 and is paralyzed from the neck down. Your gift will help buy a device that keeps his foot and ankle moving.",
-    cta:"Help Menachem",
-    shareLabel:"Share Menachem’s story",
-    shareText:"Menachem was critically wounded in Gaza on Hanukkah 2023. Help buy the rehab device he needs:",
-    title:"Light, Hope & Healing: Help Menachem This Hanukkah",
-    blurb:"Menachem, 34, was critically wounded in Gaza on Hanukkah 2023 and is paralyzed from the neck down. Your gift will help buy a device that keeps his foot and ankle moving.",
-    story:["On Hanukkah 2023, Menachem, a reservist now 34, was critically wounded by an explosive device in Gaza. He lost an eye and his left leg, was paralyzed from the neck down and communicates mainly through his eyes.", "He needs a rehab device that gently moves his foot and ankle to help preserve movement and reduce stiffness.", "Donate today and bring Menachem light this Hanukkah."],
-    image:"photos/menachem.jpg",
-    url:"https://secure.givelively.org/donate/sephardic-community-alliance/light-hope-healing-help-menachem-this-hanukkah",
-    widget:"https://secure.givelively.org/widgets/simple_donation/sephardic-community-alliance/light-hope-healing-help-menachem-this-hanukkah.js?show_suggested_amount_buttons=true&show_in_honor_of=true&address_required=false&has_required_custom_question=false&suggested_donation_amounts[]=36&suggested_donation_amounts[]=101&suggested_donation_amounts[]=180&suggested_donation_amounts[]=501" },
-  { night:4, lights:[5], date:"2026-12-08", goal:1800,   // Tuesday
-    headline:"Give Idan independence",
-    ask:"Idan, 21, lost his sight in both eyes and his hearing in one ear after a head injury in Lebanon. Your gift will help buy an adapted massage chair he can control himself.",
-    cta:"Help Idan",
-    shareLabel:"Share Idan’s story",
-    shareText:"Idan, 21, lost his sight after a head injury in Lebanon. Help give him comfort he can control himself:",
-    title:"Light, Hope & Independence: Help Idan This Hanukkah",
-    blurb:"Idan, 21, lost his sight in both eyes and his hearing in one ear after a head injury in Lebanon. Your gift will help buy an adapted massage chair he can control himself.",
-    story:["Idan, 21, a fighter in the Maglan unit, suffered a severe head injury in Lebanon. He lost his sight in both eyes and his hearing in one ear, and is now in rehab at Tel HaShomer.", "A massage chair adapted with touch or voice control, subject to medical suitability, would give him comfort and relaxation he can control himself.", "Donate today and give Idan more independence."],
-    image:"photos/idan.jpg",
-    url:"https://secure.givelively.org/donate/sephardic-community-alliance/light-hope-independence-help-idan-this-hanukkah",
-    widget:"https://secure.givelively.org/widgets/simple_donation/sephardic-community-alliance/light-hope-independence-help-idan-this-hanukkah.js?show_suggested_amount_buttons=true&show_in_honor_of=true&address_required=false&has_required_custom_question=false&suggested_donation_amounts[]=36&suggested_donation_amounts[]=101&suggested_donation_amounts[]=180&suggested_donation_amounts[]=501" },
-  { night:5, lights:[6], date:"2026-12-09", goal:1800,   // Wednesday
-    headline:"Bring Eran to the table",
-    ask:"Eran, 35, a father of three, was left paralyzed by an explosive device in Gaza. Your gift will help buy rehab or medical equipment so he can stay with his parents for Shabbat and holidays.",
-    cta:"Help Eran",
-    shareLabel:"Share Eran’s story",
-    shareText:"Eran, a father of three, was paralyzed in Gaza. Help bring him back to his family’s Shabbat table:",
-    title:"Light, Hope & the Shabbat Table: Help Eran This Hanukkah",
-    blurb:"Eran, 35, a father of three, was left paralyzed by an explosive device in Gaza. Your gift will help buy rehab or medical equipment so he can stay with his parents for Shabbat and holidays.",
-    story:["Eran, 35, a reservist and father of three, was left paralyzed by an explosive device in Gaza in August 2024.", "He needs a foot and ankle rehab device, or medical equipment for his parents’ home so he can stay with them for Shabbat and holidays.", "Donate today and help Eran keep rehabbing and get back to the family table."],
-    image:"photos/eran.jpg",
-    url:"https://secure.givelively.org/donate/sephardic-community-alliance/light-hope-the-shabbat-table-help-eran-this-hanukkah",
-    widget:"https://secure.givelively.org/widgets/simple_donation/sephardic-community-alliance/light-hope-the-shabbat-table-help-eran-this-hanukkah.js?show_suggested_amount_buttons=true&show_in_honor_of=true&address_required=false&has_required_custom_question=false&suggested_donation_amounts[]=36&suggested_donation_amounts[]=101&suggested_donation_amounts[]=180&suggested_donation_amounts[]=501" },
-  { night:6, lights:[7,8], date:"2026-12-10", goal:1800,   // Thursday and Friday, closing the guide
-    headline:"Help Golan move forward",
-    ask:"Golan, a father of two daughters, had both legs crushed by an explosive device in Lebanon. Your gift will help pay for an advanced power wheelchair or more physical therapy.",
-    cta:"Help Golan",
-    shareLabel:"Share Golan’s story",
-    shareText:"Golan, a father of two, had both legs crushed in Lebanon. Help him get his independence back:",
-    title:"Light, Hope & Moving Forward: Help Golan This Hanukkah",
-    blurb:"Golan, a father of two daughters, had both legs crushed by an explosive device in Lebanon. Your gift will help pay for an advanced power wheelchair or more physical therapy.",
-    story:["Golan, a reservist in the Yahalom unit and father of two daughters, was severely wounded by an explosive device in Lebanon that crushed both his legs. Now in rehab at Tel HaShomer, he is fighting to get his independence back and be there for his girls.", "He needs an advanced power wheelchair or additional private physical therapy.", "Donate today and help Golan move forward."],
-    image:"photos/golan.jpg",
-    url:"https://secure.givelively.org/donate/sephardic-community-alliance/light-hope-moving-forward-help-golan-this-hanukkah",
-    widget:"https://secure.givelively.org/widgets/simple_donation/sephardic-community-alliance/light-hope-moving-forward-help-golan-this-hanukkah.js?show_suggested_amount_buttons=true&show_in_honor_of=true&address_required=false&has_required_custom_question=false&suggested_donation_amounts[]=36&suggested_donation_amounts[]=101&suggested_donation_amounts[]=180&suggested_donation_amounts[]=501" },
+
+/* The five stories, in the order they appear. Each has its own link, such as hanukkahgiveguide.com/#lior.
+   photo: a file in photos/people/, or "" for none yet. pos: which part of the photo to keep when it is cropped. */
+const PEOPLE = [
+  { id:"netanel", name:"Netanel Felzenstein", tag:"for the father who can’t yet speak",
+    photo:"photos/people/netanel.jpg", pos:"center 20%", need:"An electric rehab device for his feet and ankles",
+    story:"A husband and father of two young girls, Netanel was severely wounded in December 2023 when a drone exploded in Margaliot. Shrapnel to his head left him paralyzed and unable to speak, but fully aware. We’re raising funds for an electric rehab device to move his feet and ankles and keep his body healthy." },
+  { id:"lior", name:"Lior Pavon, 21", tag:"for the young woman longing to get outside",
+    photo:"photos/people/lior.jpg", need:"A reclining power wheelchair",
+    story:"Lior, 21, collapsed during her Intelligence Corps service in the war with Iran. A severe medical condition makes sitting or standing painful, so she lies down all day. A reclining power wheelchair would let her get outside and see her family and friends." },
+  { id:"yochai", name:"Yochai Menachem", tag:"for the volunteer who fought past reserve age",
+    photo:"", need:"His recovery, which isn’t covered",
+    story:"Yochai led Kfar Yuval’s emergency squad and volunteered to fight past reserve age. An anti-tank missile in September 2024 left him critically wounded. Though recognized as a reservist, he isn’t recognized as an injured IDF soldier, so his recovery isn’t covered. Your gift funds it." },
+  { id:"idan", name:"Idan Ofir, 21", tag:"for the fighter finding his way without sight",
+    photo:"photos/people/idan.jpg", need:"An adapted massage chair he can control",
+    story:"Idan, 21, a Maglan fighter, lost his sight in both eyes and hearing in one ear to a severe head injury in Lebanon. He’s relearning daily life in rehab. An adapted massage chair would give him comfort he can control himself." },
+  { id:"eran", name:"Eran Ratzabi, 35", tag:"for the son who misses the Shabbat table",
+    photo:"photos/people/eran.jpg", pos:"center 5%", need:"A foot and ankle rehab device, or equipment for his parents’ home",
+    story:"Eran, 35, a reservist and father of three, was left paralyzed by a blast in Gaza in August 2024. We’re raising funds for a foot and ankle rehab device, or medical equipment for his parents’ home so he can spend Shabbat and holidays with them." },
 ];
-/* The shamash: one gift shared equally across all six causes.
-   It needs its own Give Lively campaign. Put that campaign's page in url and its embed script in widget,
-   and keep the amount buttons in the embed the same as "amounts" below (each divides evenly by the number of causes). */
-const ALL = { night:0,
-  headline:"Give to all 6 causes",
-  ask:"One gift, shared equally. Each cause receives its share, and each light fills on its night.",
-  cta:"Give to all 6 causes",
-  amounts:[108, 216, 312, 606],   // each divides evenly by six; the simple Give Lively form allows four amount buttons
-  image:"share.png",
-  shareLabel:"Share the Give Guide",
-  shareText:"Eight nights, six causes for Israel. Add your light:",
-  url:"https://secure.givelively.org/donate/sephardic-community-alliance/hanukkah-give-guide-all-6-causes",
-  widget:"https://secure.givelively.org/widgets/simple_donation/sephardic-community-alliance/hanukkah-give-guide-all-6-causes.js?show_suggested_amount_buttons=true&show_in_honor_of=false&address_required=false&has_required_custom_question=false&suggested_donation_amounts[]=108&suggested_donation_amounts[]=216&suggested_donation_amounts[]=312&suggested_donation_amounts[]=606" };
 /* ============================================================ */
 
-const SAMPLE = [1.08, .94, .81, .9, .66, .72, .5, .35];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const money = n => "$" + Math.round(n).toLocaleString("en-US");
-// A night opens at OPEN_HOUR on its date unless it has its own "opens" time (Eastern, written with -05:00).
-const opensAt = n => n.opens ? new Date(n.opens) : new Date(`${n.date}T${String(OPEN_HOUR).padStart(2,"0")}:00:00-05:00`);
-const dayName = n => {   // "Thursday, December 3", or "Saturday night, December 5" for an evening opening
-  const d = opensAt(n), f = o => d.toLocaleString("en-US", Object.assign({timeZone:"America/New_York"}, o));
-  const evening = parseInt(f({hour:"numeric", hour12:false}), 10) >= 17;
-  return f({weekday:"long"}) + (evening ? " night" : "") + ", " + f({month:"long", day:"numeric"});
-};
+let raised = 0, updated = null;
 
-let state = { preview: location.hash === "#preview", previewNight:3, raised:{}, updated:null, selected:null, formNight:null, storyOpen:false, picNight:null, fullSeen:null, burst:null };
-
-function currentNight(){
-  if (state.preview) return Math.min(NIGHTS.length, state.previewNight);
-  const now = Date.now();
-  let cur = 0;
-  NIGHTS.forEach(n => { if (opensAt(n).getTime() <= now) cur = n.night; });
-  return cur;
-}
-function finished(){ return state.preview ? state.previewNight === NIGHTS.length + 1 : Date.now() > new Date(CAMPAIGN_END).getTime(); }
-function nightLink(n){ return SITE_URL + (n.night ? "#night-" + n.lights[0] : "#all"); }
-/* "Night 1" or "Nights 2 and 3": the Hanukkah nights a cause holds. */
-function nightsLabel(n){ return n.lights.length > 1 ? "Nights " + n.lights.join(" and ") : "Night " + n.lights[0]; }
-function sel(){ return state.selected === 0 ? ALL : NIGHTS[state.selected-1]; }
-ALL.goal = NIGHTS.reduce((a,n) => a + n.goal, 0);
-/* A cause's total is its own campaign plus an equal share of everything given to "all 6 causes". */
-function raisedFor(n){
-  if (n.night === 0) return NIGHTS.reduce((a,x) => a + raisedFor(x), 0);
-  if (state.preview){
-    const p = state.previewNight, f = SAMPLE[n.night-1];
-    return n.night < p ? n.goal*f : n.night === p ? n.goal*f*.45 : 0;
-  }
-  return Number(state.raised[n.night] || 0) + Number(state.raised.all || 0)/NIGHTS.length;
-}
-
-/* The eight lights as a compact row, with the numbers underneath (night 1 on the right).
-   The raised middle light is the shamash: give to all 6 causes. A two-day cause holds two lights. */
-function drawMenorah(cur){
+/* The hanukkiah: eight lights and the shamash. Each light stands for one eighth of the goal and
+   fills as the total grows; night 1 is on the right. It is a picture, not a control. */
+function drawMenorah(){
+  const total = raised + ADDED, pct = Math.min(1, total / GOAL);
   const S = 58, X0 = 38, W = 540, C = 270, TOP = 62, SH = 44, H = 66, BAR = TOP + H + 6;
-  const slot = night => night <= 4 ? 9 - night : 8 - night;
-  let s = `<svg viewBox="0 2 ${W} 200" role="group">`;
+  const slot = k => k <= 4 ? 9 - k : 8 - k;
+  let s = `<svg viewBox="0 2 ${W} 172" aria-hidden="true">`;
   s += `<rect class="metal-fill" x="${X0-28}" y="${BAR}" width="${W - 2*(X0-28)}" height="8" rx="4"/>`;
   s += `<rect class="metal-fill" x="${C-11}" y="${SH+H}" width="22" height="${BAR - SH - H + 4}" rx="3"/>`;
-  const cup = (cx, top, pct, cls, night, label, cause) => {   // night: the number shown; cause: which cause a tap opens
-    const id = "c" + cx;
-    const tim = `style="animation-duration:${(.8 + (cx % 7)/10).toFixed(1)}s;animation-delay:-${((cx % 5)/5).toFixed(1)}s"`;   // each flame flickers on its own beat
-    let g = `<g class="cup ${cls}" data-night="${cause}" role="button" tabindex="0" aria-label="${label}">`;
+  const cup = (cx, top, fill, lit, num) => {
+    const id = "c" + cx, tim = `style="animation-duration:${(.8 + (cx % 7)/10).toFixed(1)}s;animation-delay:-${((cx % 5)/5).toFixed(1)}s"`;
+    let g = `<g class="cup ${lit ? "lit" : "locked"}">`;
     g += `<clipPath id="${id}"><rect x="${cx-18}" y="${top+4}" width="36" height="${H-8}" rx="5"/></clipPath>`;
     g += `<rect class="glass" x="${cx-22}" y="${top}" width="44" height="${H}" rx="8"/>`;
-    g += `<g clip-path="url(#${id})"><rect class="oil" x="${cx-18}" y="${top+4}" width="36" height="${H-8}" style="transform:scaleY(${pct})"/></g>`;
-    g += `<path class="shine" d="M${cx-14} ${top+11}V${top+28}"/>`;
-    g += `<path class="wick" d="M${cx} ${top+6}V${top-6}"/>`;
+    g += `<g clip-path="url(#${id})"><rect class="oil" x="${cx-18}" y="${top+4}" width="36" height="${H-8}" style="transform:scaleY(${fill})"/></g>`;
+    g += `<path class="shine" d="M${cx-14} ${top+11}V${top+28}"/><path class="wick" d="M${cx} ${top+6}V${top-6}"/>`;
     g += `<path class="flame" ${tim} d="M${cx} ${top-40}C${cx+13} ${top-22} ${cx+10} ${top-6} ${cx} ${top-6}C${cx-10} ${top-6} ${cx-13} ${top-22} ${cx} ${top-40}Z"/>`;
     g += `<path class="flame core" ${tim} d="M${cx} ${top-26}C${cx+6} ${top-17} ${cx+5} ${top-8} ${cx} ${top-8}C${cx-5} ${top-8} ${cx-6} ${top-17} ${cx} ${top-26}Z"/>`;
-    g += `<rect class="ring" x="${cx-27}" y="${top-6}" width="54" height="${H+12}" rx="12"/>`;
-    if (night){
-      g += `<text class="num" x="${cx}" y="${BAR+34}">${night}</text>`;
-      g += `<rect x="${cx-S/2}" y="${top-44}" width="${S}" height="${BAR + 40 - top + 44}" fill="transparent"/>`;
-    } else {
-      g += `<text class="lab" x="${cx}" y="${BAR+58}">Give to all 6 causes</text>`;
-      g += `<rect x="${cx-S/2}" y="${top-42}" width="${S}" height="${BAR - top + 42}" fill="transparent"/><rect x="${cx-110}" y="${BAR+40}" width="220" height="26" fill="transparent"/>`;
-    }
+    if (num) g += `<text class="num" x="${cx}" y="${BAR+32}">${num}</text>`;
     return g + `</g>`;
   };
-  NIGHTS.forEach(n => n.lights.forEach(L => {
-    const pct = Math.min(1, raisedFor(n)/n.goal), open = n.night <= cur;
-    const cls = [open ? "lit" : "locked", pct >= 1 ? "full" : "", state.selected === n.night ? "sel" : "", state.burst === n.night ? "burst" : ""].join(" ");
-    const label = `Night ${L}, ${n.headline || n.title}, ${open ? Math.round(raisedFor(n)/n.goal*100) + " percent full" : "opens " + dayName(n)}`;
-    s += cup(X0 + slot(L)*S, TOP, open ? pct : 0, cls, L, esc(label), n.night);
-  }));
-  s += cup(C, SH, 1, "lit" + (state.selected === 0 ? " sel" : ""), 0, "Give to all 6 causes", 0);
+  for (let k = 1; k <= 8; k++){
+    const fill = Math.max(0, Math.min(1, pct*8 - (k-1)));
+    s += cup(X0 + slot(k)*S, TOP, fill, fill > 0, k);
+  }
+  s += cup(C, SH, 1, true, 0);
   $("menorah").innerHTML = s + `</svg>`;
-  $("menorah").querySelectorAll("[data-night]").forEach(g => {
-    const pick = () => { select(+g.dataset.night); if (+g.dataset.night === 0) $("feature").scrollIntoView({behavior:"smooth", block:"start"}); };
-    g.addEventListener("click", pick);
-    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); pick(); } });
-  });
-}
-
-/* Pictures: if one cannot load, the preview shows a labelled box and the live site simply leaves it out. */
-function picFail(img){
-  const box = img.parentElement;
-  if (box.classList.contains("th")) { box.style.visibility = "hidden"; return; }
-  if (!state.preview){ box.style.display = "none"; return; }   // live site: leave a missing photo out
-  img.outerHTML = `<div class="ph">The campaign photo shows here on the live site.</div>`;
-}
-
-function drawFeature(cur){
-  const n = sel(), all = n.night === 0, r = raisedFor(n), pct = r/n.goal, open = n.night <= cur;
-  const tonight = !all && n.night === cur && !finished();
-  if (state.picNight !== n.night){
-    state.picNight = n.night;
-    $("fp").classList.toggle("wide", all);   // the all-8 picture is a wide card: show it whole
-    $("fp").innerHTML = (n.image ? `<img src="${esc(n.image)}" alt="" onerror="picFail(this)">` : `<div class="ph">Coming soon</div>`)
-      + (all ? "" : `<span class="badge">${n.lights.join(" &amp; ")}</span>`);
-  }
-  const head = n.headline || n.title, ask = n.ask || n.blurb;
-  let h = `<div class="g-head"><p class="when">${esc(ORG)} &middot; Hanukkah Give Guide &middot; ${all ? "All 6 causes" : nightsLabel(n) + " of 8"}${tonight ? " &middot; Open now" : ""}</p>`;
-  h += `<h2>${esc(head)}</h2><p class="blurb">${esc(ask)}</p>`;
-  h += `</div>`;
-  const hHead = h;
-  h = `<div class="g-give">`;
-  if (open){
-    h += `<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,Math.round(pct*100))}"><i style="width:${Math.min(100,pct*100)}%"></i></div>`;
-    h += `<div class="nums"><b>${money(r)} raised</b><span>${Math.round(pct*100)}% of ${money(n.goal)}</span></div>`;
-    if (pct >= 1 && !all) h += `<p class="fullline">${nightsLabel(n)} ${n.lights.length > 1 ? "are" : "is"} full. Gifts still count.</p>`;
-  }
-  // main button, with the other choice directly beneath it
-  const label = esc(n.cta || "Give to this cause");
-  h += `<div class="actions" id="giveSpot">`;
-  if (!open) h += `<span class="ggbtn" aria-disabled="true">Opens ${dayName(n)}</span>`;
-  else if (n.widget) h += `<button class="ggbtn" id="giveBtn" type="button">${label}</button>`;
-  else if (n.url) h += `<a class="ggbtn" href="${esc(n.url)}" target="_blank" rel="noopener">${label}</a>`;
-  else h += `<span class="ggbtn" aria-disabled="true">Coming soon</span>`;
-  h += all ? `<button class="linkbtn" id="otherBtn" type="button">or give to one night\u2019s cause</button>`
-           : `<button class="linkbtn" id="otherBtn" type="button">or give to all 6 causes</button>`;
-  h += `</div>`;
-  if (all){
-    // plain text, right above the form's amount buttons, so it reads as an explanation and not as more buttons
-    h += `<p class="splitnote"><b>How your gift is shared:</b> ` + n.amounts.map((a,i) => `${money(a)} gives ${money(a/NIGHTS.length)}${i ? "" : " to each cause"}`).join(" &middot; ") + `</p>`;
-  }
-  h += `</div>`;
-  const hGive = h;
-  h = `<div class="g-more">`;
-  if (n.story && n.story.length){
-    h += `<details class="story" id="story" ${state.storyOpen ? "open" : ""}><summary>Read the full story</summary><div class="txt">${n.story.map(p => `<p>${esc(p)}</p>`).join("")}</div></details>`;
-  }
-  if (open){
-    // sharing is personal to the night: a short message and a link straight to this cause
-    const msg = (n.shareText || `${head}. ${all ? "The" : nightsLabel(n) + " of the"} Hanukkah Give Guide:`) + " " + nightLink(n);
-    h += `<div class="share"><span>${esc(n.shareLabel || "Share this cause")}:</span>`
-      + `<a class="chip" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a>`
-      + `<a class="chip" href="sms:?&body=${encodeURIComponent(msg)}">Text</a></div>`;
-  }
-  // On a computer the cause sits under the photo on the left and giving is on the right.
-  // On a phone the same pieces stack: photo, need, progress and button, story, share, form.
-  $("fbL").innerHTML = hHead + h + `</div>`;
-  $("fb").innerHTML = hGive;
-  const gb = $("giveBtn"), ob = $("otherBtn"), st = $("story");
-  if (gb) gb.addEventListener("click", () => $("giveBox").scrollIntoView({behavior:"smooth", block:"start"}));
-  if (ob) ob.addEventListener("click", () => { select(all ? Math.max(1, cur) : 0); $("feature").scrollIntoView({behavior:"smooth", block:"start"}); });
-  if (st) st.addEventListener("toggle", () => { state.storyOpen = st.open; });
-}
-
-function drawList(cur){
-  $("list").innerHTML = NIGHTS.map(n => {
-    const r = raisedFor(n), pct = r/n.goal, open = n.night <= cur;
-    const pill = !open ? "" : pct >= 1 ? `<span class="pill full">Full</span>` : n.night === cur && !finished() ? `<span class="pill">Open now</span>` : "";
-    const right = open
-      ? `<div class="meter"><i style="width:${Math.min(100,pct*100)}%"></i></div>${money(r)} of ${money(n.goal)}`
-      : `Opens ${dayName(n)}`;
-    return `<li><button class="ggrow ${open ? "" : "locked"}" data-night="${n.night}" aria-current="${state.selected === n.night}">
-      <span class="rn">${n.lights.join("\u2013")}</span>
-      <span class="th" ${n.image ? "" : 'style="visibility:hidden"'}>${n.image ? `<img src="${esc(n.image)}" alt="" loading="lazy" onerror="picFail(this)">` : ""}</span>
-      <span class="rt">${esc(n.headline || n.title)}${pill}</span>
-      <span class="rm">${right}</span></button></li>`;
-  }).join("");
-  $("list").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-    select(+b.dataset.night);
-    $("feature").scrollIntoView({behavior:"smooth", block:"start"});
-  }));
-}
-
-function render(){
-  const cur = currentNight();
-  if (state.selected == null) state.selected = Math.max(1, cur);
-  // celebrate when a night crosses its goal while someone is watching
-  const fullNow = {};
-  NIGHTS.forEach(n => { fullNow[n.night] = n.night <= cur && raisedFor(n) >= n.goal; });
-  if (state.fullSeen){
-    const hit = NIGHTS.find(n => fullNow[n.night] && !state.fullSeen[n.night]);
-    if (hit) celebrate(hit);
-  }
-  state.fullSeen = fullNow;
-  drawMenorah(cur); drawFeature(cur); drawList(cur); ensureForm(cur); drawSticky(cur);
-  const total = NIGHTS.reduce((a,n) => a + raisedFor(n), 0), goal = NIGHTS.reduce((a,n) => a + n.goal, 0);
+  const lit = Math.min(8, Math.floor(pct*8));
   $("total").textContent = money(total);
-  $("totalOf").textContent = `raised of ${money(goal)}`;
-  $("stamp").textContent = state.preview ? "Sample numbers"
-    : state.updated ? "Updated " + new Date(state.updated).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}) : "";
-  $("org").textContent = ORG;
-  $("preview").classList.toggle("on", state.preview);
-  $("thanks").classList.toggle("on", finished());
-  $("thanks").innerHTML = finished() ? `<h2>Thank you &middot; <span lang="he" dir="rtl">תודה רבה</span></h2><p>Together we raised ${money(total)} for Israel over eight nights. Every light is still open if you want to add more.</p>` : "";
-  $("steps").innerHTML = NIGHTS.map(n => `<button aria-pressed="${n.night === state.previewNight}" aria-label="Preview cause ${n.night}">${n.night}</button>`).join("")
-    + `<button aria-pressed="${state.previewNight === NIGHTS.length + 1}" aria-label="Preview the page after Hanukkah ends">After</button>`;
-  $("steps").querySelectorAll("button").forEach((b,i) => b.addEventListener("click", () => {
-    state.previewNight = i+1;
-    if (i < NIGHTS.length) select(i+1); else render();
-  }));
-}
-function select(night){
-  if (night !== state.formNight) closeForm();
-  if (night !== state.selected) state.storyOpen = false;
-  state.selected = night;
-  const hash = night ? "night-" + NIGHTS[night-1].lights[0] : "all";
-  try { history.replaceState(null, "", "#" + hash); } catch(e){ try { location.hash = hash; } catch(e2){} }
-  render();
+  $("totalOf").textContent = `raised of ${money(GOAL)}`;
+  $("bar").style.width = (pct*100).toFixed(1) + "%";
+  $("lightNote").textContent = pct >= 1
+    ? "Every light is lit. Thank you. Gifts still help all five."
+    : `Every ${money(GOAL/8)} lights another candle. ${lit === 0 ? "Help light the first." : lit + " of 8 lit."}`;
 }
 
-/* Each night has its own link, such as hanukkahgiveguide.com/#night-3, for that day's post.
-   A link to either night of a two-day cause opens that cause. hanukkahgiveguide.com/#all opens "give to all 6 causes". */
-function nightFromHash(){
-  if (location.hash === "#all") return 0;
-  const m = location.hash.match(/^#night-([1-8])$/); if (!m) return null;
-  const c = NIGHTS.find(n => n.lights.includes(+m[1])); return c ? c.night : null;
+function drawCards(){
+  const star = `<svg viewBox="0 0 44 50" aria-hidden="true"><polygon points="22,3 40,35 4,35"/><polygon points="22,47 40,15 4,15"/></svg>`;
+  $("cards").innerHTML = PEOPLE.map(p => `<article class="card" id="${p.id}">
+    <div class="pic${p.photo ? "" : " none"}">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ""}>` : star}</div>
+    <div class="body">
+      <p class="tag">${esc(p.tag)}</p>
+      <h3>${esc(p.name)}</h3>
+      <p class="story">${esc(p.story)}</p>
+      <p class="need"><span>Needs</span>${esc(p.need)}</p>
+    </div></article>`).join("");
 }
 
-let toastTimer = null, burstTimer = null;
-function celebrate(n){
-  state.burst = n.night;
-  $("toast").textContent = `${nightsLabel(n)} ${n.lights.length > 1 ? "are" : "is"} full!`;
-  $("toast").classList.add("on");
-  clearTimeout(toastTimer); clearTimeout(burstTimer);
-  toastTimer = setTimeout(() => $("toast").classList.remove("on"), 6000);
-  burstTimer = setTimeout(() => { state.burst = null; render(); }, 4300);
-}
-
-/* The donation form loads by itself for whichever night is showing, with no button to press.
-   It lives outside the part of the panel that refreshes, so a totals update never wipes a form
-   someone is filling in. Only one Give Lively form can be on the page at a time. */
-function closeForm(){
-  state.formNight = null;
-  $("giveBox").innerHTML = "";
-  const old = document.getElementById("glScript");
-  if (old) old.remove();
-}
-function openForm(n){
-  closeForm();
-  state.formNight = n.night;
-  // Give Lively has two kinds of embed. The "branded" kind (its script address contains branded_donation)
-  // also needs the campaign page address on the box it fills.
-  const branded = /\/branded_donation\//.test(n.widget);
+function loadForm(){
   $("giveBox").innerHTML = `<p class="note" id="giveLoading">Loading the donation form&hellip;</p>
-    <div id="give-lively-widget" class="${branded ? "gl-branded-donation-widget" : "gl-simple-donation-widget"}"${branded ? ` data-widget-src="${esc(n.url)}?ref=sd_widget"` : ""}></div>
-    <p class="note" id="giveFallback" hidden>The donation form appears here on the live site. If it does not load, <a href="${esc(n.url)}" target="_blank" rel="noopener">give on the campaign page</a>.</p>`;
-  const w = document.getElementById("give-lively-widget");
-  const done = () => { const l = $("giveLoading"); if (l) l.remove(); };
-  new MutationObserver((m, obs) => { if (w.children.length){ done(); obs.disconnect(); } }).observe(w, {childList:true});
-  const fail = () => { if (state.formNight !== n.night) return; const f = $("giveFallback"); if (f && !w.children.length){ done(); f.hidden = false; } };
-  const s = document.createElement("script");
-  s.id = "glScript"; s.src = n.widget; s.onerror = fail;
-  document.head.appendChild(s);
-  setTimeout(fail, 6000);
-}
-function ensureForm(cur){
-  const n = sel(), want = n.night <= cur && n.widget;
-  if (want && state.formNight !== n.night) openForm(n);
-  if (!want && state.formNight != null) closeForm();
+    <div id="give-lively-widget" class="gl-simple-donation-widget"></div>
+    <p class="note" id="giveFallback" hidden>If the form doesn’t load, <a href="${esc(CAMPAIGN_URL)}" target="_blank" rel="noopener">give on the campaign page</a>.</p>`;
+  const w = $("give-lively-widget"), done = () => { const l = $("giveLoading"); if (l) l.remove(); };
+  new MutationObserver((m, o) => { if (w.children.length){ done(); o.disconnect(); } }).observe(w, {childList:true});
+  const fail = () => { if (!w.children.length){ done(); $("giveFallback").hidden = false; } };
+  const s = document.createElement("script"); s.src = WIDGET; s.onerror = fail; document.head.appendChild(s);
+  setTimeout(fail, 7000);
 }
 
-/* Phone give bar: shows while the form (or give button) is off screen, and jumps to it.
-   The smaller line under it switches to "give to all 6 causes". */
-let stickyWatch = null;
-function drawSticky(cur){
-  const n = sel(), open = n.night <= cur;
-  const target = state.formNight != null ? $("giveBox") : $("giveSpot");
-  $("stickyBtn").textContent = n.cta || "Give to this cause";
-  $("stickyBtn").onclick = () => { if (target) target.scrollIntoView({behavior:"smooth", block:"start"}); };
-  $("stickyAll").hidden = n.night === 0;
-  $("stickyAll").onclick = () => { select(0); $("feature").scrollIntoView({behavior:"smooth", block:"start"}); };
-  if (stickyWatch) stickyWatch.disconnect();
-  // The bar hides whenever the panel's own give button or the form is on screen, so the same button never shows twice.
-  const seen = new Set();
-  const show = () => $("sticky").classList.toggle("on", open && !!target && seen.size === 0);
-  if ("IntersectionObserver" in window){
-    stickyWatch = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); show(); });
-    [$("giveSpot"), $("giveBox")].forEach(el => { if (el) stickyWatch.observe(el); });
+function setupShare(){
+  const msg = "The Hanukkah Give Guide: skip the stuff and give to five wounded soldiers in Israel. " + SITE_URL;
+  $("shareWa").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+  $("shareSms").href = "sms:?&body=" + encodeURIComponent(msg);
+  if (Date.now() > new Date(CAMPAIGN_END).getTime()){
+    $("thanks").classList.add("on");
+    $("thanks").innerHTML = `<b>Thank you &middot; <span lang="he" dir="rtl">תודה רבה</span></b>Hanukkah is over, and every gift is still welcome.`;
   }
-  show();
 }
 
-/* Live totals. The page re-reads them every five minutes.
-   From the Google Sheet when TOTALS_SHEET is set, otherwise from a totals.json file beside this page:
-   { "updated": "2026-12-04T15:00:00Z", "raised": { "1": 420, "2": 0, "all": 1440 } }
-   "all" is the total given to the shared campaign; the page credits an equal share of it to each cause.
-   The numbers 1 to 6 are the causes in order (1 Netanel, 2 Lior, 3 Menachem, 4 Idan, 5 Eran, 6 Golan).
-   In the Google Sheet, that is a row whose first column says all.
-   If neither can be read, the totals show as $0. Sample numbers only ever appear at #preview, for testing. */
-function parseSheet(csv){
-  const raised = {};
-  csv.split(/\r?\n/).forEach(line => {
-    const m = line.match(/^\s*"?([1-8]|all)"?\s*,\s*"?\$?([\d,]*\.?\d*)"?/i);
-    if (m && m[2] !== "") raised[m[1].toLowerCase()] = parseFloat(m[2].replace(/,/g, "")) || 0;
-  });
-  return raised;
+/* Phone bar: shows until the form or the bottom button is on screen */
+function setupSticky(){
+  if (!("IntersectionObserver" in window)) return;
+  const seen = new Set();
+  const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); $("sticky").classList.toggle("on", seen.size === 0); });
+  [$("give"), $("ctaBtn")].forEach(el => io.observe(el));
 }
+
+/* The total: from the Google Sheet when TOTALS_SHEET is set, otherwise totals.json beside this page:
+   { "updated": "2026-12-03T15:00:00Z", "raised": 1234 } */
 async function loadTotals(){
   try{
     if (TOTALS_SHEET){
-      const res = await fetch(TOTALS_SHEET + (TOTALS_SHEET.includes("?") ? "&" : "?") + "t=" + Date.now(), {cache:"no-store"});
-      if (!res.ok) throw new Error("no sheet");
-      const raised = parseSheet(await res.text());
-      if (!Object.keys(raised).length) throw new Error("empty sheet");
-      state.raised = raised; state.updated = new Date().toISOString();
+      const t = await fetch(TOTALS_SHEET + (TOTALS_SHEET.includes("?") ? "&" : "?") + "t=" + Date.now(), {cache:"no-store"}).then(r => r.text());
+      const m = t.match(/\$?([\d,]+\.?\d*)/); if (!m) throw 0;
+      raised = parseFloat(m[1].replace(/,/g, "")) || 0;
     } else {
-      const res = await fetch("totals.json?t=" + Date.now(), {cache:"no-store"});
-      if (!res.ok) throw new Error("no totals");
-      const data = await res.json();
-      if (!data || typeof data.raised !== "object") throw new Error("bad totals");
-      state.raised = data.raised; state.updated = data.updated || null;
+      const d = await fetch("totals.json?t=" + Date.now(), {cache:"no-store"}).then(r => r.json());
+      raised = Number(typeof d.raised === "object" ? (d.raised.all || 0) : d.raised) || 0;
+      updated = d.updated || null;
     }
-    if (!state.preview) render();
   }catch(e){ /* keep what is showing */ }
+  drawMenorah();
 }
-const startNight = nightFromHash();
-if (startNight != null){ state.selected = startNight; if (state.previewNight < startNight) state.previewNight = startNight; }
-render();
-window.addEventListener("hashchange", () => {
-  const h = nightFromHash();
-  if (h != null && h !== state.selected){ select(h); $("feature").scrollIntoView({behavior:"smooth", block:"start"}); }
-});
-loadTotals();
-setInterval(loadTotals, 5*60*1000);
+
+drawCards(); drawMenorah(); loadForm(); setupShare(); setupSticky();
+loadTotals(); setInterval(loadTotals, 5*60*1000);
 </script>
 </body>
 </html>
