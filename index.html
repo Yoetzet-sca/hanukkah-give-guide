@@ -76,7 +76,13 @@ h1 em{font-style:normal;color:var(--flag)}
 .tally{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:10px 0 0}
 .tally .big{font-family:var(--display);font-weight:800;font-size:clamp(34px,5vw,50px);line-height:1;font-variant-numeric:lining-nums tabular-nums;color:var(--navy)}
 .tally .of{color:var(--muted)}
-.meter{height:14px;border-radius:99px;background:rgba(27,74,122,.12);overflow:hidden;margin:12px 0 6px}
+.meterrow{display:flex;align-items:center;gap:12px;margin:12px 0 8px}
+.meter{flex:1;height:14px;border-radius:99px;background:rgba(27,74,122,.12);overflow:hidden}
+.meter i{min-width:14px}
+.pct{flex:none;font-family:var(--display);font-weight:800;font-size:20px;line-height:1;color:#fff;background:var(--flag);border-radius:99px;padding:6px 12px;font-variant-numeric:tabular-nums}
+.push{margin:0;font-size:16px;line-height:1.4;color:var(--navy)}
+.push b{color:var(--flag)}
+.push .when{display:block;font-size:14px;color:var(--muted);margin-top:2px}
 .meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--oil-deep),var(--oil));transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
 .note{font-size:14px;color:var(--muted);margin:0}
 .intro{margin:16px 0 0;font-size:17px;max-width:34em}
@@ -167,8 +173,8 @@ footer span{white-space:nowrap}
     <div>
       <div class="menorah" id="menorah" role="img" aria-label="Hanukkiah whose lights fill as the total grows"></div>
       <div class="tally"><span class="big" id="total">$0</span><span class="of" id="totalOf"></span></div>
-      <div class="meter"><i id="bar" style="width:0%"></i></div>
-      <p class="note" id="lightNote"></p>
+      <div class="meterrow"><div class="meter"><i id="bar" style="width:0%"></i></div><b class="pct" id="pct">0%</b></div>
+      <p class="push" id="lightNote"></p>
       <p class="intro">Skip the stuff this year. Every gift goes into one fund for five wounded soldiers and reservists in Israel, and each gets the equipment or care described below.</p>
     </div>
 
@@ -277,9 +283,28 @@ function drawMenorah(){
   $("total").textContent = money(total);
   $("totalOf").textContent = `raised of ${money(GOAL)}` + (donors ? ` by ${donors.toLocaleString("en-US")} ${donors === 1 ? "donor" : "donors"}` : "");
   $("bar").style.width = (pct*100).toFixed(1) + "%";
-  $("lightNote").textContent = pct >= 1
-    ? "Every light is lit. Thank you. Gifts still help all five."
-    : `Every ${money(GOAL/8)} lights another candle. ${lit === 0 ? "Help light the first." : lit + " of 8 lit."}`;
+  const p100 = total / GOAL * 100;
+  $("pct").textContent = (p100 > 0 && p100 < 1 ? "<1" : p100 < 10 ? (Math.floor(p100*10)/10).toString() : Math.floor(p100).toString()) + "%";
+  const ORD = ["first","second","third","fourth","fifth","sixth","seventh","eighth"];
+  const toNext = (lit + 1) * GOAL / 8 - total;
+  $("lightNote").innerHTML = pct >= 1
+    ? `<b>Every light is lit. Thank you.</b> Gifts still help all five.`
+    : `<b>${money(Math.ceil(toNext))} more</b> lights the ${ORD[lit]} candle. Every ${money(GOAL/8)} lights another.`
+      + `<span class="when">${esc(hanukkahWhen())}</span>`;
+}
+
+/* Hanukkah 2026: first candle the evening of Fri Dec 4, eighth the evening of Fri Dec 11 (New York time). */
+const NIGHT1 = new Date("2026-12-04T16:00:00-05:00").getTime(), DAY = 864e5;
+function hanukkahWhen(){
+  const now = Date.now();
+  if (now < NIGHT1){
+    const etDay = t => Math.floor((t - 5*36e5) / DAY);          // calendar day in New York (EST)
+    const d = etDay(NIGHT1) - etDay(now);
+    return d <= 0 ? "Hanukkah starts tonight." : d === 1 ? "Hanukkah starts tomorrow night." : `Hanukkah starts in ${d} days.`;
+  }
+  const n = Math.floor((now - NIGHT1) / DAY) + 1;
+  if (n > 8) return "Hanukkah is over. Thank you for lighting it up.";
+  return n === 8 ? "Tonight is the last night of Hanukkah." : `Tonight is night ${n} of 8. ${8 - n} ${8 - n === 1 ? "night" : "nights"} left.`;
 }
 
 const GIFT_ICON = `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="18" width="36" height="24" rx="3" fill="none" stroke="#b47514" stroke-width="3"/><rect x="3" y="12" width="42" height="8" rx="2" fill="none" stroke="#b47514" stroke-width="3"/><path d="M24 12V42" stroke="#b47514" stroke-width="3"/><path d="M24 12C20 4 11 5 13 10C14 13 20 12 24 12C28 12 34 13 35 10C37 5 28 4 24 12Z" fill="none" stroke="#b47514" stroke-width="3" stroke-linejoin="round"/></svg>`;
