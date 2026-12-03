@@ -326,6 +326,18 @@ function loadForm(){
     <p class="note" id="giveFallback" hidden>If the form doesn’t load, <a href="${esc(CAMPAIGN_URL)}" target="_blank" rel="noopener">give on the campaign page</a>.</p>`;
   const w = $("give-lively-widget"), done = () => { const l = $("giveLoading"); if (l) l.remove(); };
   new MutationObserver((m, o) => { if (w.children.length){ done(); o.disconnect(); } }).observe(w, {childList:true});
+  /* One-time gifts only: the campaign has monthly giving off, but GiveLively's embedded form still
+     shows a One-Time / Monthly switch. Hide that row inside the form (One-Time is its default). */
+  /* (an inline style is needed: the form's own layered !important rules beat a stylesheet) */
+  const hideMonthly = () => {
+    const row = w.querySelector("gl-donation-widget-container")?.shadowRoot?.querySelector(".gl-widget__frequency-selection-container");
+    if (!row) return false;
+    if (row.style.display !== "none") row.style.setProperty("display", "none", "important");
+    return true;
+  };
+  const tick = setInterval(() => { if (hideMonthly()) clearInterval(tick); }, 150);
+  setTimeout(() => clearInterval(tick), 15000);
+  setInterval(hideMonthly, 2000);   // put it back if the form ever redraws itself
   const fail = () => { if (!w.children.length){ done(); $("giveFallback").hidden = false; } };
   const s = document.createElement("script"); s.src = WIDGET; s.onerror = fail; document.head.appendChild(s);
   setTimeout(fail, 7000);
