@@ -10,7 +10,9 @@ def read_page():
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 hanukkahgiveguide-totals")
-        pg.goto(URL, wait_until="networkidle", timeout=60000)
+        resp = pg.goto(URL, wait_until="networkidle", timeout=60000)
+        html = pg.content()
+        print(f"HTTP {resp.status if resp else '?'}, title: {pg.title()!r}, bot check: {'captcha-delivery' in html}, html length: {len(html)}")
         last, stable = None, 0
         for _ in range(30):                      # the number counts up on load: wait until it stops changing
             pg.wait_for_timeout(1000)
