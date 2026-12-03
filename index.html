@@ -79,7 +79,8 @@ h1 em{font-style:normal;color:var(--flag)}
 .meterrow{display:flex;align-items:center;gap:12px;margin:12px 0 8px}
 .meter{flex:1;height:14px;border-radius:99px;background:rgba(27,74,122,.12);overflow:hidden}
 .meter i{min-width:14px}
-.pct{flex:none;font-family:var(--display);font-weight:800;font-size:20px;line-height:1;color:#fff;background:var(--flag);border-radius:99px;padding:6px 12px;font-variant-numeric:tabular-nums}
+.pct{flex:none;font-family:var(--display);font-weight:700;font-size:16px;line-height:1;color:#fff;background:var(--flag);border-radius:99px;padding:7px 12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pct span{font-weight:800;font-size:20px;margin-left:4px}
 .push{margin:0;font-size:16px;line-height:1.4;color:var(--navy)}
 .push b{color:var(--flag)}
 .push .when{display:block;font-size:14px;color:var(--muted);margin-top:2px}
@@ -282,9 +283,10 @@ function drawMenorah(){
   const lit = Math.min(8, Math.floor(pct*8));
   $("total").textContent = money(total);
   $("totalOf").textContent = `raised of ${money(GOAL)}` + (donors ? ` by ${donors.toLocaleString("en-US")} ${donors === 1 ? "donor" : "donors"}` : "");
-  $("bar").style.width = (pct*100).toFixed(1) + "%";
-  const p100 = total / GOAL * 100;
-  $("pct").textContent = (p100 > 0 && p100 < 1 ? "<1" : p100 < 10 ? (Math.floor(p100*10)/10).toString() : Math.floor(p100).toString()) + "%";
+  /* The bar and badge track tonight's candle, not the whole goal: each candle is GOAL/8. */
+  const STEP = GOAL / 8, cur = Math.min(8, lit + 1), inCandle = pct >= 1 ? 1 : (total - lit*STEP) / STEP;
+  $("bar").style.width = (inCandle*100).toFixed(1) + "%";
+  $("pct").innerHTML = pct >= 1 ? "All 8 lit" : `Candle ${cur} <span>${Math.floor(inCandle*100)}%</span>`;
   const ORD = ["first","second","third","fourth","fifth","sixth","seventh","eighth"];
   const toNext = (lit + 1) * GOAL / 8 - total;
   $("lightNote").innerHTML = pct >= 1
