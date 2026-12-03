@@ -307,12 +307,19 @@ function setupShare(){
   }
 }
 
-/* Phone bar: shows until the form or the bottom button is on screen */
+/* Phone bar: shows until the donation form itself is mostly on screen (or the bottom button is),
+   so from the top of the page one tap takes people straight to the form. */
 function setupSticky(){
   if (!("IntersectionObserver" in window)) return;
   const seen = new Set();
-  const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); $("sticky").classList.toggle("on", seen.size === 0); });
-  [$("give"), $("ctaBtn")].forEach(el => io.observe(el));
+  const update = () => $("sticky").classList.toggle("on", seen.size === 0);
+  const formIO = new IntersectionObserver(es => es.forEach(e => {
+    const enough = e.intersectionRatio >= 0.5 || e.intersectionRect.height >= window.innerHeight * 0.45;
+    enough ? seen.add(e.target) : seen.delete(e.target); update();
+  }), {threshold: [0, 0.25, 0.5, 0.75, 1]});
+  formIO.observe($("giveBox"));
+  const ctaIO = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); update(); }));
+  ctaIO.observe($("ctaBtn"));
 }
 
 /* The total: from the Google Sheet when TOTALS_SHEET is set, otherwise totals.json beside this page:
