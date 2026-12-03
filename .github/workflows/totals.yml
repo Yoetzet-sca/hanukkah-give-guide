@@ -1,0 +1,42 @@
+name: Update total from Give Lively
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/totals.yml"
+      - "scripts/update_totals.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: totals
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install headless browser
+        run: |
+          pip install playwright==1.48.0
+          python -m playwright install --with-deps chromium
+      - name: Read the total
+        run: python scripts/update_totals.py
+      - name: Save it if it changed
+        run: |
+          if git diff --quiet -- totals.json; then echo "Nothing to save"; exit 0; fi
+          git config user.name "Give Guide totals bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add totals.json
+          git commit -m "Update total from Give Lively"
+          git pull --rebase origin main
+          git push
