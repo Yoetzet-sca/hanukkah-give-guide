@@ -218,7 +218,7 @@ const WIDGET = "https://secure.givelively.org/widgets/simple_donation/sephardic-
 
 /* TOTALS_SHEET: the "Publish to web" CSV link of the Google Sheet's Total tab: A1 = amount raised, B1 = number of donors.
    Leave empty to use totals.json. */
-const TOTALS_SHEET = "";
+const TOTALS_SHEET = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQcrlkrh-w6WeXFNggxqDkQDTyYMmzy_5-1bWFjp97E1O7tV3dmwVNYFAgh--rrSje_ugAlYhU7pVwK/pub?gid=514290586&single=true&output=csv";
 
 /* The five stories, in the order they appear. Each has its own link, such as hanukkahgiveguide.com/#lior.
    photo: a file in photos/people/, or "" for none yet. pos: which part of the photo to keep when it is cropped. */
@@ -334,18 +334,23 @@ function setupSticky(){
 /* The total: from the Google Sheet when TOTALS_SHEET is set, otherwise totals.json beside this page:
    { "updated": "2026-12-03T15:00:00Z", "raised": 1234 } */
 async function loadTotals(){
-  try{
-    if (TOTALS_SHEET){
-      const t = await fetch(TOTALS_SHEET + (TOTALS_SHEET.includes("?") ? "&" : "?") + "t=" + Date.now(), {cache:"no-store"}).then(r => r.text());
-      const cells = (t.split(/\r?\n/)[0] || "").split(",").map(c => parseFloat(c.replace(/["$,\s]/g, "")));
-      if (!(cells[0] >= 0)) throw 0;
-      raised = cells[0]; donors = cells[1] >= 0 ? cells[1] : donors;
-    } else {
+  let ok = false;
+  if (TOTALS_SHEET){
+    try{
+      const t = await fetch(TOTALS_SHEET + "&t=" + Date.now(), {cache:"no-store"}).then(r => { if (!r.ok) throw 0; return r.text(); });
+      /* first row of the CSV; cells may be quoted, e.g. "$1,234",4 */
+      const row = (t.split(/\r?\n/)[0] || "").match(/"[^"]*"|[^,]+|(?<=,)(?=,|$)/g) || [];
+      const cells = row.map(c => parseFloat(c.replace(/["$,\s]/g, "")));
+      if (cells[0] >= 0){ raised = cells[0]; if (cells[1] >= 0) donors = cells[1]; ok = true; }
+    }catch(e){}
+  }
+  if (!ok){
+    try{
       const d = await fetch("totals.json?t=" + Date.now(), {cache:"no-store"}).then(r => r.json());
       raised = Number(typeof d.raised === "object" ? (d.raised.all || 0) : d.raised) || 0;
       updated = d.updated || null; donors = Number(d.donors) || 0;
-    }
-  }catch(e){ /* keep what is showing */ }
+    }catch(e){ /* keep what is showing */ }
+  }
   drawMenorah();
 }
 
