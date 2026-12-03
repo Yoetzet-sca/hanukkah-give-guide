@@ -216,7 +216,8 @@ const CAMPAIGN_END = "2026-12-13T00:00:00-05:00";   // after this the page thank
 const CAMPAIGN_URL = "https://secure.givelively.org/donate/sephardic-community-alliance/the-hanukkah-give-guide";
 const WIDGET = "https://secure.givelively.org/widgets/simple_donation/sephardic-community-alliance/the-hanukkah-give-guide.js?show_suggested_amount_buttons=true&show_in_honor_of=true&address_required=false&has_required_custom_question=false&suggested_donation_amounts[]=36&suggested_donation_amounts[]=101&suggested_donation_amounts[]=180&suggested_donation_amounts[]=360";
 
-/* TOTALS_SHEET: the "Publish to web" CSV link of a Google Sheet cell holding the campaign total. Leave empty to use totals.json. */
+/* TOTALS_SHEET: the "Publish to web" CSV link of the Google Sheet's Total tab: A1 = amount raised, B1 = number of donors.
+   Leave empty to use totals.json. */
 const TOTALS_SHEET = "";
 
 /* The five stories, in the order they appear. Each has its own link, such as hanukkahgiveguide.com/#lior.
@@ -336,8 +337,9 @@ async function loadTotals(){
   try{
     if (TOTALS_SHEET){
       const t = await fetch(TOTALS_SHEET + (TOTALS_SHEET.includes("?") ? "&" : "?") + "t=" + Date.now(), {cache:"no-store"}).then(r => r.text());
-      const m = t.match(/\$?([\d,]+\.?\d*)/); if (!m) throw 0;
-      raised = parseFloat(m[1].replace(/,/g, "")) || 0;
+      const cells = (t.split(/\r?\n/)[0] || "").split(",").map(c => parseFloat(c.replace(/["$,\s]/g, "")));
+      if (!(cells[0] >= 0)) throw 0;
+      raised = cells[0]; donors = cells[1] >= 0 ? cells[1] : donors;
     } else {
       const d = await fetch("totals.json?t=" + Date.now(), {cache:"no-store"}).then(r => r.json());
       raised = Number(typeof d.raised === "object" ? (d.raised.all || 0) : d.raised) || 0;
