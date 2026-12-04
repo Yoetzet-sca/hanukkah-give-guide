@@ -216,7 +216,9 @@ footer span{white-space:nowrap}
    ============================================================ */
 const SITE_URL = "https://hanukkahgiveguide.com/";
 const GOAL = 40000;                 // the one shared goal, in dollars
-const ADDED = 0;                    // money raised elsewhere to add to the total (Netanel's earlier $5k goes here when you want it shown)
+const ADDED = 3000;                 // money raised elsewhere to add to the total (Netanel's earlier $5k goes here when you want it shown)
+const ADDED_DONORS = 1;             // gifts behind ADDED. Now: DAF grant 5436886, Daniel & Daniella Levy Fund, $3,000 (Dec 4).
+                                    // If that grant is later typed into the Google Sheet, set both back to 0.
 const CAMPAIGN_END = "2026-12-13T00:00:00-05:00";   // after this the page thanks everyone; giving stays open
 
 /* The one Give Lively campaign everything goes into */
@@ -256,7 +258,7 @@ let raised = 0, updated = null, donors = 0;
 /* The hanukkiah: eight lights and the shamash. Each light stands for one eighth of the goal and
    fills as the total grows; night 1 is on the right. It is a picture, not a control. */
 function drawMenorah(){
-  const total = raised + ADDED, pct = Math.min(1, total / GOAL);
+  const total = raised + ADDED, pct = Math.min(1, total / GOAL), gifts = donors + ADDED_DONORS;
   const S = 58, X0 = 38, W = 540, C = 270, TOP = 62, SH = 44, H = 66, BAR = TOP + H + 6;
   const slot = k => k <= 4 ? 9 - k : 8 - k;
   let s = `<svg viewBox="0 2 ${W} 172" aria-hidden="true">`;
@@ -282,7 +284,7 @@ function drawMenorah(){
   $("menorah").innerHTML = s + `</svg>`;
   const lit = Math.min(8, Math.floor(pct*8));
   $("total").textContent = money(total);
-  $("totalOf").textContent = `raised of ${money(GOAL)}` + (donors ? ` by ${donors.toLocaleString("en-US")} ${donors === 1 ? "donor" : "donors"}` : "");
+  $("totalOf").textContent = `raised of ${money(GOAL)}` + (gifts ? ` by ${gifts.toLocaleString("en-US")} ${gifts === 1 ? "donor" : "donors"}` : "");
   /* The bar and badge track tonight's candle, not the whole goal: each candle is GOAL/8. */
   const STEP = GOAL / 8, cur = Math.min(8, lit + 1), inCandle = pct >= 1 ? 1 : (total - lit*STEP) / STEP;
   $("bar").style.width = (inCandle*100).toFixed(1) + "%";
