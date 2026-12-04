@@ -83,6 +83,8 @@ h1 em{font-style:normal;color:var(--flag)}
 .pct span{font-weight:800;font-size:20px;margin-left:4px}
 .push{margin:0;font-size:16px;line-height:1.4;color:var(--navy)}
 .push b{color:var(--flag)}
+.hero.pending .tally,.hero.pending .meterrow,.hero.pending .push{visibility:hidden}
+.hero.pending .cup .oil{transform:scaleY(0)!important}
 .push .when{display:block;font-size:14px;color:var(--muted);margin-top:2px}
 .meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--oil-deep),var(--oil));transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
 .note{font-size:14px;color:var(--muted);margin:0}
@@ -170,7 +172,7 @@ footer span{white-space:nowrap}
     <p class="lede">Five soldiers. <b>One Hanukkah gift that helps them all.</b></p>
   </header>
 
-  <section class="hero">
+  <section class="hero pending">
     <div>
       <div class="menorah" id="menorah" role="img" aria-label="Hanukkiah whose lights fill as the total grows"></div>
       <div class="tally"><span class="big" id="total">$0</span><span class="of" id="totalOf"></span></div>
@@ -216,9 +218,8 @@ footer span{white-space:nowrap}
    ============================================================ */
 const SITE_URL = "https://hanukkahgiveguide.com/";
 const GOAL = 40000;                 // the one shared goal, in dollars
-const ADDED = 3000;                 // money raised elsewhere to add to the total (Netanel's earlier $5k goes here when you want it shown)
-const ADDED_DONORS = 1;             // gifts behind ADDED. Now: DAF grant 5436886, Daniel & Daniella Levy Fund, $3,000 (Dec 4).
-                                    // If that grant is later typed into the Google Sheet, set both back to 0.
+const ADDED = 0;                    // money raised elsewhere to add to the total. Prefer a row in the Google Sheet instead.
+const ADDED_DONORS = 0;             // gifts behind ADDED
 const CAMPAIGN_END = "2026-12-13T00:00:00-05:00";   // after this the page thanks everyone; giving stays open
 
 /* The one Give Lively campaign everything goes into */
@@ -392,10 +393,18 @@ async function loadTotals(){
       updated = d.updated || null; donors = Number(d.donors) || 0;
     }catch(e){ /* keep what is showing */ }
   }
-  drawMenorah();
+  if (ok){ try{ localStorage.setItem("gg-totals", JSON.stringify({raised, donors})); }catch(e){} }
+  showTotals();
 }
+/* The numbers stay hidden (their space kept, so nothing jumps) until a real total is in hand:
+   the last total this visitor saw, from localStorage, or the first fresh load. */
+function showTotals(){ document.querySelector(".hero").classList.remove("pending"); drawMenorah(); }
 
-drawCards(); drawMenorah(); loadForm(); setupShare(); setupSticky();
+drawCards(); loadForm(); setupShare(); setupSticky();
+try{
+  const c = JSON.parse(localStorage.getItem("gg-totals") || "null");
+  if (c && c.raised >= 0){ raised = c.raised; donors = c.donors || 0; showTotals(); } else drawMenorah();
+}catch(e){ drawMenorah(); }
 loadTotals(); setInterval(loadTotals, 5*60*1000);
 </script>
 </body>
