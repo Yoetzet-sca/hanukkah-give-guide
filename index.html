@@ -377,7 +377,10 @@ function setupSticky(){
    { "updated": "2026-12-03T15:00:00Z", "raised": 1234 } */
 async function loadTotals(){
   let ok = false;
-  if (TOTALS_SHEET){
+  /* 1) The live Google Sheet. Try up to 3 times: a phone on a weak signal, or a brief Google hiccup,
+        often succeeds on the second go. */
+  for (let attempt = 0; TOTALS_SHEET && !ok && attempt < 3; attempt++){
+    if (attempt) await new Promise(r => setTimeout(r, attempt * 1500));
     try{
       const t = await fetch(TOTALS_SHEET + "&t=" + Date.now(), {cache:"no-store"}).then(r => { if (!r.ok) throw 0; return r.text(); });
       /* first row of the CSV; cells may be quoted, e.g. "$1,234",4 */
@@ -386,11 +389,13 @@ async function loadTotals(){
       if (cells[0] >= 0){ raised = cells[0]; if (cells[1] >= 0) donors = cells[1]; ok = true; }
     }catch(e){}
   }
+  /* 2) Backup: totals.json on this site, refreshed from the Sheet every few minutes by a GitHub job.
+        Never let a backup move the number backwards from what this visitor already sees. */
   if (!ok){
     try{
       const d = await fetch("totals.json?t=" + Date.now(), {cache:"no-store"}).then(r => r.json());
-      raised = Number(typeof d.raised === "object" ? (d.raised.all || 0) : d.raised) || 0;
-      updated = d.updated || null; donors = Number(d.donors) || 0;
+      const r2 = Number(typeof d.raised === "object" ? (d.raised.all || 0) : d.raised) || 0;
+      if (r2 >= raised){ raised = r2; donors = Number(d.donors) || donors; updated = d.updated || null; }
     }catch(e){ /* keep what is showing */ }
   }
   if (ok){ try{ localStorage.setItem("gg-totals", JSON.stringify({raised, donors})); }catch(e){} }

@@ -1,13 +1,13 @@
-name: Update total from Give Lively
+name: Copy total from the Google Sheet
+
+# Backup for the website: every 10 minutes, copy the published Total tab of the
+# "Hanukkah Give Guide totals" sheet (A1 = amount raised, B1 = donors) into totals.json.
+# The page reads the Sheet directly; it only falls back to totals.json if that fails.
 
 on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
-  push:
-    paths:
-      - ".github/workflows/totals.yml"
-      - "scripts/update_totals.py"
 
 permissions:
   contents: write
@@ -19,24 +19,31 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install headless browser
+      - name: Read the Sheet
+        env:
+          SHEET: https://docs.google.com/spreadsheets/d/e/2PACX-1vQcrlkrh-w6WeXFNggxqDkQDTyYMmzy_5-1bWFjp97E1O7tV3dmwVNYFAgh--rrSje_ugAlYhU7pVwK/pub?gid=514290586&single=true&output=csv
         run: |
-          pip install playwright==1.48.0
-          python -m playwright install --with-deps chromium
-      - name: Read the total
-        run: python scripts/update_totals.py
+          csv=$(curl -fsSL --retry 3 --max-time 20 "$SHEET" | head -1 | tr -d '\r')
+          python3 - "$csv" <<'PY'
+          import csv, json, sys, datetime, io
+          row = next(csv.reader(io.StringIO(sys.argv[1])))
+          num = lambda s: float(s.replace("$", "").replace(",", "").strip())
+          raised, donors = num(row[0]), int(num(row[1]))
+          old = json.load(open("totals.json"))
+          if raised < 0 or (raised == old.get("raised") and donors == old.get("donors")):
+              print("No change:", raised, donors); sys.exit(0)
+          json.dump({"updated": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+                     "raised": round(raised, 2), "donors": donors}, open("totals.json", "w"), indent=1)
+          print("Updated:", raised, donors)
+          PY
       - name: Save it if it changed
         run: |
           if git diff --quiet -- totals.json; then echo "Nothing to save"; exit 0; fi
           git config user.name "Give Guide totals bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add totals.json
-          git commit -m "Update total from Give Lively"
-          git pull --rebase origin main
-          git push
+          git commit -m "Update total from the Google Sheet"
+          git pull --rebase -q && git push
