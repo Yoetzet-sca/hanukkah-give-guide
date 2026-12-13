@@ -125,11 +125,26 @@ h1 em{font-style:normal;color:var(--flag)}
 .card .need svg{width:30px;height:30px;flex:none}
 .card .need small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--oil-deep)}
 .card .need b{display:block;font-family:var(--display);font-weight:800;font-size:17px;line-height:1.2;color:var(--navy)}
+.closed .tally,.closed .meterrow,.closed .push{display:none!important}
+.celebrate .he{font-family:var(--display);font-size:22px;color:var(--oil-deep);margin:0 0 2px}
+.yay{font-family:var(--display);font-weight:800;font-size:clamp(32px,4.8vw,48px);line-height:1.05;color:var(--navy);margin:0 0 10px}
+.yay em{font-style:normal;display:block;color:var(--flag)}
+.closed .lit .flame{filter:drop-shadow(0 0 7px rgba(245,166,35,.95))}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0}
+.stats div{background:#fdf6e6;border:2px solid var(--oil);border-radius:14px;padding:12px 8px;text-align:center}
+.stats b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(22px,3.2vw,32px);line-height:1.1;color:var(--navy);font-variant-numeric:lining-nums tabular-nums}
+.stats div:first-child b{color:var(--oil-deep)}
+.stats span{display:block;font-size:13px;line-height:1.3;color:var(--muted);margin-top:2px}
+.closed .intro{font-size:18px}
+.closed .intro b{color:var(--flag)}
+.closed .give .he{font-family:var(--body);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--oil);margin:0 0 6px}
+.closed .give .closednote{font-size:14px;color:rgba(255,255,255,.65);margin:10px 0 0;text-align:center}
+.closed .cta .ggbtn{display:inline-flex;align-items:center;gap:10px}
+.closed .cta .ggbtn svg{width:20px;height:20px}
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
 .closed .give{background:var(--navy);border-color:var(--navy);color:var(--white)}
 .closed .give h2{color:var(--white)}
 .closed .give p{color:rgba(255,255,255,.88);font-size:17px;line-height:1.5}
-.closed .give .he{font-family:var(--display);font-size:20px;color:var(--oil);margin:0 0 8px}
-.closed .give .raised{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,40px);color:var(--oil);display:block;margin:2px 0 10px}
 .igbtn{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0 6px;padding:14px 20px;border-radius:999px;background:var(--white);color:var(--navy);font-weight:700;font-size:17px;text-decoration:none}
 .igbtn svg{width:22px;height:22px;flex:none}
 .closed .sticky,.closed .sticky.on{display:none!important}
@@ -361,19 +376,63 @@ function loadForm(){
 const IG_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>`;
 function showClosed(){
   document.body.classList.add("closed");
+  document.querySelector(".lede").innerHTML = `We did it. <b>Thank you for lighting all eight.</b>`;
+  /* Celebration first: heading, the fully lit hanukkiah, then three big numbers */
+  const left = document.querySelector(".hero > div");
+  left.insertAdjacentHTML("afterbegin", `<div class="celebrate"><p class="he" lang="he" dir="rtl">תודה רבה</p><h2 class="yay">Thank you! <em>Together we lit all eight.</em></h2></div>`);
+  $("menorah").insertAdjacentHTML("afterend", `<div class="stats" id="stats">
+    <div><b id="sRaised">&nbsp;</b><span>raised</span></div>
+    <div><b id="sDonors">&nbsp;</b><span>generous donors</span></div>
+    <div><b id="sPct">&nbsp;</b><span>of our goal</span></div></div>`);
+  document.querySelector(".intro").innerHTML = `To every one of you who gave, shared and cheered us on: <b>thank you.</b> Because you skipped the stuff this year, five wounded soldiers and reservists in Israel will get the rehab equipment, the wheelchair and the care they need to heal and come home.`;
   $("give").innerHTML = `
-    <p class="he" lang="he" dir="rtl">תודה רבה</p>
-    <h2>Thank you for lighting up Hanukkah.</h2>
-    <p>Together we raised <span class="raised" id="closedTotal"></span>for five wounded soldiers and reservists in Israel. Fundraising is now closed.</p>
-    <p>Zoe will be sharing updates on Instagram as the equipment and care are bought, so you can see your gift at work.</p>
-    <a class="igbtn" href="${INSTAGRAM}" target="_blank" rel="noopener">${IG_ICON}Follow ${INSTAGRAM_HANDLE}</a>`;
-  document.querySelector(".intro").textContent = "Thank you for skipping the stuff this year. Every gift went into one fund for five wounded soldiers and reservists in Israel, for the equipment and care described below.";
+    <p class="he">Up next</p>
+    <h2>See your gift at work</h2>
+    <p>Zoe is turning your gifts into equipment and care right now, and she&rsquo;ll share every delivery and every smile on Instagram.</p>
+    <a class="igbtn" href="${INSTAGRAM}" target="_blank" rel="noopener">${IG_ICON}Follow ${INSTAGRAM_HANDLE}</a>
+    <p class="closednote">Fundraising for the Hanukkah Give Guide is now closed.</p>`;
+  document.querySelector(".guide h2").textContent = "Where your gifts are going";
   document.querySelector(".guide .sub").textContent = "Five stories. One fund. Your gift is helping every one of them.";
   const cta = $("ctaBtn"); cta.href = INSTAGRAM; cta.target = "_blank"; cta.rel = "noopener";
-  cta.innerHTML = `See your gift at work on Instagram`;
+  cta.innerHTML = `${IG_ICON} See your gift at work`;
   const st = $("sticky"); if (st) st.remove();
-  const setTotal = () => { const el = $("closedTotal"); if (el && $("total").textContent !== "$0") el.textContent = $("total").textContent + " "; };
-  new MutationObserver(setTotal).observe($("total"), {childList:true, characterData:true, subtree:true}); setTotal();
+  const upd = () => {
+    if ($("total").textContent === "$0") return;
+    const total = raised + ADDED, gifts = donors + ADDED_DONORS;
+    $("sRaised").textContent = money(total);
+    $("sDonors").textContent = gifts.toLocaleString("en-US");
+    $("sPct").textContent = Math.floor(total / GOAL * 100) + "%";
+    celebrate();
+  };
+  new MutationObserver(upd).observe($("total"), {childList:true, characterData:true, subtree:true}); upd();
+}
+
+/* A short burst of gold, blue and white confetti, once per visit. */
+function celebrate(){
+  if (celebrate.done) return; celebrate.done = true;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  try{ if (sessionStorage.getItem("gg-confetti")) return; sessionStorage.setItem("gg-confetti", "1"); }catch(e){}
+  const c = document.createElement("canvas"); c.className = "confetti"; document.body.appendChild(c);
+  const x = c.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = c.width = innerWidth * dpr, H = c.height = innerHeight * dpr;
+  const cols = ["#e0a22c", "#f5c04a", "#0038b8", "#1b4a7a", "#ffffff"];
+  const ps = Array.from({length: 140}, () => ({
+    x: W * (0.15 + Math.random() * 0.7), y: H * 0.35 + Math.random() * H * 0.1,
+    vx: (Math.random() - 0.5) * 14 * dpr, vy: -(8 + Math.random() * 12) * dpr,
+    w: (6 + Math.random() * 6) * dpr, h: (3 + Math.random() * 4) * dpr,
+    r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3, c: cols[(Math.random() * cols.length) | 0]
+  }));
+  const t0 = performance.now();
+  (function frame(t){
+    const age = t - t0; x.clearRect(0, 0, W, H);
+    x.globalAlpha = Math.max(0, Math.min(1, (4200 - age) / 900));
+    for (const p of ps){
+      p.vy += 0.32 * dpr; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c;
+      x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2))); x.restore();
+    }
+    if (age < 4200) requestAnimationFrame(frame); else c.remove();
+  })(t0);
 }
 
 function setupShare(){
