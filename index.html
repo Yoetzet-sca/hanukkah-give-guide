@@ -126,8 +126,8 @@ h1 em{font-style:normal;color:var(--flag)}
 .card .need small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--oil-deep)}
 .card .need b{display:block;font-family:var(--display);font-weight:800;font-size:17px;line-height:1.2;color:var(--navy)}
 .closed .tally,.closed .meterrow,.closed .push{display:none!important}
-.celebrate .he{font-family:var(--display);font-size:22px;color:var(--oil-deep);margin:0 0 2px}
-.yay{font-family:var(--display);font-weight:800;font-size:clamp(32px,4.8vw,48px);line-height:1.05;color:var(--navy);margin:0 0 10px}
+.yay{font-family:var(--display);font-weight:800;font-size:clamp(28px,4.4vw,44px);line-height:1.08;color:var(--navy);margin:0 0 8px}
+.yay .he{font-size:.62em;font-weight:700;color:var(--oil-deep);margin-left:.3em;white-space:nowrap}
 .yay em{font-style:normal;display:block;color:var(--flag)}
 .closed .lit .flame{filter:drop-shadow(0 0 7px rgba(245,166,35,.95))}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0}
@@ -176,6 +176,36 @@ footer span{white-space:nowrap}
   .sticky{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(17,51,90,.12)}
   .sticky.on{display:block}
   .sticky .ggbtn{display:block;width:100%;text-align:center;padding:14px 20px}
+}
+
+/* Closed: one screen, no scrolling needed */
+.closed .lede,.closed .guide,.closed .wrap ~ .stripe,.closed .stripe:not(.top){display:none}
+.closed .stripe.top{display:block}
+.closed footer{margin:18px 0 0;padding:14px 0 10px;flex-direction:row;justify-content:center;gap:12px}
+.closed footer img{display:none}
+.closed .hero{margin-top:10px;align-items:center}
+.closed .menorah{max-width:440px}
+.closed .give h2{margin-bottom:6px}
+@media (max-width:760px){
+  .closed h1{font-size:21px}
+  .closed .logo{height:30px}
+  .closed .magen{width:26px;height:30px}
+  .closed .hero{gap:12px;margin-top:10px}
+  .yay{font-size:25px;margin-bottom:6px}
+  .closed .menorah{max-width:300px;margin:0 auto}
+  .stats{gap:8px;margin-top:8px}
+  .stats div{padding:7px 4px;border-radius:12px}
+  .stats b{font-size:20px}
+  .stats span{font-size:12px;margin-top:0}
+  .closed .intro{font-size:15px;line-height:1.45;margin-top:10px}
+  .closed .give{padding:14px 16px}
+  .closed .give h2{font-size:22px}
+  .closed .give p{font-size:15px;line-height:1.45;margin-bottom:0}
+  .igbtn{margin:12px 0 2px;padding:12px 18px;font-size:16px}
+  .closed .give .closednote{font-size:12px;margin-top:6px}
+  .closed footer{margin-top:10px;padding:10px 0 6px;font-size:12px}
+  .closed footer img{height:26px}
+  body.closed{padding-bottom:0}
 }
 </style>
 </head>
@@ -379,18 +409,17 @@ function showClosed(){
   document.querySelector(".lede").innerHTML = `We did it. <b>Thank you for lighting all eight.</b>`;
   /* Celebration first: heading, the fully lit hanukkiah, then three big numbers */
   const left = document.querySelector(".hero > div");
-  left.insertAdjacentHTML("afterbegin", `<div class="celebrate"><p class="he" lang="he" dir="rtl">תודה רבה</p><h2 class="yay">Thank you! <em>Together we lit all eight.</em></h2></div>`);
+  left.insertAdjacentHTML("afterbegin", `<div class="celebrate"><h2 class="yay">Thank you! <span class="he" lang="he" dir="rtl">תודה רבה</span><em>Together we lit all eight.</em></h2></div>`);
   $("menorah").insertAdjacentHTML("afterend", `<div class="stats" id="stats">
     <div><b id="sRaised">&nbsp;</b><span>raised</span></div>
-    <div><b id="sDonors">&nbsp;</b><span>generous donors</span></div>
+    <div><b id="sDonors">&nbsp;</b><span>donors</span></div>
     <div><b id="sPct">&nbsp;</b><span>of our goal</span></div></div>`);
-  document.querySelector(".intro").innerHTML = `To every one of you who gave, shared and cheered us on: <b>thank you.</b> Because you skipped the stuff this year, five wounded soldiers and reservists in Israel will get the rehab equipment, the wheelchair and the care they need to heal and come home.`;
+  document.querySelector(".intro").innerHTML = `Because you skipped the stuff this year, five wounded soldiers and reservists in Israel will get the equipment and care they need to heal. <b>To everyone who gave and shared: thank you.</b>`;
   $("give").innerHTML = `
-    <p class="he">Up next</p>
     <h2>See your gift at work</h2>
-    <p>Zoe is turning your gifts into equipment and care right now, and she&rsquo;ll share every delivery and every smile on Instagram.</p>
+    <p>Zoe is buying the equipment and care now and will share every delivery on Instagram.</p>
     <a class="igbtn" href="${INSTAGRAM}" target="_blank" rel="noopener">${IG_ICON}Follow ${INSTAGRAM_HANDLE}</a>
-    <p class="closednote">Fundraising for the Hanukkah Give Guide is now closed.</p>`;
+    <p class="closednote">Fundraising is now closed.</p>`;
   document.querySelector(".guide h2").textContent = "Where your gifts are going";
   document.querySelector(".guide .sub").textContent = "Five stories. One fund. Your gift is helping every one of them.";
   const cta = $("ctaBtn"); cta.href = INSTAGRAM; cta.target = "_blank"; cta.rel = "noopener";
